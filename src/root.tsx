@@ -4,14 +4,25 @@ import {
     Outlet,
     Scripts,
     ScrollRestoration,
+    type LoaderFunctionArgs,
+    useLoaderData
 } from "react-router";
 import './styles/global.css'
 import {Navbar} from "./components/navbar/navbar.tsx";
 import {ThemeProvider} from "@/components/theme/theme-provider.tsx";
+import {getTheme} from "@/lib/theme.server.ts";
+
+export async function loader({request}: LoaderFunctionArgs) {
+    const theme = await getTheme(request);
+    return {theme}
+}
 
 export function Layout({children}: { children: React.ReactNode; }) {
+    const data = useLoaderData<typeof loader>();
+    const theme = data?.theme ?? "light";
+
     return (
-        <html lang="en">
+        <html lang="en" className={theme}>
         <head>
             <meta charSet="UTF-8"/>
             <meta
@@ -32,8 +43,10 @@ export function Layout({children}: { children: React.ReactNode; }) {
 }
 
 export default function App() {
+    const {theme} = useLoaderData<typeof loader>();
+
     return (
-        <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+        <ThemeProvider defaultTheme={theme}>
             <Navbar/>
             <Outlet/>
         </ThemeProvider>
