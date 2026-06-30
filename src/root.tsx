@@ -5,7 +5,9 @@ import {
     Scripts,
     ScrollRestoration,
 } from "react-router";
-import './styles/index.css'
+import './styles/global.css'
+import {Navbar} from "./components/navbar/navbar.tsx";
+import {ThemeProvider} from "@/components/theme/theme-provider.tsx";
 
 export function Layout({children}: { children: React.ReactNode; }) {
     return (
@@ -29,6 +31,11 @@ export function Layout({children}: { children: React.ReactNode; }) {
     );
 }
 
-export default function Root() {
-    return <Outlet/>;
+export default function App() {
+    return (
+        <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+            <Navbar/>
+            <Outlet/>
+        </ThemeProvider>
+    );
 }
