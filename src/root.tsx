@@ -48,7 +48,9 @@ export default function App() {
     return (
         <ThemeProvider defaultTheme={theme}>
             <Navbar/>
-            <Outlet/>
+            <div className="mx-auto flex min-h-svh w-[1126px] max-w-full flex-col border-x border-border box-border text-center">
+                <Outlet/>
+            </div>
         </ThemeProvider>
     );
 }
