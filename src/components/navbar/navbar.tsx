@@ -8,36 +8,44 @@ import {
     navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu"
 import ThemeToggle from "@/components/theme/theme-toggle.tsx";
+import {cn} from "@/lib/utils.ts";
 
+const textSize = "text-2xl";
 
 export function Navbar() {
     return (
-        <>
+        <div className={cn(
+            "w-full sticky top-0 z-50",
+            "border-b bg-background/95 backdrop-blur",
+            "supports-[backdrop-filter]:bg-background/60"
+        )}>
             <NavigationMenu>
-                <NavigationMenuList>
+                <NavigationMenuList className={"gap-32"}>
                     <NavigationMenuItem>
-                        <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                        <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), textSize)}>
                             <NavLink to="/">Home</NavLink>
                         </NavigationMenuLink>
                     </NavigationMenuItem>
                     <NavigationMenuItem>
-                        <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                        <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), textSize)}>
                             <NavLink to="/projects">Projects</NavLink>
                         </NavigationMenuLink>
                     </NavigationMenuItem>
                     <NavigationMenuItem className="hidden md:flex">
-                        <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                        <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), textSize)}>
                             <NavLink to="/conatact">Contact</NavLink>
                         </NavigationMenuLink>
                     </NavigationMenuItem>
                     <NavigationMenuItem>
-                        <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                        <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), textSize)}>
                             <NavLink to="/about">About</NavLink>
                         </NavigationMenuLink>
                     </NavigationMenuItem>
+                    <NavigationMenuItem>
+                        <ThemeToggle/>
+                    </NavigationMenuItem>
                 </NavigationMenuList>
             </NavigationMenu>
-            <ThemeToggle />
-        </>
+        </div>
     )
 }
