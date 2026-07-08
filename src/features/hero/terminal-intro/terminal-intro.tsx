@@ -61,19 +61,19 @@ export function TerminalIntro() {
 
                 // @ts-ignore
                 if (charIdx >= line?.text.length) {
-                    outputTimeout = setTimeout(()=>{
+                    outputTimeout = setTimeout(() => {
                         setDisplayLines((prev: any) => {
                             const copy = [...prev];
                             // @ts-ignore
                             copy[lineIdx] = {...line};
-                            copy[lineIdx+1] = defaultLine
+                            copy[lineIdx + 1] = defaultLine
                             return copy;
                         });
                     }, 500 * animationSpeed);
 
                     clearInterval(typeInterval);
 
-                    newLineTimeout = setTimeout(()=>{
+                    newLineTimeout = setTimeout(() => {
                         lineIdx++;
                         typeNextLine();
                     }, 2000 * animationSpeed);
@@ -88,15 +88,25 @@ export function TerminalIntro() {
 
     return (
         <div ref={containerRef} className="flex justify-center flex-col bg-gray-800 font-mono text-left text-2xl">
-            <div className="w-full h-[500px]">
-                {displayLines.map((line: any, i: any) => (
-                    <div className={"command-block"} key={i}>
-                        <div><span className={"text-blue-500"}>{line?.prompt}</span><span className={"text-gray-200"}>{line?.text}</span></div>
-                        <div><span className={"text-gray-400"}>{line?.output}</span></div>
+            <div className="w-full h-[600px] p-10 flex flex-col gap-3">
+                <div className="mx-auto mt-10 w-full overflow-hidden rounded-xl border border-border/50 bg-zinc-950 text-left shadow-lg">
+                    <div className="flex items-center gap-1.5 border-b border-zinc-800 px-4 py-2.5">
+                        <div className="size-2.5 rounded-full bg-red-500/70"></div>
+                        <div className="size-2.5 rounded-full bg-yellow-500/70"></div>
+                        <div className="size-2.5 rounded-full bg-green-500/70"></div>
+                        <span className="ml-2 font-mono text-[11px] text-zinc-500">Terminal</span>
                     </div>
-                ))}
+                    <div className="h-[377px] items-center p-4 sm:p-5">
+                        {displayLines.map((line: any, i: any) => (
+                            <div key={i}>
+                                <div><span className={"text-blue-500"}>{line?.prompt}</span><span className={"text-gray-200"}>{line?.text}</span></div>
+                                <div><span className={"text-gray-400"}>{line?.output}</span></div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+                <Button onClick={runSequence}>Play</Button>
             </div>
-            <Button onClick={runSequence}>Play</Button>
         </div>
     );
 }
