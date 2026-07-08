@@ -33,6 +33,7 @@ export function TerminalIntro() {
     let typeInterval: any;
     let outputTimeout: any;
     let newLineTimeout: any;
+    const animationSpeed = 0.5;
 
     function runSequence() {
 
@@ -68,27 +69,25 @@ export function TerminalIntro() {
                             copy[lineIdx+1] = defaultLine
                             return copy;
                         });
-                    }, 500);
+                    }, 500 * animationSpeed);
 
                     clearInterval(typeInterval);
 
                     newLineTimeout = setTimeout(()=>{
                         lineIdx++;
                         typeNextLine();
-                    }, 2000);
+                    }, 2000 * animationSpeed);
                 }
 
 
-            }, 100);
+            }, 100 * animationSpeed);
         }
 
         typeNextLine();
     }
 
     return (
-        <div ref={containerRef} className="flex justify-center bg-gray-800 font-mono text-left text-2xl">
-            <Button onClick={runSequence}>Play</Button>
-
+        <div ref={containerRef} className="flex justify-center flex-col bg-gray-800 font-mono text-left text-2xl">
             <div className="w-full h-[500px]">
                 {displayLines.map((line: any, i: any) => (
                     <div className={"command-block"} key={i}>
@@ -96,10 +95,8 @@ export function TerminalIntro() {
                         <div><span className={"text-gray-400"}>{line?.output}</span></div>
                     </div>
                 ))}
-                {/*<div className={"prompt"}>{LINES2[0].prompt}{LINES2[0].text}</div>*/}
-                {/*<div className={"output"}>{LINES2[0].output}</div>*/}
-                {/*<span className="cursor">_</span>*/}
             </div>
+            <Button onClick={runSequence}>Play</Button>
         </div>
     );
 }
