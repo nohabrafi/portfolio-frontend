@@ -87,8 +87,8 @@ export function TerminalIntro() {
     }
 
     return (
-        <div ref={containerRef} className="flex justify-center flex-col bg-gray-800 font-mono text-left text-2xl">
-            <div className="w-full h-[600px] p-10 flex flex-col gap-3">
+        <div ref={containerRef} className="w-full h-full flex justify-center flex-col bg-gray-800 font-mono text-left text-2xl">
+            <div className="w-full p-10 flex flex-col gap-3">
                 <div className="mx-auto mt-10 w-full overflow-hidden rounded-xl border border-border/50 bg-zinc-950 text-left shadow-lg">
                     <div className="flex items-center gap-1.5 border-b border-zinc-800 px-4 py-2.5">
                         <div className="size-2.5 rounded-full bg-red-500/70"></div>
