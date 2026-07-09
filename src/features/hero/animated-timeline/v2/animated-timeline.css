@@ -5,7 +5,7 @@
     position: relative;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: repeat(5, 1fr);
-    outline: 2px dashed magenta;
+    /*outline: 2px dashed magenta;*/
 }
 
 .timeline::before {
@@ -21,7 +21,7 @@
 }
 
 .timeline-item {
-    outline: 2px dashed magenta;
+    /*outline: 2px dashed magenta;*/
     width: 400px;
     opacity: 0;
     transform: scale(0.85) translateY(16px);
@@ -48,7 +48,6 @@
 
 .timeline-dot-right {
     position: absolute;
-    /*left: 50%;*/
     top: 50%;
     transform: translate(-150%, -50%);
     width: 18px;
@@ -69,7 +68,6 @@
     border-radius: 12px;
     padding: 1.25rem 1.5rem;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-    /*max-width: 320px;*/
 }
 
 .timeline-year {

@@ -41,9 +41,9 @@ export function Navbar() {
                             <NavLink to="/about">About</NavLink>
                         </NavigationMenuLink>
                     </NavigationMenuItem>
-                    <NavigationMenuItem>
-                        <ThemeToggle/>
-                    </NavigationMenuItem>
+                    {/*<NavigationMenuItem>*/}
+                    {/*    <ThemeToggle/>*/}
+                    {/*</NavigationMenuItem>*/}
                 </NavigationMenuList>
             </NavigationMenu>
         </div>

@@ -49,7 +49,7 @@ export default function App() {
     return (
         <ThemeProvider defaultTheme={theme}>
             <Navbar/>
-            <div className="mx-auto flex min-h-svh w-5/6 max-w-full flex-col border-x border-border box-border text-center pb-[100px]">
+            <div className="backdrop-blur-sm mx-auto flex min-h-svh w-5/6 max-w-full flex-col border-x border-border box-border text-center pb-[100px]">
                 <Outlet/>
             </div>
             <Footer/>

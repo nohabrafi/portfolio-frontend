@@ -12,22 +12,22 @@ export default function HomePage() {
     return (
         <>
             <div className={"flex flex-col gap-32"}>
-                <div className={"flex flex-col h-[3000px] border-2 border-red-500"}>
+                <div className={"flex flex-col h-[3000px]"}>
                     {/* the "wow, how'd they do that" bucket */}
                     <TerminalIntro></TerminalIntro>
                     <AnimatedTimeline></AnimatedTimeline>
-                    <GithubActivity></GithubActivity>
+                    {/*<GithubActivity></GithubActivity>*/}
                 </div>
-                <div className={"border-2 border-red-500"}>
+                {/*<div className={""}>*/}
                     {/* Projects */}
-                    <ProjectShowcase></ProjectShowcase>
-                </div>
-                <div className={"border-2 border-red-500"}>
+                    {/*<ProjectShowcase></ProjectShowcase>*/}
+                {/*</div>*/}
+                {/*<div className={""}>*/}
                     {/* Devops-flavored "meta" ideas */}
-                    <HowThisSiteRuns></HowThisSiteRuns>
-                    <ServerStatus></ServerStatus>
-                    <VisitorCounter></VisitorCounter>
-                </div>
+                    {/*<HowThisSiteRuns></HowThisSiteRuns>*/}
+                    {/*<ServerStatus></ServerStatus>*/}
+                    {/*<VisitorCounter></VisitorCounter>*/}
+                {/*</div>*/}
             </div>
         </>
     )
