@@ -5,35 +5,39 @@ import {Button} from "@/components/ui/button";
 const LINES = [
     {prompt: 'guest@portfolio:~$ ', text: 'whoami', output: 'backend-focused fullstack dev'},
     {prompt: 'guest@portfolio:~$ ', text: 'cat skills.txt', output: 'Node · PostgreSQL · React · Docker · nginx'},
-    {prompt: 'guest@portfolio:~$ ', text: './deploy.sh --env=production', output: 'deployed to vps ✓'}
+    {prompt: 'guest@portfolio:~$ ', text: 'git log --oneline -3', output: 'a3f9c1 fix race condition in job queue'},
+    {prompt: 'guest@portfolio:~$ ', text: 'cat coffee_consumed.log | wc -l', output: 'too many to count'},
+    {prompt: 'guest@portfolio:~$ ', text: 'echo $CURRENT_STATUS', output: 'available for hire'},
+    {prompt: 'guest@portfolio:~$ ', text: 'cat contact.txt', output: 'reach me at rafael.molnar@protonmail.com or scroll ↓↓↓'}
 ];
 const defaultLine = {prompt: 'guest@portfolio:~$ ', text: '', output: ''};
 
 
 export function TerminalIntro() {
     const [displayLines, setDisplayLines] = useState<any>([defaultLine]);
+    const [animationFinished, setAnimationFinished] =useState<boolean>(false);
     const started = useRef(false);
     const containerRef = useRef(null);
 
 
     // todo: scroll into view vvvv
-    // useEffect(() => {
-    //     // trigger once, when scrolled into view
-    //     const observer = new IntersectionObserver(([entry]) => {
-    //         if (entry.isIntersecting && !started.current) {
-    //             started.current = true;
-    //             runSequence();
-    //         }
-    //     }, { threshold: 0.4 });
-    //
-    //     if (containerRef.current) observer.observe(containerRef.current);
-    //     return () => observer.disconnect();
-    // }, []);
+    useEffect(() => {
+        // trigger once, when scrolled into view
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting && !started.current) {
+                started.current = true;
+                setTimeout(runSequence, 1500);
+            }
+        }, { threshold: 0.4 });
+
+        if (containerRef.current) observer.observe(containerRef.current);
+        return () => observer.disconnect();
+    }, []);
 
     let typeInterval: any;
     let outputTimeout: any;
     let newLineTimeout: any;
-    const animationSpeed = 0.5;
+    const animationSpeed = 1;
 
     function runSequence() {
 
@@ -45,7 +49,10 @@ export function TerminalIntro() {
 
         function typeNextLine() {
 
-            if (lineIdx >= LINES.length) return;
+            if (lineIdx >= LINES.length){
+                setAnimationFinished(true);
+                return;
+            }
             const line = LINES[lineIdx];
             let charIdx = 0;
 
@@ -87,25 +94,37 @@ export function TerminalIntro() {
     }
 
     return (
-        <div ref={containerRef} className="w-full h-full flex justify-center flex-col font-mono text-left text-2xl">
-            <div className="h-full w-full p-10 flex flex-col gap-3">
-                <div className="h-full mx-auto mt-10 w-full overflow-hidden rounded-xl border border-border/50 text-left shadow-lg bg-gray-800/80">
-                    <div className="flex items-center gap-1.5 border-b border-zinc-800 px-4 py-2.5 bg-gray-800">
-                        <div className="size-2.5 rounded-full bg-red-500/70"></div>
-                        <div className="size-2.5 rounded-full bg-yellow-500/70"></div>
-                        <div className="size-2.5 rounded-full bg-green-500/70"></div>
-                        <span className="ml-2 font-mono text-[11px] text-zinc-500">Terminal</span>
+        <div ref={containerRef} className="w-full h-1/3 flex justify-center items-center flex-col font-mono text-left text-xl">
+            <div className="w-4/6 h-full p-10">
+                <div className="h-full w-full overflow-hidden rounded-xl border border-border/50 text-left shadow-lg bg-gray-900">
+                    <div className="h-15 grid grid-cols-3 border-b border-zinc-800 px-4 py-2.5 bg-gray-800">
+                        <div className={"flex flex-row gap-2 items-center"}>
+                            <div className="size-4 rounded-full bg-red-500"></div>
+                            <div className="size-4 rounded-full bg-yellow-500"></div>
+                            <div className="size-4 rounded-full bg-green-500"></div>
+                        </div>
+                        <div className={"flex items-center justify-center text-center"}>
+                            <span className="ml-2 font-mono text-[1.2rem] text-zinc-200">Terminal</span>
+                        </div>
+                        <div className={"flex items-center justify-end"}>
+                            {animationFinished && <Button className={"border-border/50 bg-transparent hover:bg-border/50"} onClick={runSequence}>Replay Animation</Button>}
+                        </div>
                     </div>
-                    <div className=" items-center p-4 sm:p-5 ">
+                    <div className="p-2">
                         {displayLines.map((line: any, i: any) => (
                             <div key={i}>
-                                <div><span className={"text-blue-500"}>{line?.prompt}</span><span className={"text-gray-200"}>{line?.text}</span></div>
+                                <div>
+                                    <span className={"text-blue-500"}>{line?.prompt.slice(0, 5)}</span>
+                                    <span className={"text-gray-200"}>{line?.prompt.slice(5, 6)}</span>
+                                    <span className={"text-green-500"}>{line?.prompt.slice(6, -3)}</span>
+                                    <span className={"text-gray-200"}>{line?.prompt.slice(-3)}</span>
+                                    <span className={"text-gray-200"}>{line?.text}</span>
+                                </div>
                                 <div><span className={"text-gray-400"}>{line?.output}</span></div>
                             </div>
                         ))}
                     </div>
                 </div>
-                <Button onClick={runSequence}>Play</Button>
             </div>
         </div>
     );
