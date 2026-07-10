@@ -1,12 +1,14 @@
 import * as React from "react";
 import logo from '@/assets/rafi_logo2.png';
+import {NavLink} from 'react-router';
 
 export function Navbar2() {
     const navLinks = [
         {name: 'Home', path: '/'},
-        {name: 'Products', path: '/'},
-        {name: 'Contact', path: '/'},
-        {name: 'About', path: '/'},
+        {name: 'Projects', path: '/projects'},
+        {name: 'Resume', path: '/resume'},
+        {name: 'Contact', path: '/contact'},
+        {name: 'About Me', path: '/aboutme'},
     ];
 
     // const ref = React.useRef(null)
@@ -43,10 +45,10 @@ export function Navbar2() {
                 {/* Desktop Nav */}
                 <div className="w-full hidden justify-self-center md:flex justify-between text-2xl gap-4 lg:gap-8">
                     {navLinks.map((link, i) => (
-                        <a key={i} href={link.path} className={`group flex flex-col gap-0.5 ${isScrolled ? "text-gray-700" : "text-border"}`}>
+                        <NavLink key={i} to={link.path} className={`group flex flex-col gap-0.5 ${isScrolled ? "text-gray-700" : "text-border"}`}>
                             {link.name}
-                            <div className={`${isScrolled ? "bg-gray-700" : "bg-white"} h-0.5 w-0 group-hover:w-full transition-all duration-300`}/>
-                        </a>
+                            <div className={"bg-white h-0.5 w-0 group-hover:w-full transition-all duration-300"}/>
+                        </NavLink>
                     ))}
                 </div>
 
