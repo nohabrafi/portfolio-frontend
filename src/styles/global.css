@@ -106,13 +106,31 @@
     --sidebar-ring: oklch(0.556 0 0);
 }
 
+.cool-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden; /* clip in case LaserFlow's canvas overshoots its container */
+}
+
+.cool-bg canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.page-content {
+    position: relative;
+    z-index: 1;
+}
+
 body {
     margin: 0;
-    background-image: url("src/assets/arc_reactor1.jpg");
-    background-size: cover;       /* fill space, no stretching, may crop edges */
-    background-position: center;  /* keep the focal point centered */
-    background-repeat: no-repeat; /* don't tile it */
-    background-attachment: fixed; /* content scrolls "in front" of it */
+    background-color: #120f17;
+    /*background-image: url("src/assets/arc_reactor1.jpg");*/
+    /*background-size: cover;       !* fill space, no stretching, may crop edges *!*/
+    /*background-position: center;  !* keep the focal point centered *!*/
+    /*background-repeat: no-repeat; !* don't tile it *!*/
+    /*background-attachment: fixed; !* content scrolls "in front" of it *!*/
 }
 
 h1,

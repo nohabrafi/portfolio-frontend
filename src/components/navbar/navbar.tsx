@@ -17,10 +17,12 @@ export function Navbar() {
         <div className={cn(
             "w-full sticky top-0 z-50",
             "border-b bg-background/95 backdrop-blur",
-            "supports-[backdrop-filter]:bg-background/60"
+            "supports-[backdrop-filter]:bg-background/60",
+            "flex flex-row justify-center content-center text-center"
         )}>
+            <div className={"flex justify-center content-center text-center border-dashed border-2 border-purple-500"}>asd</div>
             <NavigationMenu>
-                <NavigationMenuList className={"gap-32"}>
+                <NavigationMenuList className={"gap-32 w-1/2"}>
                     <NavigationMenuItem>
                         <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), textSize)}>
                             <NavLink to="/">Home</NavLink>
@@ -46,6 +48,7 @@ export function Navbar() {
                     {/*</NavigationMenuItem>*/}
                 </NavigationMenuList>
             </NavigationMenu>
+            <div>asd</div>
         </div>
     )
 }

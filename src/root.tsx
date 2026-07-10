@@ -8,10 +8,14 @@ import {
     useLoaderData
 } from "react-router";
 import './styles/global.css'
-import {Navbar} from "./components/navbar/navbar.tsx";
+import {Navbar} from "@/components/navbar/navbar.tsx";
+import {Navbar2} from "@/components/navbar2/navbar2.tsx";
 import {ThemeProvider} from "@/components/theme/theme-provider.tsx";
 import {getTheme} from "@/lib/theme.server.ts";
 import {Footer} from "@/components/footer/footer.tsx";
+import * as React from "react";
+import LaserFlow from "@/components/laser-flow/laser-flow.tsx";
+import LightPillar from "@/components/light-pillar/light-pillar.tsx";
 
 export async function loader({request}: LoaderFunctionArgs) {
     const theme = await getTheme(request);
@@ -48,11 +52,29 @@ export default function App() {
 
     return (
         <ThemeProvider defaultTheme={theme}>
-            <Navbar/>
-            <div className="backdrop-blur-sm mx-auto flex min-h-svh w-5/6 max-w-full flex-col border-x border-border box-border text-center pb-[100px]">
-                <Outlet/>
+            <div className={"cool-bg"}>
+                <LightPillar
+                    topColor="#5227FF"
+                    bottomColor="#FF9FFC"
+                    intensity={1}
+                    rotationSpeed={0.3}
+                    glowAmount={0.003}
+                    pillarWidth={3}
+                    pillarHeight={0.4}
+                    noiseIntensity={0.1}
+                    pillarRotation={50}
+                    interactive={false}
+                    mixBlendMode="normal"
+                    quality="medium"
+                />
             </div>
-            <Footer/>
+            <div className={"page-content"}>
+                <Navbar2/>
+                <div className="mx-auto flex min-h-svh max-w-full flex-col text-center">
+                    <Outlet/>
+                </div>
+                <Footer/>
+            </div>
         </ThemeProvider>
     );
 }

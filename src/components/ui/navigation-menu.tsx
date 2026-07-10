@@ -14,7 +14,7 @@ function NavigationMenu({
   return (
     <NavigationMenuPrimitive.Root
       data-slot="navigation-menu"
-      className={cn("group/navigation-menu relative flex flex-1 items-center justify-center h-16 w-full", className)}
+      className={cn("group/navigation-menu relative flex items-center justify-center h-16", className)}
       {...props}
     >
       {children}
