@@ -14,8 +14,8 @@ export default function HomePage() {
             <div className={"flex flex-col gap-32"}>
                 <div className={"flex flex-col h-[3000px]"}>
                     {/* the "wow, how'd they do that" bucket */}
-                    {/*<TerminalIntro></TerminalIntro>*/}
-                    {/*<AnimatedTimeline></AnimatedTimeline>*/}
+                    <TerminalIntro></TerminalIntro>
+                    <AnimatedTimeline></AnimatedTimeline>
                     {/*<GithubActivity></GithubActivity>*/}
                 </div>
                 {/*<div className={""}>*/}

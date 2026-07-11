@@ -5,13 +5,13 @@ export function Footer() {
     return (
         <div className={"h-36 border-t text-center grid grid-cols-[1fr_1fr] items-center"}>
             <div className={"h-full flex flex-col justify-center items-center"}>
-                <img src={logo} alt={'rafiscodeforge'} className={'h-20'}/>
+                <img src={logo} alt={'rafiscodeforge'} className={'h-20 object-contain'}/>
                 <div className={"text-gray-400 text-sm"}>&copy; 2026 Rafael Molnar. All rights reserved.</div>
             </div>
             <div className={"h-full flex flex-col justify-center items-center"}>
                 <div className={""}>
                     <a href="https://github.com/nohabrafi" className={""}>
-                        <img src={logo_gh} alt={'my github page'} className={'h-8'}/>
+                        <img src={logo_gh} alt={'my github page'} className={'h-8 object-contain'}/>
                     </a>
                 </div>
             </div>
