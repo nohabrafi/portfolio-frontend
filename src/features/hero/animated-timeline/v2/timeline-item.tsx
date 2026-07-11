@@ -13,7 +13,7 @@ export default function TimelineItem({children, delay = 0, index}: { children: R
                     observer.disconnect(); // only pop in once, don't re-trigger on scroll up
                 }
             },
-            {threshold: 0.2}
+            {threshold: 0.9}
         );
 
         if (ref.current) observer.observe(ref.current);

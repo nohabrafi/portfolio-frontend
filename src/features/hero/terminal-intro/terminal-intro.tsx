@@ -94,8 +94,8 @@ export function TerminalIntro() {
     }
 
     return (
-        <div ref={containerRef} className="dev-border  lg:w-full h-full flex justify-center items-center flex-col font-mono text-left lg:text-xl text-sm pt-10 pb-10">
-            <div className="lg:w-5/6 h-full">
+        <div ref={containerRef} className="h-[600px] lg:h-[700px] flex justify-center items-center flex-col font-mono text-left lg:text-xl text-xs pt-10 pb-10">
+            <div className={"px-10 lg:px-0 lg:w-1/2 h-full"}>
                 <div className="h-full w-full overflow-hidden rounded-xl border border-border/50 text-left shadow-lg bg-gray-900/70">
                     <div className="h-13 lg:h-15 grid grid-cols-3 border-b border-zinc-800 px-4 py-2.5 bg-gray-800/50 ">
                         <div className={"flex flex-row gap-2 items-center"}>
