@@ -106,6 +106,10 @@
     --sidebar-ring: oklch(0.556 0 0);
 }
 
+.dev-border {
+    border: 2px dashed #9711f3;
+}
+
 .cool-bg {
     position: fixed;
     inset: 0;
