@@ -12,11 +12,11 @@ export default function HomePage() {
     return (
         <>
             <div className={"flex flex-col gap-32"}>
-                <div className={"flex flex-col h-[3000px]"}>
+                <div className={"dev-border grid grid-rows-[1fr_2fr_1fr]"}>
                     {/* the "wow, how'd they do that" bucket */}
                     <TerminalIntro></TerminalIntro>
                     <AnimatedTimeline></AnimatedTimeline>
-                    {/*<GithubActivity></GithubActivity>*/}
+                    <GithubActivity></GithubActivity>
                 </div>
                 {/*<div className={""}>*/}
                     {/* Projects */}

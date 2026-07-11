@@ -94,20 +94,24 @@ export function TerminalIntro() {
     }
 
     return (
-        <div ref={containerRef} className="w-full h-1/3 flex justify-center items-center flex-col font-mono text-left text-xl">
-            <div className="w-5/6 h-full pt-10">
+        <div ref={containerRef} className="dev-border  lg:w-full h-full flex justify-center items-center flex-col font-mono text-left lg:text-xl text-sm pt-10 pb-10">
+            <div className="lg:w-5/6 h-full">
                 <div className="h-full w-full overflow-hidden rounded-xl border border-border/50 text-left shadow-lg bg-gray-900/70">
-                    <div className="h-15 grid grid-cols-3 border-b border-zinc-800 px-4 py-2.5 bg-gray-800/50 ">
+                    <div className="h-13 lg:h-15 grid grid-cols-3 border-b border-zinc-800 px-4 py-2.5 bg-gray-800/50 ">
                         <div className={"flex flex-row gap-2 items-center"}>
-                            <div className="size-4 rounded-full bg-red-500"></div>
-                            <div className="size-4 rounded-full bg-yellow-500"></div>
-                            <div className="size-4 rounded-full bg-green-500"></div>
+                            <div className="size-3 lg:size-4 rounded-full bg-red-500"></div>
+                            <div className="size-3 lg:size-4 rounded-full bg-yellow-500"></div>
+                            <div className="size-3 lg:size-4 rounded-full bg-green-500"></div>
                         </div>
                         <div className={"flex items-center justify-center text-center"}>
-                            <span className="ml-2 font-mono text-[1.2rem] text-zinc-200">Terminal</span>
+                            <span className=" font-mono text-sm lg:text-lg text-zinc-200">Terminal</span>
                         </div>
                         <div className={"flex items-center justify-end"}>
-                            {animationFinished && <Button className={"border-border/50 bg-transparent hover:bg-border/50"} onClick={runSequence}>Replay Animation</Button>}
+                            {animationFinished && <Button className={"border-border/50 bg-transparent hover:bg-border/50"} onClick={runSequence}>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="white" fill="white">
+                                    <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
+                                </svg>
+                            </Button>}
                         </div>
                     </div>
                     <div className="p-2">
