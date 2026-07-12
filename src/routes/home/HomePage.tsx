@@ -18,7 +18,7 @@ export default function HomePage() {
             <div className={"flex flex-col gap-32 pt-40"}>
                 <div className={" grid grid-rows-[1fr_3fr_1fr] gap-80"}>
                     {/* the "wow, how'd they do that" bucket */}
-                    {/*<TerminalIntro></TerminalIntro>*/}
+                    <TerminalIntro></TerminalIntro>
                     <AnimatedTimeline></AnimatedTimeline>
                     {/*<GithubActivity></GithubActivity>*/}
                 </div>
