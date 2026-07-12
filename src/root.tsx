@@ -49,11 +49,12 @@ export function Layout({children}: { children: React.ReactNode; }) {
 
 export default function App() {
     const {theme} = useLoaderData<typeof loader>();
+    const showAnimatedBg = true;
 
     return (
         <ThemeProvider defaultTheme={theme}>
             <div className={"cool-bg"}>
-                <LightPillar
+                {showAnimatedBg && <LightPillar
                     topColor="#5227FF"
                     bottomColor="#FF9FFC"
                     intensity={1}
@@ -66,7 +67,7 @@ export default function App() {
                     interactive={false}
                     mixBlendMode="normal"
                     quality="medium"
-                />
+                    />}
             </div>
             <div className={"page-content"}>
                 <Navbar2/>

@@ -44,8 +44,7 @@ export function Navbar2() {
 
 
     return (
-        // <div ref={ref} className="sticky top-0 left-0 z-50 max-h-max">
-        <div className="sticky top-0 left-0 z-50 max-h-max border-b border-border/50">
+        <div className="sticky top-0 left-0 z-50 max-h-max">
             <nav
                 className={'backdrop-blur-md w-full grid grid-cols-[1fr_2fr_1fr] items-center px-4 md:px-16 lg:px-24 xl:px-32 transition-all duration-500 py-4 md:py-6'}>
 
