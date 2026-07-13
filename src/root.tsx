@@ -14,8 +14,9 @@ import {ThemeProvider} from "@/components/theme/theme-provider.tsx";
 import {getTheme} from "@/lib/theme.server.ts";
 import {Footer} from "@/components/footer/footer.tsx";
 import * as React from "react";
-import LaserFlow from "@/components/laser-flow/laser-flow.tsx";
-import LightPillar from "@/components/light-pillar/light-pillar.tsx";
+import LaserFlow from "@/components/reactbits-backgrounds/laser-flow/laser-flow.tsx";
+import MyLightPillar from "@/components/reactbits-backgrounds/light-pillar/light-pillar.tsx";
+import FloatingLines from "@/components/reactbits-backgrounds/floating-lines/floating-lines.tsx";
 
 export async function loader({request}: LoaderFunctionArgs) {
     const theme = await getTheme(request);
@@ -54,20 +55,9 @@ export default function App() {
     return (
         <ThemeProvider defaultTheme={theme}>
             <div className={"cool-bg"}>
-                {showAnimatedBg && <LightPillar
-                    topColor="#5227FF"
-                    bottomColor="#FF9FFC"
-                    intensity={1}
-                    rotationSpeed={0.3}
-                    glowAmount={0.003}
-                    pillarWidth={3}
-                    pillarHeight={0.4}
-                    noiseIntensity={0.1}
-                    pillarRotation={50}
-                    interactive={false}
-                    mixBlendMode="normal"
-                    quality="medium"
-                    />}
+                {/*{showAnimatedBg && <MyLightPillar/>}*/}
+                {/*{showAnimatedBg && <LaserFlow/>}*/}
+                {showAnimatedBg && <FloatingLines/>}
             </div>
             <div className={"page-content"}>
                 <Navbar2/>

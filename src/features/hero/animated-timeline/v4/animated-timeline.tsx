@@ -10,20 +10,20 @@ type Event = {
 
 
 const events2: Event[] = [
-    {
-        date: "13.10.2000",
-        role: "Start of Everything",
-        company: "",
-        description: "On a wonderful autumn day I was born.",
-        techstack: []
-    },
-    {
-        date: "2000 - 2015 June",
-        role: "Usual life starting things.",
-        company: "",
-        description: "As a kid I was always interested in how things work. First mechanical stuff and later more and more computers and IT. Even back then I was wondering what the 'http' and 'https' mean in the URLs.",
-        techstack: []
-    },
+    // {
+    //     date: "13.10.2000",
+    //     role: "Start of Everything",
+    //     company: "",
+    //     description: "On a wonderful autumn day I was born.",
+    //     techstack: []
+    // },
+    // {
+    //     date: "2000 - 2015 June",
+    //     role: "Usual life starting things.",
+    //     company: "",
+    //     description: "As a kid I was always interested in how things work. First mechanical stuff and later more and more computers and IT. Even back then I was wondering what the 'http' and 'https' mean in the URLs.",
+    //     techstack: []
+    // },
     {
         date: "2015 September - 2021 May",
         role: "Student of the Austrian Technical Collage",
@@ -87,19 +87,26 @@ const events1: Event[] = [
 
 // todo: calculate index % 2 === 0 only once
 
-function Dot({index = 1}: { index?: number }) {
+function Dot({even}: { even: boolean }) {
 
-    const even = index % 2 === 0;
     const dotSize = 20;
-    const dotTranslate = dotSize / 2;
+    const dotSizeString = dotSize.toString() + 'px';
+    const dotTranslateString = (dotSize / 2).toString() + 'px';
 
     return (
         <div style={{
             justifyContent: even ? 'start' : 'end',
-            transform: even ? `translate(-${dotTranslate}px)` : `translate(${dotTranslate}px)`
+            transform: even ? `translate(-${dotTranslateString})` : `translate(${dotTranslateString})`,
+            // position: "relative",
+            // left: "0"
         }}
-             className={'w-full h-full flex items-center'}>
-            <div className={`h-[${dotSize}px] w-[${dotSize}px] bg-blue-500 rounded-full`}></div>
+             className={'hidden w-full h-full md:flex items-center'}>
+            <div
+                style={{
+                    width: dotSizeString,
+                    height: dotSizeString
+                }}
+                className={`bg-blue-500 rounded-full`}></div>
         </div>
     )
 }
@@ -110,13 +117,14 @@ function TimeLineItem({event, index}: { event: Event, index: number }) {
 
     return (
         <>
-            <Dot index={index}/>
-            <div style={{
-                gridColumn: index % 2 === 0 ? '1' : '2',
-                gridRow: index + 1
-            }}>
+            <Dot even={even}/>
+            <div
+                className={`col-1 ${even ? 'md:col-1' : 'md:col-2'}`}
+                style={{
+                    gridRow: index + 1
+                }}>
                 <Reveal
-                    className={`flex flex-col justify-center items-center text-center ${even ? ' 2xl:items-end 2xl:text-right' : '2xl:items-start 2xl:text-left'}  gap-4 mx-5  p-5 lg:p-10 bg-gray-800/30 rounded-2xl border-1 border-gray-700`}
+                    className={`flex flex-col justify-center items-center text-center ${even ? '2xl:items-end 2xl:text-right' : '2xl:items-start 2xl:text-left'}  gap-4 mx-5  p-5 lg:p-10 bg-gray-800/30 rounded-2xl border-1 border-gray-700`}
                     key={index}
                     delay={index * 200}>
                     {/*TODO: put dates next to the dots on the opposite side and make responsive*/}
@@ -149,11 +157,16 @@ export function AnimatedTimeline() {
     const gridRows = 'grid-rows-' + events.length.toString();
 
     return (
-        <div className={'w-full h-max flex justify-center items-center'}>
-            <div className={'h-[1900px] border-1 border-blue-500 absolute left-1/2 ml-[-1px]'}></div>
-            <div className={`max-w-2/3 grid grid-cols-2 ${gridRows} py-30`}>
-                {events.map((event, index) => <TimeLineItem event={event} index={index} key={index}/>)}
+        <div>
+            <div className={'text-white my-10 md:my-20 text-2xl'}>My Journey So Far</div>
+            <div className={'w-full h-max flex justify-center flex-col items-center relative'}>
+
+                <div className={'hidden md:block top-0 bottom-0 border-1 border-blue-500 absolute left-1/2 -ml-px'}></div>
+                <div className={`max-w-2/3 grid grid-cols-1 md:grid-cols-2 ${gridRows} py-10 md:py-30 gap-y-10`}>
+                    {events.map((event, index) => <TimeLineItem event={event} index={index} key={index}/>)}
+                </div>
             </div>
         </div>
+
     )
 }

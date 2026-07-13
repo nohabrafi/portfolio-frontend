@@ -22,7 +22,6 @@
     "noFallthroughCasesInSwitch": true,
 
     /* configuring @/* alias */
-    "baseUrl": ".",
     "paths": {
       "@/*": [
         "./src/*"

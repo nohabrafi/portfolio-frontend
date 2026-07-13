@@ -9,5 +9,5 @@ export const PAGES = {
         projectsPage: rootPath + '/projects/ProjectsPage.tsx',
     },
     viteDefault: rootPath + '/vite_default/ViteDefault.tsx',
-    setTheme: rootPath + '/set-theme.tsx'
+    // setTheme: rootPath + '/set-theme.tsx'
 } as const;
