@@ -11,12 +11,12 @@ import {HowThisSiteRuns} from "@/features/devops-dashboard/how-this-site-runs/ho
 import {ServerStatus} from "@/features/devops-dashboard/server-status/server-status.tsx";
 import {VisitorCounter} from "@/features/devops-dashboard/visitor-counter/visitor-counter.tsx";
 
-export default function HomePage() {
+export default function Home() {
 
     return (
         <>
             <div className={"flex flex-col gap-32 pt-40"}>
-                <div className={" grid grid-rows-[1fr_3fr_1fr] gap-80"}>
+                <div className={" grid grid-rows-[1fr_3fr] gap-80"}>
                     {/* the "wow, how'd they do that" bucket */}
                     <TerminalIntro></TerminalIntro>
                     <AnimatedTimeline></AnimatedTimeline>

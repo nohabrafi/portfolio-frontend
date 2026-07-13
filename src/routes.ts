@@ -11,6 +11,8 @@ import {PAGES} from "./routes/paths";
 export default [
     index(PAGES.home),
     route("projects",PAGES.projects.projectsPage),
+    route("resume",PAGES.resume),
+    route("contact",PAGES.contact),
     // route("set-theme", PAGES.setTheme),
-    // route("*?", "./routes/home/HomePage.tsx")
+    route("*", PAGES.notfound)
 ] satisfies RouteConfig;
