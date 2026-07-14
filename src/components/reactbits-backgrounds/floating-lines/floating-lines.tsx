@@ -260,11 +260,11 @@ export default function FloatingLines({
                                           middleWavePosition,
                                           bottomWavePosition = { x: 2.0, y: -0.7, rotate: -1 },
                                           animationSpeed = 1,
-                                          interactive = true,
+                                          interactive = false,
                                           bendRadius = 5.0,
                                           bendStrength = -0.5,
                                           mouseDamping = 0.05,
-                                          parallax = true,
+                                          parallax = false,
                                           parallaxStrength = 0.2,
                                           mixBlendMode = 'screen'
                                       }: FloatingLinesProps) {
@@ -509,28 +509,4 @@ export default function FloatingLines({
             }}
         />
     );
-}
-
-export function MyFloatingLines(){
-    return(
-        <div style={{ width: '100%', height: '600px', position: 'relative' }}>
-            <FloatingLines
-                enabledWaves={["top","middle","bottom"]}
-                // Array - specify line count per wave; Number - same count for all waves
-                lineCount={8}
-                // Array - specify line distance per wave; Number - same distance for all waves
-                lineDistance={8}
-                bendRadius={8}
-                bendStrength={-2}
-                interactive
-                parallax={true}
-                animationSpeed={1}
-                linesGradient={["#e945f5","#6f6f6f", "#6a6a6a"]}
-                // gradientStart="#e945f5"
-                // gradientMid="#6f6f6f"
-                // gradientEnd="#6a6a6a"
-            />
-        </div>
-
-    )
 }

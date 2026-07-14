@@ -8,7 +8,6 @@ import {
     useLoaderData
 } from "react-router";
 import './styles/global.css'
-import {Navbar} from "@/components/navbar/navbar.tsx";
 import {Navbar2} from "@/components/navbar2/navbar2.tsx";
 import {ThemeProvider} from "@/components/theme/theme-provider.tsx";
 import {getTheme} from "@/lib/theme.server.ts";
