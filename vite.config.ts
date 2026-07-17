@@ -3,6 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import {defineConfig} from 'vite'
 import {reactRouter} from "@react-router/dev/vite";
 import svgr from 'vite-plugin-svgr';
+import pkg from './package.json' with {type: 'json'};
 
 
 // Explanation from Claude:
@@ -21,6 +22,9 @@ function forceExitPlugin() {
 }
 
 export default defineConfig({
+    define: {
+        __APP_VERSION__: JSON.stringify(pkg.version),
+    },
     server: {
         port: 3000,
         host: true
