@@ -8,7 +8,7 @@ const LINES = [
     {prompt: 'guest@portfolio:~$ ', text: 'git log --oneline -3', output: 'a3f9c1 fix race condition in job queue'},
     {prompt: 'guest@portfolio:~$ ', text: 'cat coffee_consumed.log | wc -l', output: 'too many to count'},
     {prompt: 'guest@portfolio:~$ ', text: 'echo $CURRENT_STATUS', output: 'available for hire'},
-    {prompt: 'guest@portfolio:~$ ', text: 'cat contact.txt', output: 'reach me at rafael.molnar@protonmail.com or scroll ↓↓↓'}
+    {prompt: 'guest@portfolio:~$ ', text: 'cat contact.txt', output: 'reach me at rafael.molnar@protonmail.com'}
 ];
 const defaultLine = {prompt: 'guest@portfolio:~$ ', text: '', output: ''};
 
