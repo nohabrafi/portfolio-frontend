@@ -5,7 +5,21 @@ import {reactRouter} from "@react-router/dev/vite";
 import svgr from 'vite-plugin-svgr';
 
 
-// https://vite.dev/config/
+// Explanation from Claude:
+/* When ssr: false, React Router uses Vite's static build (vite build --mode spa) which generates a static index.html. After the build completes, the process doesn't self-terminate because an internal watcher or handle (likely a Vite plugin or the SPA renderer) keeps the Node.js event loop alive — it never calls process.exit().
+With ssr: true, React Router runs a proper server build that exits cleanly after writing its output files, because that code path was designed with CLI termination in mind.
+
+The closeBundle hook fires after Vite finishes writing all files — 2000ms gives it time to flush.
+*/
+function forceExitPlugin() {
+    return {
+        name: 'force-exit',
+        closeBundle() {
+            setTimeout(() => process.exit(0), 2000);
+        }
+    };
+}
+
 export default defineConfig({
     server: {
         port: 3000,
@@ -14,7 +28,8 @@ export default defineConfig({
     plugins: [
         reactRouter(),
         tailwindcss(),
-        svgr()
+        svgr(),
+        forceExitPlugin()
     ],
     resolve: {
         alias: {

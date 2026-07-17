@@ -34,7 +34,8 @@ export function Layout({children}: { children: React.ReactNode; }) {
                 name="viewport"
                 content="width=device-width, initial-scale=1.0"
             />
-            <title>My App</title>
+            <title>rafiscodeforge</title>
+            <link rel="icon" href="/rafi_logo2.png"/>
             <Meta/>
             <Links/>
         </head>
