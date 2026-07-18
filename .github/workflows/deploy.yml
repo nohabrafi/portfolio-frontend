@@ -19,13 +19,13 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-      - name: Check build output
-        run: ls -la
+#      - name: Check build output
+#        run: ls -la
       - name: Deploy
         uses: burnett01/rsync-deployments@v9
         with:
           switches: -avzr --delete --progress --stats
-          path: .build/
+          path: build/
           remote_path: ${{ secrets.REMOTE_PATH }} # ex: /var/www/html/
           remote_host: ${{ secrets.REMOTE_HOST }} # ex: example.com
 #          remote_port: ${{ secrets.REMOTE_PORT }} # ex: 22
