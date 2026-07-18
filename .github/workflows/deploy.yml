@@ -12,17 +12,17 @@ jobs:
       contents: write
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
       - run: npm ci
       - run: npm run build
       - name: Deploy
         uses: burnett01/rsync-deployments@v9
         with:
           switches: -avzr --delete --progress --stats
-          path: src/
+          path: src/build/
           remote_path: ${{ secrets.REMOTE_PATH }} # ex: /var/www/html/
           remote_host: ${{ secrets.REMOTE_HOST }} # ex: example.com
 #          remote_port: ${{ secrets.REMOTE_PORT }} # ex: 22
