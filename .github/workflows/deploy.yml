@@ -18,6 +18,9 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npm run build
+
+      - name: Check build output
+        run: ls -la
       - name: Deploy
         uses: burnett01/rsync-deployments@v9
         with:
