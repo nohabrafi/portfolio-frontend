@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "deploy": "./auto-git-tag.sh && rsync -avz --progress --stats build/ portfolio-vps:/var/www/portfolio/dist/"
+    "deploy": "rsync -avz --progress --stats build/ portfolio-vps:/var/www/portfolio/dist/"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
