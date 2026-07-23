@@ -160,7 +160,6 @@ export function AnimatedTimeline() {
         <div>
             <div className={'text-white my-10 md:my-20 text-2xl'}>My Journey So Far</div>
             <div className={'w-full h-max flex justify-center flex-col items-center relative'}>
-
                 <div className={'hidden md:block top-0 bottom-0 border-1 border-blue-500 absolute left-1/2 -ml-px'}></div>
                 <div className={`max-w-2/3 grid grid-cols-1 md:grid-cols-2 ${gridRows} py-10 md:py-30 gap-y-10`}>
                     {events.map((event, index) => <TimeLineItem event={event} index={index} key={index}/>)}

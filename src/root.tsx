@@ -16,6 +16,12 @@ import * as React from "react";
 import LaserFlow from "@/components/reactbits-backgrounds/laser-flow/laser-flow.tsx";
 import MyLightPillar from "@/components/reactbits-backgrounds/light-pillar/light-pillar.tsx";
 import FloatingLines from "@/components/reactbits-backgrounds/floating-lines/floating-lines.tsx";
+import {
+   QueryClient,
+   QueryClientProvider
+} from '@tanstack/react-query';
+
+const queryClient = new QueryClient();
 
 export async function loader({request}: LoaderFunctionArgs) {
     const theme = await getTheme(request);
@@ -54,18 +60,20 @@ export default function App() {
 
     return (
         <ThemeProvider defaultTheme={theme}>
-            <div className={"cool-bg"}>
-                {/*{showAnimatedBg && <MyLightPillar/>}*/}
-                {/*{showAnimatedBg && <LaserFlow/>}*/}
-                {showAnimatedBg && <FloatingLines/>}
-            </div>
-            <div className={"page-content"}>
-                <Navbar2/>
-                <div className="mx-auto flex min-h-svh max-w-full flex-col text-center">
-                    <Outlet/>
+            <QueryClientProvider client={queryClient}>
+                <div className={"cool-bg"}>
+                    {/*{showAnimatedBg && <MyLightPillar/>}*/}
+                    {/*{showAnimatedBg && <LaserFlow/>}*/}
+                    {showAnimatedBg && <FloatingLines/>}
                 </div>
-                <Footer/>
-            </div>
+                <div className={"page-content"}>
+                    <Navbar2/>
+                    <div className="mx-auto flex min-h-svh max-w-full flex-col text-center">
+                        <Outlet/>
+                    </div>
+                    <Footer/>
+                </div>
+            </QueryClientProvider>
         </ThemeProvider>
     );
 }
