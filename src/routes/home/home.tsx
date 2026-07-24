@@ -20,10 +20,10 @@ export default function Home() {
             <div className={"flex flex-col gap-32 pt-40"}>
                 <div className={" grid grid-rows gap-80"}>
                     {/* the "wow, how'd they do that" bucket */}
-                    {/*<Greeter></Greeter>*/}
-                    {/*<Scrollpls></Scrollpls>*/}
-                    {/*<TerminalIntro></TerminalIntro>*/}
-                    {/*<AnimatedTimeline></AnimatedTimeline>*/}
+                    <Greeter></Greeter>
+                    <Scrollpls></Scrollpls>
+                    <TerminalIntro></TerminalIntro>
+                    <AnimatedTimeline></AnimatedTimeline>
                     <GithubActivity></GithubActivity>
                 </div>
                 {/*<div className={""}>*/}

@@ -1,6 +1,7 @@
 import {useQuery} from "@tanstack/react-query";
 import {GitCommitIcon} from "lucide-react";
-import {useState} from 'react';
+import avatar from '@/assets/GitHub_Invertocat_White.png';
+import {format, formatDistanceToNow} from 'date-fns';
 
 
 async function getCommits() {
@@ -35,6 +36,47 @@ function CommitSkeleton() {
     );
 }
 
+function CommitHistory({data, title}: {data: any, title: string }) {
+    return (
+        <div className={'h-200 w-90 md:w-4/5 2xl:w-1/2  bg-[#212830]/80 rounded-md p-2 md:p-10 mb-10'}>
+            <div className={'h-full w-full overflow-auto scrollbar-thin'}>
+                <div className={'text-gray-200 text-left text-2xl mb-5'}>{title}</div>
+                <div className={''}>
+                    {data.map((commitDate: any, i: number) => (
+                        <div key={i}>
+                            <div className={'text-[#8f969f] flex flex-row justify-start items-center gap-3 p-2'}>
+                                <GitCommitIcon size={25} color={'#6a7282'}/>
+                                <div className={'text-sm xl:text-md'}>Commits on {format(commitDate.date, 'LLL d, y')}</div>
+                            </div>
+
+                            <div className={'flex flex-row'}>
+                                <div className={'hidden lg:block w-5 border-r-2 border-gray-500'}></div>
+                                <div className={'m-5 grow grid grid-cols-1 gap-px'}>
+                                    {commitDate.commits.map((commit: any, i: number) => (
+                                        <div key={i}
+                                            className={`flex flex-row p-3  justify-between text-[#d1d7e0] h-25 outline-1 outline-gray-500 ${i === 0 ? 'rounded-t-sm' : ''} ${i === commitDate.commits.length - 1 ? 'rounded-b-sm' : ''}`}>
+                                            <div className={'flex flex-col justify-between'}>
+                                                <div className={'flex justify-start text-sm lg:text-md text-left'}>{commit.message}</div>
+                                                <div className={'flex flex-row text-xs lg:text-sm gap-3'}>
+                                                    <div className={'rounded-full overflow-hidden h-6 w-6'}><img alt={''} src={commit?.avatarUrl ?? avatar}/></div>
+                                                    <div
+                                                        className={'flex justify-center items-center text-left text-gray-500'}>{commit.username ?? commit.author} commited {formatDistanceToNow(commit.date, {addSuffix: true})}</div>
+                                                </div>
+                                            </div>
+                                            <div className={'flex justify-center content-center items-center text-xs lg:text-sm text-center'}>{commit.sha}</div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+    )
+}
+
 function groupCommitsByDate(data: any) {
     const groups = data.reduce((accumulator: any, commit: any) => {
         const date = commit.date.split('T')[0];
@@ -58,7 +100,8 @@ function groupCommitsByDate(data: any) {
 
 export function GithubActivity() {
 
-    let groupedCommits: any[] = [];
+    let groupedCommitsBackend: any[] | null= null;
+    let groupedCommitsFrontend: any[] | null = null;
 
     const {isPending, isError, data, error} = useQuery({
         queryKey: ['getCommits'],
@@ -66,40 +109,22 @@ export function GithubActivity() {
     });
 
     if (data) {
-        groupedCommits = groupCommitsByDate(data?.portfolio);
-        console.log(groupedCommits)
+        groupedCommitsBackend = groupCommitsByDate(data?.rafi_backend);
+        groupedCommitsFrontend = groupCommitsByDate(data?.portfolio);
     }
 
 
     return (
         <div className={"w-full h-full flex flex-col content-center items-center justify-center mb-50"}>
-            <div className={'w-[1000px]  bg-[#212830]'}>
-                <div>
-                    <div className={''}>
-                        {groupedCommits.map((commitDate: any) => (
-                            <div>
-                                <div className={'text-[#8f969f] flex flex-row justify-start items-center gap-3 p-2  text-xl'}>
-                                    <GitCommitIcon size={25} color={'#6a7282'}/>
-                                    <div>Commits on {commitDate.date}</div>
-                                </div>
-
-                                <div className={'flex flex-row'}>
-                                    <div className={'w-5 border-r-2 border-gray-500'}></div>
-                                    <div className={'m-5'}>{commitDate.commits.map((commit: any, index: number) => (
-                                        <div className={`text-[#d1d7e0] h-12 border-1 border-gray-500 ${index === 0 ? 'rounded-t-sm' : ''} ${index === commitDate.commits.length - 1 ? 'rounded-b-sm' : ''}`}>
-                                            {commit.message}
-                                        </div>
-                                    ))}
-                                    </div>
-                                </div>
-
-                            </div>
-                        ))}
-                    </div>
-
+            {
+                !isError &&
+                <>
+                    <div className={'text-gray-200 font-mono text-xl lg:text-4xl mb-10'}>Commit history of this project</div>
                     {isPending && <CommitSkeleton></CommitSkeleton>}
-                </div>
-            </div>
+                    {groupedCommitsFrontend && <CommitHistory data={groupedCommitsFrontend} title={'Frontend'}/>}
+                    {groupedCommitsBackend && <CommitHistory data={groupedCommitsBackend} title={'Backend'}/>}
+                </>
+            }
         </div>
     )
 }
