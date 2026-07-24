@@ -5,8 +5,7 @@ import {format, formatDistanceToNow} from 'date-fns';
 
 
 async function getCommits() {
-    // const url = 'https://api.rafiscodeforge.dev/commits';
-    const url = 'http://localhost:3002/commits';
+    const url = import.meta.env.NODE_ENV === 'development' ? 'http://localhost:3002/commits' : 'https://api.rafiscodeforge.dev/commits';
 
     const response = await fetch(url);
 
