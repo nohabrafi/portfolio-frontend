@@ -38,6 +38,7 @@ function CommitSkeleton() {
 function CommitHistory({data, title}: {data: any, title: string }) {
     return (
         <div className={'h-200 w-90 md:w-4/5 2xl:w-1/2  bg-[#212830]/80 rounded-md p-2 md:p-10 mb-10'}>
+
             <div className={'text-gray-200 text-left text-2xl mb-5'}>{title}</div>
             <div className={'h-full w-full overflow-auto scrollbar-thin'}>
                 <div className={''}>
