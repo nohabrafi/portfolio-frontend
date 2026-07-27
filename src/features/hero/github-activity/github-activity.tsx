@@ -53,7 +53,7 @@ function CommitHistory({data, title}: {data: any, title: string }) {
                                 <div className={'m-5 grow grid grid-cols-1 gap-px'}>
                                     {commitDate.commits.map((commit: any, i: number) => (
                                         <div key={i}
-                                            className={`flex flex-row p-3  justify-between text-[#d1d7e0] h-25 outline-1 outline-gray-500 ${i === 0 ? 'rounded-t-sm' : ''} ${i === commitDate.commits.length - 1 ? 'rounded-b-sm' : ''}`}>
+                                            className={`hover:bg-gray-700/80 flex flex-row p-3  justify-between text-[#d1d7e0] h-25 outline-1 outline-gray-500 ${i === 0 ? 'rounded-t-sm' : ''} ${i === commitDate.commits.length - 1 ? 'rounded-b-sm' : ''}`}>
                                             <div className={'flex flex-col justify-between'}>
                                                 <div className={'flex justify-start text-sm lg:text-md text-left'}>{commit.message}</div>
                                                 <div className={'flex flex-row text-xs lg:text-sm gap-3'}>
