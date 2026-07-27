@@ -5,7 +5,7 @@ import {format, formatDistanceToNow} from 'date-fns';
 
 
 async function getCommits() {
-    const url = import.meta.env.NODE_ENV === 'development' ? 'http://localhost:3002/commits' : 'https://api.rafiscodeforge.dev/commits';
+    const url = import.meta.env.PROD ? 'https://api.rafiscodeforge.dev/commits' : 'http://localhost:3002/commits';
 
     const response = await fetch(url);
 
@@ -35,7 +35,7 @@ function CommitSkeleton() {
     );
 }
 
-function CommitHistory({data, title}: {data: any, title: string }) {
+function CommitHistory({data, title}: { data: any, title: string }) {
     return (
         <div className={'h-200 w-90 md:w-4/5 2xl:w-1/2  bg-[#212830]/80 rounded-md p-2 md:p-10 mb-10'}>
 
@@ -54,7 +54,7 @@ function CommitHistory({data, title}: {data: any, title: string }) {
                                 <div className={'m-5 grow grid grid-cols-1 gap-px'}>
                                     {commitDate.commits.map((commit: any, i: number) => (
                                         <div key={i}
-                                            className={`hover:bg-gray-700/80 flex flex-row p-3  justify-between text-[#d1d7e0] h-25 outline-1 outline-gray-500 ${i === 0 ? 'rounded-t-sm' : ''} ${i === commitDate.commits.length - 1 ? 'rounded-b-sm' : ''}`}>
+                                             className={`hover:bg-gray-700/80 flex flex-row p-3  justify-between text-[#d1d7e0] h-25 outline-1 outline-gray-500 ${i === 0 ? 'rounded-t-sm' : ''} ${i === commitDate.commits.length - 1 ? 'rounded-b-sm' : ''}`}>
                                             <div className={'flex flex-col justify-between'}>
                                                 <div className={'flex justify-start text-sm lg:text-md text-left'}>{commit.message}</div>
                                                 <div className={'flex flex-row text-xs lg:text-sm gap-3'}>
@@ -78,6 +78,7 @@ function CommitHistory({data, title}: {data: any, title: string }) {
 }
 
 function groupCommitsByDate(data: any) {
+    if (!data) return null;
     const groups = data.reduce((accumulator: any, commit: any) => {
         const date = commit.date.split('T')[0];
         if (!accumulator[date]) {
@@ -100,7 +101,7 @@ function groupCommitsByDate(data: any) {
 
 export function GithubActivity() {
 
-    let groupedCommitsBackend: any[] | null= null;
+    let groupedCommitsBackend: any[] | null = null;
     let groupedCommitsFrontend: any[] | null = null;
 
     const {isPending, isError, data, error} = useQuery({
@@ -108,18 +109,17 @@ export function GithubActivity() {
         queryFn: getCommits
     });
 
-    if (data) {
+    if (data && data?.length !== 0 && !error) {
         groupedCommitsBackend = groupCommitsByDate(data?.rafi_backend);
         groupedCommitsFrontend = groupCommitsByDate(data?.portfolio);
     }
-
 
     return (
         <div className={"w-full h-full flex flex-col content-center items-center justify-center mb-50"}>
             {
                 !isError &&
                 <>
-                    <div className={'text-gray-200 font-mono text-xl lg:text-4xl mb-10'}>Commit history of this project</div>
+                    {(groupedCommitsFrontend && groupedCommitsBackend) && <div className={'text-gray-200 font-mono text-xl lg:text-4xl mb-10'}>Commit history of this project</div>}
                     {isPending && <CommitSkeleton></CommitSkeleton>}
                     {groupedCommitsFrontend && <CommitHistory data={groupedCommitsFrontend} title={'Frontend'}/>}
                     {groupedCommitsBackend && <CommitHistory data={groupedCommitsBackend} title={'Backend'}/>}
