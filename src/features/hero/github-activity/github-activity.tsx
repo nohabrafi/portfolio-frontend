@@ -89,9 +89,14 @@ function groupCommitsByDate(data: any) {
     }, {});
 
     const groupArrays = Object.keys(groups).map((date) => {
+
+        const sortedCommits = groups[date].sort((a: any, b: any) => {
+            return new Date(b.date - a.date);
+        });
+
         return {
             date,
-            commits: groups[date]
+            commits: sortedCommits.reverse()
         };
     });
 
