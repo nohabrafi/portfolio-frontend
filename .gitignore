@@ -26,3 +26,4 @@ dist-ssr
 build
 .react-router
 .env
+.env.development

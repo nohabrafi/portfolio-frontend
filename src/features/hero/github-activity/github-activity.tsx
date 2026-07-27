@@ -5,9 +5,7 @@ import {format, formatDistanceToNow} from 'date-fns';
 
 
 async function getCommits() {
-    const url = import.meta.env.PROD ? 'https://api.rafiscodeforge.dev/commits' : 'http://localhost:3002/commits';
-
-    const response = await fetch(url);
+    const response = await fetch(import.meta.env.VITE_API_URL);
 
     if (!response.ok) {
         throw new Error(`Response status: ${response.status}`);
@@ -37,8 +35,7 @@ function CommitSkeleton() {
 
 function CommitHistory({data, title}: { data: any, title: string }) {
     return (
-        <div className={'h-200 w-90 md:w-4/5 2xl:w-1/2  bg-[#212830]/80 rounded-md p-2 md:p-10 mb-10'}>
-
+        <div className={'flex flex-col h-200 w-90 md:w-4/5 2xl:w-1/2  bg-[#212830]/80 rounded-md p-2 md:p-10 mb-10'}>
             <div className={'text-gray-200 text-left text-2xl mb-5'}>{title}</div>
             <div className={'h-full w-full overflow-auto scrollbar-thin'}>
                 <div className={''}>
@@ -90,13 +87,13 @@ function groupCommitsByDate(data: any) {
 
     const groupArrays = Object.keys(groups).map((date) => {
 
-        const sortedCommits = groups[date].sort((a: any, b: any) => {
-            return new Date(b.date - a.date);
-        });
+        // const sortedCommits = groups[date].sort((a: any, b: any) => {
+        //     return new Date(b.date - a.date);
+        // });
 
         return {
             date,
-            commits: sortedCommits.reverse()
+            commits: groups[date]
         };
     });
 
