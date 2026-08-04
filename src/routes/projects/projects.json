@@ -5,7 +5,7 @@
     "techStack": ["React", "Typescript", "GraphQL", "Nodejs", "Postgres"],
     "date": "2022 - 2025",
     "company": "Vougee/Zentatec Gmbh",
-    "image_src": "core_fintech/1.jpg",
+    "image_src": "/my_projects/core_fintech/1.jpg",
     "description": "A full-stack fintech application enabling users to onboard seamlessly with a complete KYC verification workflow powered by a third-party identity provider. Users can explore and invest in a range of digital financial products, including cryptocurrency-based yield instruments. The platform features a referral and network system that connects users within a community-driven investment structure, alongside flexible payment processing through Stripe, Mollie, and major cryptocurrencies."
   },
   {
@@ -23,7 +23,7 @@
     "techStack": "",
     "date": "2024",
     "company": "Vougee/Zentatec Gmbh",
-    "image_src": "swap/1.png",
+    "image_src": "/my_projects/swap/1.png",
     "description": "A decentralized exchange application enabling real on-chain swaps between digital assets, built on a proprietary blockchain. Users can seamlessly trade tokens directly through smart contract interactions, with all transactions settled transparently on-chain."
   },
   {
@@ -40,7 +40,7 @@
     "title": "5.) Support & Helpdesk System",
     "techStack": "",
     "date": "2024",
-    "company": "Vougee/Zentatec Gmbh",
+    "company": "/my_projects/Vougee/Zentatec Gmbh",
     "image_src": "sts/1.png",
     "description": "A fully integrated customer support platform featuring a multi-role ticketing system, real-time live chat, and a self-service FAQ for common issues. Support staff operate through a structured workflow with role-based permissions and ticket status tracking, while users can raise tickets contextually from anywhere within the application."
   },
@@ -50,7 +50,7 @@
     "techStack": "",
     "date": "2026",
     "company": "",
-    "image_src": "portfolio/1.jpg",
+    "image_src": "/my_projects/portfolio/1.jpg",
     "description": "A self-built portfolio site serving as both a professional introduction and a personal sandbox — designed to present past and ongoing projects while doubling as a playground for experimenting with new technologies and ideas. Deployment is fully automated via GitHub Actions CI/CD pipelines — triggering on a version bump with 'npm version', with separate pipelines for the frontend and backend. The current app version is reflected live in the footer of the site."
   },
   {
@@ -59,7 +59,7 @@
     "techStack": "",
     "date": "2026",
     "company": "",
-    "image_src": "github_commits/1.png",
+    "image_src": "/my_projects/github_commits/1.png",
     "description": "Displayed on the portfolio as a GitHub-styled commit feed — powered by a custom webhook pipeline rather than direct GitHub API calls, avoiding rate limits entirely. A lightweight webhook receiver runs on a personal VPS via PM2, listening for GitHub push events, normalizing the payload, and persisting commits to a PostgreSQL database. The portfolio backend serves these with an in-memory cache layer for performance. For local development, instead of relying on smee.io (as suggested by GitHub's own docs), a custom webhook tunnel was built from scratch — a runner on the VPS and a client on the local machine communicating via Server-Sent Events, proxying live webhook calls directly to the local backend."
   },
   {
@@ -68,7 +68,7 @@
     "techStack": "",
     "date": "2026",
     "company": "",
-    "image_src": "vendure_shop/1.jpg",
+    "image_src": "/my_projects/vendure_shop/1.jpg",
     "description": "A webshop built on Vendure with the official Next.js storefront, extended with custom payment provider integrations including Stripe, Mollie, and Barion."
   },
   {

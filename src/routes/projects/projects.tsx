@@ -1,5 +1,5 @@
 import projects from "./projects.json";
-import example_image from "@/assets/my_projects/example.jpeg";
+import example_image from "../../../public/my_projects/example.jpeg";
 
 type Project = {
     show: boolean,
@@ -19,7 +19,7 @@ const projectsLength = projects.filter(p => p.show).length;
 function ProjectCard({p, last}: { p: Project, last: boolean }) {
     return (
         <div className={`flex flex-col justify-center items-center p-8 ${last ? "" : "border-b-1 border-gray-500"} `}>
-            <div className={'flex items-center justify-center'}>{p.image_src && <img src={'src/assets/my_projects/' + p.image_src} alt={"project-image"}></img>}</div>
+            <div className={'flex items-center justify-center'}>{p.image_src && <img src={p.image_src} alt={"project-image"}></img>}</div>
             <div className={'text-lg lg:text-2xl text-gray-200 p-6'}>{p.title}</div>
             <div className={'lg:w-1/3 text-sm lg:text-lg text-left text-gray-400 mb-10 pb-2'}>
                 {p.date && <div className={'flex flex-row justify-between'}>
