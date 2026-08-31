@@ -1,5 +1,4 @@
 import projects from "./projects.json";
-import example_image from "../../../public/my_projects/example.jpeg";
 
 type Project = {
     show: boolean,
@@ -11,12 +10,7 @@ type Project = {
     image_src: string
 }
 
-// todo: make a global Card component and use it everywhere to make looks consistent
-
-const projectsLength = projects.filter(p => p.show).length;
-
-
-function ProjectCard({p, last}: { p: Project, last: boolean }) {
+function ProjectCard({p}: { p: Project }) {
     return (
         <div className={`flex flex-col justify-center items-center border-1 border-gray-500 p-8 lg:p-20 rounded-lg bg-gray-800/60`}>
             <div className={'flex items-center justify-center'}>{p.image_src && <img className={'h-150 object-scale-down'} src={p.image_src} alt={"project-image"}></img>}</div>
@@ -51,8 +45,7 @@ export default function Projects() {
             <div className={'text-center text-gray-200 text-2xl font-mono m-5 border-b-2 border-gray-500'}>Projects I worked on</div>
             <div className={'lg:mx-10 flex flex-col justify-center gap-20 content-center items-center'}>
                 {(projects as Project[]).filter(p => p.show).map((p, i: number) => {
-                    const last = projectsLength === i + 1;
-                    return <ProjectCard key={i} p={p} last={last}/>
+                    return <ProjectCard key={i} p={p}/>
                 })}
             </div>
         </div>
