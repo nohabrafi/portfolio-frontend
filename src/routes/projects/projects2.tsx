@@ -1,4 +1,5 @@
 import projects from "./projects.json";
+import {Outlet, NavLink} from "react-router";
 
 type Project = {
     show: boolean,
@@ -7,29 +8,51 @@ type Project = {
     date: string,
     company: string,
     description: string,
-    image_src: string
+    short_description: string,
+    image_src: string,
+    id: string
 }
 
 const projectsLength = projects.filter(p => p.show).length;
 
+function formatTechStack(array: any) {
+    if (array.length <= 3) {
+        return {techToShow: array}
+    }
+    return {
+        techToShow: array.slice(0, 5),
+        techRest: array.length - 5
+    }
+}
+
 function ProjectCard({p}: { p: Project }) {
+
+    const {techToShow, techRest} = formatTechStack(p.techStack)
+
     return (
         <div
             className={"h-125 overflow-hidden rounded-xl flex flex-col text-gray-200 border-1 border-gray-600 transition duration-300 ease-in-out hover:scale-101 hover:shadow-2xl shadow-indigo-500/50"}>
-            <div className={"bg-gray-700 flex-1 flex justify-center items-center"}><img className={"h-55 object-cover"} alt={"project-image"} src={p.image_src}></img></div>
+            <div className={"bg-neutral-900 flex-1 flex justify-center items-center"}>
+                {/*<img className={"h-55 object-cover"} alt={"project-image"} src={p.image_src}></img>*/}
+                <div className={"flex justify-center items-center relative bg-neutral-900"}>
+                    <img className={"w-full absolute z-0 object-cover scale-110 blur-2xl opacity-50"} alt={''} src={p.image_src}></img>
+                    <img className={"h-50 object-cover z-1"} alt={""} src={p.image_src}></img>
+                </div>
+            </div>
             <div className={"bg-gray-900 p-5 flex-1 flex flex-col gap-5 text-center"}>
                 <div className={'text-xl font-bold h-12'}>{p.title}</div>
                 {/* description cut with css and put 3 dots. ellipsis something */}
-                <div className={'truncate text-sm'}>{p.description}</div>
-                {p.techStack && <div className={'flex flex-col justify-between'}>
+                <div className={'truncate text-sm'}>{p.short_description}</div>
+                <div className={'flex flex-col justify-between'}>
                     <div className={'grid grid-cols-3 py-2 gap-1 justify-center'}>
-                        {Object.values(p.techStack).map((x) =>
+                        {Object.values(techToShow).map((x: any) =>
                             <div className={'text-[10px] lg:text-sm flex justify-center content-center items-center text-center rounded-sm bg-gray-800 py-1 px-2'}>{x}</div>
                         )}
+                        {techRest && <div className={'text-[10px] lg:text-sm flex justify-center content-center items-center text-center rounded-sm bg-gray-800 py-1 px-2'}>+{techRest}</div>}
                     </div>
-                </div>}
+                </div>
                 <div className={"flex-1 flex flex-col justify-end items-start"}>
-                    <a className={"transition duration-300 text-gray-200 hover:text-gray-400 cursor-pointer"}>Details →</a>
+                    <NavLink to={`/projects/${p.id}`} className={"transition duration-300 text-gray-200 hover:text-gray-400 cursor-pointer"}>Details →</NavLink>
                 </div>
             </div>
         </div>
@@ -50,6 +73,7 @@ export default function Projects2() {
                     return <ProjectCard key={i} p={p}/>
                 })}
             </div>
+            <Outlet/>
         </div>
     )
 }

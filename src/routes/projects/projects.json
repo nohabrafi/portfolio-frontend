@@ -1,92 +1,166 @@
 [
   {
+    "id": "0",
     "show": true,
     "title": "Fintech Investment Platform",
-    "techStack": ["React", "Typescript", "GraphQL", "Nodejs", "PostgreSQL"],
+    "techStack": [
+      "React",
+      "Typescript",
+      "i18next",
+      "SASS",
+      "Web3",
+      "Socket.IO",
+      "Stripe",
+      "Mollie",
+      "GraphQL",
+      "Nodejs",
+      "Express",
+      "PostgreSQL",
+      "MySQL",
+      "JWT"
+    ],
     "date": "2022 - 2025",
     "company": "Vougee/Zentatec Gmbh",
     "image_src": "/my_projects/core_fintech/1.jpg",
+    "short_description": "A fintech platform offering seamless KYC onboarding, crypto yield investments, community referral networking, and multi-gateway payment processing via Stripe, Mollie, and cryptocurrency.",
     "description": "A full-stack fintech application enabling users to onboard seamlessly with a complete KYC verification workflow powered by a third-party identity provider. Users can explore and invest in a range of digital financial products, including cryptocurrency-based yield instruments. The platform features a referral and network system that connects users within a community-driven investment structure, alongside flexible payment processing through Stripe, Mollie, and major cryptocurrencies."
   },
   {
+    "id": "1",
     "show": true,
     "title": "Price Service for Crypto and Commodity Rates",
-    "techStack": ["Javascript", "PM2", "Nginx", "Linux"],
+    "techStack": [
+      "Fastify",
+      "Typescript",
+      "Sequelize",
+      "MySQL",
+      "PM2",
+      "Linux",
+      "Ethers.js",
+      "Web3.js",
+      "node-cache",
+      "Winston"
+    ],
     "date": "2025",
     "company": "Vougee/Zentatec Gmbh",
     "image_src": "/my_projects/price_server/1.jpg",
-    "description": "A real-time pricing microservice that continuously crawls multiple third-party data providers to aggregate live market data across a broad range of assets — cryptocurrencies (BTC, ETH), fiat currencies (USD, EUR), and commodities (gold, copper, and more). Exposes a clean REST API allowing any asset-to-asset price conversion to be queried dynamically — from standard forex pairs to cross-asset comparisons like EUR to copper or BTC to gold."
+    "short_description": "A high-performance Fastify/TypeScript microservice aggregating real-time cryptocurrency, forex, and commodity pricing from CoinGecko, CoinMarketCap, CCXT, and Uniswap V3 DEX feeds, exposing a unified cross-asset conversion REST API.",
+    "description": "A high-performance real-time pricing microservice built with Fastify and TypeScript, continuously aggregating live market data across cryptocurrencies, fiat currencies, and commodities from multiple third-party providers including CoinGecko, CoinMarketCap, CCXT, and the European Central Bank. Leverages Uniswap V3 SDK and Ethers.js for on-chain DEX price feeds alongside centralized exchange data, with all rates persisted via Sequelize on MySQL. Exposes a clean REST API supporting dynamic cross-asset price conversion across any asset pair — from standard forex to exotic comparisons like BTC-to-gold. Built with production-grade concerns in mind: in-memory caching via node-cache, rate limiting and structured logging with Winston."
   },
   {
+    "id": "2",
     "show": true,
     "title": "Swap Application for Digital Assets",
-    "techStack": ["React", "Javascript", "Ethers.js"],
+    "techStack": [
+      "React",
+      "Javascript",
+      "Ethers.js"
+    ],
     "date": "2024",
     "company": "Vougee/Zentatec Gmbh",
     "image_src": "/my_projects/swap/1.png",
+    "short_description": "",
     "description": "A decentralized exchange application enabling real on-chain swaps between digital assets, built on a proprietary blockchain. Users can seamlessly trade tokens directly through smart contract interactions, with all transactions settled transparently on-chain."
   },
   {
+    "id": "3",
     "show": true,
     "title": "Hub — Personal Digital Asset Device",
-    "techStack": ["React", "Typescript", "Ethers.js","SQL"],
+    "techStack": [
+      "React",
+      "Typescript",
+      "Ethers.js",
+      "SQL"
+    ],
     "date": "2024",
     "company": "Vougee/Zentatec Gmbh",
     "image_src": "/my_projects/hub/hub.png",
+    "short_description": "",
     "description": "A self-contained hardware appliance designed to sit on your desk at home, offering a secure and intuitive way to store and manage digital assets including Bitcoin, Ethereum, and NFTs. Built on ARM hardware running Linux, the device features a touchscreen interface reminiscent of a tablet — purpose-built for the living room rather than a data center. The software stack is built with React on the frontend and Node.js on the backend, with multiple containerized services working in concert. Assets can be received effortlessly by scanning QR codes directly on the device's screen."
   },
   {
+    "id": "4",
     "show": true,
     "title": "Support & Helpdesk System",
-    "techStack": ["React", "Typescript", "GraphQL", "PostgreSQL"],
+    "techStack": [
+      "React",
+      "Typescript",
+      "GraphQL",
+      "PostgreSQL"
+    ],
     "date": "2024",
     "company": "Vougee/Zentatec Gmbh",
     "image_src": "/my_projects/sts/1.png",
+    "short_description": "",
     "description": "A fully integrated customer support platform featuring a multi-role ticketing system, real-time live chat, and a self-service FAQ for common issues. Support staff operate through a structured workflow with role-based permissions and ticket status tracking, while users can raise tickets contextually from anywhere within the application."
   },
   {
+    "id": "5",
     "show": true,
     "title": "Personal Portfolio & Project Showcase",
-    "techStack": ["React", "Javascript", "PostgreSQL", "Nginx"],
+    "techStack": [
+      "React",
+      "Javascript",
+      "PostgreSQL",
+      "Nginx"
+    ],
     "date": "2026",
     "company": "",
     "image_src": "/my_projects/portfolio/1.jpg",
+    "short_description": "",
     "description": "A self-built portfolio site serving as both a professional introduction and a personal sandbox — designed to present past and ongoing projects while doubling as a playground for experimenting with new technologies and ideas. Deployment is fully automated via GitHub Actions CI/CD pipelines — triggering on a version bump with 'npm version', with separate pipelines for the frontend and backend. The current app version is reflected live in the footer of the site."
   },
   {
+    "id": "6",
     "show": true,
     "title": "Github Commit Feed using Webhooks",
-    "techStack": ["Node.js"],
+    "techStack": [
+      "Node.js"
+    ],
     "date": "2026",
     "company": "",
     "image_src": "/my_projects/github_commits/1.png",
+    "short_description": "",
     "description": "Displayed on the portfolio as a GitHub-styled commit feed — powered by a custom webhook pipeline rather than direct GitHub API calls, avoiding rate limits entirely. A lightweight webhook receiver runs on a personal VPS via PM2, listening for GitHub push events, normalizing the payload, and persisting commits to a PostgreSQL database. The portfolio backend serves these with an in-memory cache layer for performance. For local development, instead of relying on smee.io (as suggested by GitHub's own docs), a custom webhook tunnel was built from scratch — a runner on the VPS and a client on the local machine communicating via Server-Sent Events, proxying live webhook calls directly to the local backend."
   },
   {
+    "id": "7",
     "show": true,
     "title": "Vendure Webshop with Different Payment Providers",
-    "techStack": ["Next.js"],
+    "techStack": [
+      "Next.js"
+    ],
     "date": "2026",
     "company": "",
     "image_src": "/my_projects/vendure_shop/1.jpg",
+    "short_description": "",
     "description": "A webshop built on Vendure with the official Next.js storefront, extended with custom payment provider integrations including Stripe, Mollie, and Barion."
   },
   {
+    "id": "8",
     "show": false,
     "title": "World of Tanks Replay Visualiser",
     "techStack": "",
     "date": "2026",
     "company": "",
     "image_src": "",
+    "short_description": "",
     "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus rhoncus eros lobortis neque semper, a hendrerit diam dapibus. Vivamus porta hendrerit mi eu lobortis. Vestibulum accumsan, lectus a sagittis pretium, mauris diam facilisis turpis, ut pretium erat ipsum accumsan est. Vivamus eros diam, volutpat a malesuada sit amet, rutrum facilisis erat. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin vel risus quam. Ut vel consequat ligula, a dignissim enim.  Sed congue porttitor nisi, vel scelerisque quam consectetur ac. Praesent convallis accumsan nisi nec tincidunt. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Nam elementum felis sit amet feugiat facilisis. Sed elementum eget urna ac condimentum. Suspendisse feugiat laoreet augue, non molestie orci aliquam sit amet. Pellentesque orci mauris, posuere eu pellentesque ac, sodales eu tellus."
   },
   {
+    "id": "9",
     "show": true,
     "title": "Vehicle On-Board Diagnostics Simulator",
-    "techStack": ["React", "Pyton", "PostgreSQL", "Websockets"],
+    "techStack": [
+      "React",
+      "Pyton",
+      "PostgreSQL",
+      "Websockets"
+    ],
     "date": "2026",
     "company": "",
     "image_src": "/my_projects/obd/1.jpeg",
+    "short_description": "",
     "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus rhoncus eros lobortis neque semper, a hendrerit diam dapibus. Vivamus porta hendrerit mi eu lobortis. Vestibulum accumsan, lectus a sagittis pretium, mauris diam facilisis turpis, ut pretium erat ipsum accumsan est. Vivamus eros diam, volutpat a malesuada sit amet, rutrum facilisis erat. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin vel risus quam. Ut vel consequat ligula, a dignissim enim.  Sed congue porttitor nisi, vel scelerisque quam consectetur ac. Praesent convallis accumsan nisi nec tincidunt. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Nam elementum felis sit amet feugiat facilisis. Sed elementum eget urna ac condimentum. Suspendisse feugiat laoreet augue, non molestie orci aliquam sit amet. Pellentesque orci mauris, posuere eu pellentesque ac, sodales eu tellus."
   }
 ]
