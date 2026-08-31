@@ -19,7 +19,6 @@ export function Navbar2() {
     menuOpenRef.current = isMenuOpen; // This is needed because useEffect only runs once with an empty dep array and it would always use the same isMenuOpen value. With a ref, the value always refreshes.
     // Adding isMenuOpen to the dep array would make too many unnecessary event listeners
 
-
     useEffect(() => {
         /**
          * Alert if clicked on outside of element
@@ -59,7 +58,7 @@ export function Navbar2() {
                     {navLinks.map((link, i) => (
                         <NavLink key={i} to={link.path} className={'min-w-max group flex flex-col gap-0.5 text-gray-300'}>
                             {link.name}
-                            <div className={"bg-gray-300 h-0.5 w-0 group-hover:w-full transition-all duration-300"}></div>
+                            <div className={`bg-gray-300 h-0.5 w-0 ${window.location.pathname === link.path ? 'w-full' : 'group-hover:w-full'} transition-all duration-300`}></div>
                         </NavLink>
                     ))}
                 </div>

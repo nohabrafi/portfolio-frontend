@@ -16,7 +16,7 @@ type Project = {
 const projectsLength = projects.filter(p => p.show).length;
 
 function formatTechStack(array: any) {
-    if (array.length <= 3) {
+    if (array.length <= 5) {
         return {techToShow: array}
     }
     return {
@@ -59,19 +59,31 @@ function ProjectCard({p}: { p: Project }) {
     )
 }
 
+function ProjectMoreToCome() {
+    return (
+        <div
+            className={"h-125 overflow-hidden rounded-xl flex flex-col text-gray-200 border-1 border-gray-600 transition duration-300 ease-in-out hover:scale-101 hover:shadow-2xl shadow-indigo-500/50"}>
+            <div className={'flex justify-center items-center bg-gray-900/60 text-gray-200 text-xl font-bold h-full'}>
+                Definitely more to come...
+            </div>
+        </div>
+    )
+}
+
 export default function Projects2() {
 
     return (
         <div className={"flex w-full flex-col justify-center items-center my-20"}>
             <div className={"text-left w-2/3 mb-10 flex flex-col gap-4"}>
-                <div className={"text-gray-200 font-bold text-2xl"}>My Projects</div>
-                <div className={"text-gray-400"}>Click for details</div>
+                <div className={"text-gray-200 font-bold text-2xl"}>Things I've Built, Shaped & Contributed To</div>
+                <div className={"text-gray-400"}>A collection of projects I've worked on professionally and personally. Click the arrow for details.</div>
             </div>
             <div className={"mx-5 max-w-6xl grid gap-8 grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3"}>
                 {(projects as Project[]).filter(p => p.show).map((p, i: number) => {
                     const last = projectsLength === i + 1;
                     return <ProjectCard key={i} p={p}/>
                 })}
+                <ProjectMoreToCome/>
             </div>
             <Outlet/>
         </div>

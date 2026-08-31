@@ -30,17 +30,26 @@ export default function ProjectDetails({loaderData}: Route.ComponentProps) {
                     <img className={"max-h-150 object-contain z-1"} alt={""} src={project.image_src}></img>
                 </div>
                 <div className={'grid grid-cols-1 lg:grid-cols-4 gap-10'}>
-                    <div className={'flex flex-col'}>
-                        <div className={'text-gray-200 uppercase'}>Technologies</div>
-                        <div className={'grid grid-cols-3 py-2 gap-1 justify-center'}>
-                            {Object.values(project.techStack).map((x) =>
-                                <div className={'text-[10px] lg:text-sm flex justify-center content-center items-center text-center rounded-sm text-gray-200 bg-gray-800 py-1 px-2'}>{x}</div>
-                            )}
+
+
+
+                    <div className={'flex flex-col text-gray-200 gap-5'}>
+                        <div>
+                            <div className={'uppercase font-bold lg:text-xl'}>Date</div>
+                            <div className={''}>{project.date}</div>
+                        </div>
+                        <div>
+                            <div className={'uppercase lg:text-xl font-bold'}>Technologies</div>
+                            <div className={'grid grid-cols-3 py-2 gap-1 justify-center'}>
+                                {Object.values(project.techStack).map((x) =>
+                                    <div className={'lg:text-sm flex justify-center content-center items-center text-center rounded-sm bg-gray-800 py-1 px-2'}>{x}</div>
+                                )}
+                            </div>
                         </div>
                     </div>
                     <div className={"text-gray-300 col-span-3 flex flex-col gap-6"}>
-                        <div className={"font-bold text-2xl"}>About the Project</div>
-                        <div className={""}>{project.description}</div>
+                        <div className={"font-bold text-xl lg:text-3xl"}>About the Project</div>
+                        <div className={"lg:text-lg"}>{project.description}</div>
                     </div>
                 </div>
             </div>

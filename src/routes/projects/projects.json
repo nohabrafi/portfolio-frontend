@@ -36,8 +36,7 @@
       "MySQL",
       "PM2",
       "Linux",
-      "Ethers.js",
-      "Web3.js",
+      "Web3",
       "node-cache",
       "Winston"
     ],
@@ -45,7 +44,7 @@
     "company": "Vougee/Zentatec Gmbh",
     "image_src": "/my_projects/price_server/1.jpg",
     "short_description": "A high-performance Fastify/TypeScript microservice aggregating real-time cryptocurrency, forex, and commodity pricing from CoinGecko, CoinMarketCap, CCXT, and Uniswap V3 DEX feeds, exposing a unified cross-asset conversion REST API.",
-    "description": "A high-performance real-time pricing microservice built with Fastify and TypeScript, continuously aggregating live market data across cryptocurrencies, fiat currencies, and commodities from multiple third-party providers including CoinGecko, CoinMarketCap, CCXT, and the European Central Bank. Leverages Uniswap V3 SDK and Ethers.js for on-chain DEX price feeds alongside centralized exchange data, with all rates persisted via Sequelize on MySQL. Exposes a clean REST API supporting dynamic cross-asset price conversion across any asset pair — from standard forex to exotic comparisons like BTC-to-gold. Built with production-grade concerns in mind: in-memory caching via node-cache, rate limiting and structured logging with Winston."
+    "description": "A real-time pricing microservice built with Fastify and TypeScript, continuously aggregating live market data across cryptocurrencies, fiat currencies, and commodities from multiple third-party providers including CoinGecko, CoinMarketCap, CCXT, and the European Central Bank. Leverages Uniswap V3 SDK and Ethers.js for on-chain DEX price feeds alongside centralized exchange data, with all rates persisted via Sequelize on MySQL. Exposes a clean REST API supporting dynamic cross-asset price conversion across any asset pair — from standard forex to exotic comparisons like BTC-to-gold. Built with production-grade concerns in mind: in-memory caching via node-cache, rate limiting and structured logging with Winston."
   },
   {
     "id": "2",
@@ -54,13 +53,13 @@
     "techStack": [
       "React",
       "Javascript",
-      "Ethers.js"
+      "Web3"
     ],
     "date": "2024",
     "company": "Vougee/Zentatec Gmbh",
     "image_src": "/my_projects/swap/1.png",
-    "short_description": "",
-    "description": "A decentralized exchange application enabling real on-chain swaps between digital assets, built on a proprietary blockchain. Users can seamlessly trade tokens directly through smart contract interactions, with all transactions settled transparently on-chain."
+    "short_description": "A decentralized exchange plugin integrated into an existing application",
+    "description": "This plugin enables real on-chain swaps between digital assets and it is built on a proprietary blockchain. Users can seamlessly trade tokens directly through smart contract interactions, with all transactions settled transparently on-chain."
   },
   {
     "id": "3",
@@ -72,10 +71,10 @@
       "Ethers.js",
       "SQL"
     ],
-    "date": "2024",
+    "date": "2023 - 2024",
     "company": "Vougee/Zentatec Gmbh",
     "image_src": "/my_projects/hub/hub.png",
-    "short_description": "",
+    "short_description": "A Linux-based ARM hardware appliance with a React/Node.js touchscreen interface for secure home storage and management of Bitcoin, Ethereum, and NFTs via containerized services.",
     "description": "A self-contained hardware appliance designed to sit on your desk at home, offering a secure and intuitive way to store and manage digital assets including Bitcoin, Ethereum, and NFTs. Built on ARM hardware running Linux, the device features a touchscreen interface reminiscent of a tablet — purpose-built for the living room rather than a data center. The software stack is built with React on the frontend and Node.js on the backend, with multiple containerized services working in concert. Assets can be received effortlessly by scanning QR codes directly on the device's screen."
   },
   {
@@ -88,10 +87,10 @@
       "GraphQL",
       "PostgreSQL"
     ],
-    "date": "2024",
+    "date": "2024 - 2025",
     "company": "Vougee/Zentatec Gmbh",
     "image_src": "/my_projects/sts/1.png",
-    "short_description": "",
+    "short_description": "A customer support platform.",
     "description": "A fully integrated customer support platform featuring a multi-role ticketing system, real-time live chat, and a self-service FAQ for common issues. Support staff operate through a structured workflow with role-based permissions and ticket status tracking, while users can raise tickets contextually from anywhere within the application."
   },
   {
@@ -107,33 +106,39 @@
     "date": "2026",
     "company": "",
     "image_src": "/my_projects/portfolio/1.jpg",
-    "short_description": "",
-    "description": "A self-built portfolio site serving as both a professional introduction and a personal sandbox — designed to present past and ongoing projects while doubling as a playground for experimenting with new technologies and ideas. Deployment is fully automated via GitHub Actions CI/CD pipelines — triggering on a version bump with 'npm version', with separate pipelines for the frontend and backend. The current app version is reflected live in the footer of the site."
+    "short_description": "(This very website.)",
+    "description": "A self-built portfolio site serving as both a professional introduction and a personal sandbox — designed to present past and ongoing projects while doubling as a playground for experimenting with new technologies and ideas. Deployment is fully automated via GitHub Actions CI/CD pipelines — triggering on a version bump with 'npm version', with separate pipelines for the frontend and backend. The current app version is showed live in the footer of the site."
   },
   {
     "id": "6",
     "show": true,
     "title": "Github Commit Feed using Webhooks",
     "techStack": [
-      "Node.js"
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "Server-Sent Events"
     ],
     "date": "2026",
     "company": "",
     "image_src": "/my_projects/github_commits/1.png",
-    "short_description": "",
+    "short_description": "GitHub-styled commit feed powered by webhooks.",
     "description": "Displayed on the portfolio as a GitHub-styled commit feed — powered by a custom webhook pipeline rather than direct GitHub API calls, avoiding rate limits entirely. A lightweight webhook receiver runs on a personal VPS via PM2, listening for GitHub push events, normalizing the payload, and persisting commits to a PostgreSQL database. The portfolio backend serves these with an in-memory cache layer for performance. For local development, instead of relying on smee.io (as suggested by GitHub's own docs), a custom webhook tunnel was built from scratch — a runner on the VPS and a client on the local machine communicating via Server-Sent Events, proxying live webhook calls directly to the local backend."
   },
   {
     "id": "7",
-    "show": true,
+    "show": false,
     "title": "Vendure Webshop with Different Payment Providers",
     "techStack": [
-      "Next.js"
+      "Next.js",
+      "Stripe",
+      "Mollie",
+      "Barion"
     ],
     "date": "2026",
     "company": "",
     "image_src": "/my_projects/vendure_shop/1.jpg",
-    "short_description": "",
+    "short_description": "A prototype to build future projects from.",
     "description": "A webshop built on Vendure with the official Next.js storefront, extended with custom payment provider integrations including Stripe, Mollie, and Barion."
   },
   {
@@ -149,7 +154,7 @@
   },
   {
     "id": "9",
-    "show": true,
+    "show": false,
     "title": "Vehicle On-Board Diagnostics Simulator",
     "techStack": [
       "React",
