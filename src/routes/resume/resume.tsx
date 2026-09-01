@@ -1,9 +1,11 @@
 import * as React from 'react';
 
+
 // @ts-ignore
 import BuildingSvg from '../../assets/building.svg?react';
 // @ts-ignore
 import MapSvg from '../../assets/map-icon.svg?react';
+import TechOrbit3D from "@/features/3dorbit/TechOrbit3D.jsx";
 
 function Bubble({children, className = "", title, padding = 'p-10'}: { children: React.ReactNode, className?: string, title: string, padding?: string }) {
     return (
@@ -24,8 +26,14 @@ const descSize1 = 'text-xl';
 const descSize2 = 'text-lg';
 
 export default function Resume() {
+
     return (
         <div className={'h-max grid grid-cols-1 lg:grid-cols-2 content-center items-center text-center ml-10 mr-10 2xl:ml-30 2xl:mr-30 gap-10 py-10'}>
+            <div className={"col-span-2 w-full h-full flex flex-col justify-center items-center"}>
+                <div className={"w-full h-150"}>
+                    <TechOrbit3D />
+                </div>
+            </div>
             <Bubble className={'h-fit justify-self-center lg:justify-self-end'} padding={'p-5'} title={"Education"}>
                 <div className={'w-full flex flex-col justify-center text-sm gap-5'}>
                     <div className={'border-b-1 border-gray-500 pb-5'}>
