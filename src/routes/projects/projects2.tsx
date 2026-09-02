@@ -100,9 +100,7 @@ export default function Projects2() {
 
             <div className={"flex flex-col justify-center items-center"}>
                 <Title text={"And here is the Gihub Commit Feed"} sub={"It shows the commits of this portfolio's GitHub repository, updated real time. Frontend and backend separately."}/>
-                <div className={'mt-20'}>
-                    <GithubActivity></GithubActivity>
-                </div>
+                <GithubActivity></GithubActivity>
             </div>
 
             <Outlet/>
