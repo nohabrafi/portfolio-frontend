@@ -51,7 +51,7 @@ const TECHNOLOGIES = [
     {src: "/tech_icons/python.svg", label: "Python", level: 2},
     {src: "/tech_icons/tailwind.svg", label: "Tailwind", level: 4},
     {src: "/tech_icons/pm2.svg", label: "PM2", level: 3}
-].sort((a, b): any => a.level < b.level);
+].sort((a, b): any => b.level - a.level);
 
 const SETUP = [
     {src: "/tech_icons/endeavouros.svg", label: "Linux"},
@@ -134,7 +134,7 @@ export default function Resume() {
 
 
             <Title text={"Dry facts"} sub={"Names, dates, places"}/>
-            <div className={"lg:w-2/3 grid grid-cols-1 content-center items-center text-center gap-25 mb-30"}>
+            <div className={"m-5 lg:w-2/3 grid grid-cols-1 content-center items-center text-center gap-25 mb-30"}>
                 <div className={'text-left flex flex-col gap-5'}>
                     <div className={"text-gray-200 text-2xl border-b-1 border-gray-400"}>Education</div>
                     <div className={"flex flex-col gap-20"}>

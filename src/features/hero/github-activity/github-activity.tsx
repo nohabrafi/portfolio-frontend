@@ -121,7 +121,7 @@ export function GithubActivity() {
             {
                 !isError &&
                 <>
-                    {(groupedCommitsFrontend && groupedCommitsBackend) && <div className={'text-gray-200 font-mono text-xl lg:text-4xl mb-10'}>Commit history of this project</div>}
+                    {/*{(groupedCommitsFrontend && groupedCommitsBackend) && <div className={'text-gray-200 font-mono text-xl lg:text-4xl mb-10'}>Commit history of this project</div>}*/}
                     {isPending && <CommitSkeleton></CommitSkeleton>}
                     {groupedCommitsFrontend && <CommitHistory data={groupedCommitsFrontend} title={'Frontend'}/>}
                     {groupedCommitsBackend && <CommitHistory data={groupedCommitsBackend} title={'Backend'}/>}
