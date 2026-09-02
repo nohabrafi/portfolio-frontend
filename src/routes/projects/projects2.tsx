@@ -1,8 +1,11 @@
 import projects from "./projects.json";
 import {Outlet, NavLink} from "react-router";
+import Title from "@/components/title/Title.tsx";
+import {GithubActivity} from "@/features/hero/github-activity/github-activity.tsx";
 
 type Project = {
     show: boolean,
+    wip: boolean
     title: string,
     techStack: string[],
     date: string,
@@ -73,18 +76,35 @@ function ProjectMoreToCome() {
 export default function Projects2() {
 
     return (
-        <div className={"flex w-full flex-col justify-center items-center my-20"}>
-            <div className={"text-left w-2/3 mb-10 flex flex-col gap-4"}>
-                <div className={"text-gray-200 font-bold text-2xl"}>Things I've Built, Shaped & Contributed To</div>
-                <div className={"text-gray-400"}>A collection of projects I've worked on professionally and personally. Click the arrow for details.</div>
+        <div className={"flex w-full flex-col justify-center items-center my-20 gap-30"}>
+            <div>
+                <Title text={"Things I've Built, Shaped & Contributed To"} sub={"A collection of projects I've worked on professionally and personally. Click the arrow for details."}/>
+                <div className={"mt-20 mx-5 max-w-6xl grid gap-8 grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3"}>
+                    {(projects as Project[]).filter(p => p.show && !p.wip).map((p, i: number) => {
+                        const last = projectsLength === i + 1;
+                        return <ProjectCard key={i} p={p}/>
+                    })}
+                    <ProjectMoreToCome/>
+                </div>
             </div>
-            <div className={"mx-5 max-w-6xl grid gap-8 grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3"}>
-                {(projects as Project[]).filter(p => p.show).map((p, i: number) => {
-                    const last = projectsLength === i + 1;
-                    return <ProjectCard key={i} p={p}/>
-                })}
-                <ProjectMoreToCome/>
+
+            <div>
+                <Title text={"Work in Progress"} sub={"Not done yet, but getting there."}/>
+                <div className={"mt-20 mx-5 max-w-6xl grid gap-8 grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3"}>
+                    {(projects as Project[]).filter(p => p.show && p.wip).map((p, i: number) => {
+                        const last = projectsLength === i + 1;
+                        return <ProjectCard key={i} p={p}/>
+                    })}
+                </div>
             </div>
+
+            <div className={'w-6xl'}>
+                <Title text={"And here is the Gihub Commit Feed"} sub={"It shows the commits of this portfolio's GitHub repository, updated real time. Frontend and backend separately."}/>
+                <div className={'mt-20'}>
+                    <GithubActivity></GithubActivity>
+                </div>
+            </div>
+
             <Outlet/>
         </div>
     )

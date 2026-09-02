@@ -1,4 +1,5 @@
 import Reveal from "@/components/reveal/reveal.tsx";
+import {NavLink} from "react-router";
 
 type Event = {
     date: string,
@@ -28,64 +29,24 @@ const events2: Event[] = [
         date: "2015 September - 2021 May",
         role: "Student of the Austrian Technical Collage",
         company: "i:HTL Bad Radkersburg",
-        description: "Learned about programming in general and the basics of HTML, Javascript and CSS. All this sparked my interest in Web Development.",
+        description: "Got my first taste of programming and picked up the basics of HTML, CSS and JavaScript. That was enough to get hooked.",
         techstack: []
     },
     {
         date: "2021 August - 2022 June",
         role: "Self-Learning Web Development",
         company: "Home Alone",
-        description: "I spent the year after school with watching tutorials and doing small projects in order to learn the ins and outs of web development.",
-        techstack: ['HTML', 'Javascript', 'CSS']
+        description: "After finishing school, I spent a year focused entirely on web development — working through tutorials and building small projects to develop a solid foundation.",
+        techstack: []
     },
     {
         date: "2022 July - 2025 November",
         role: "Fullstack Developer",
         company: "Vougee Gmbh / Zentatec Gmbh",
-        description: "About a year later I gathered enough knowledge to land my first job as a Full Stack Developer. Although I started out with UI polishing, I slowly got more and more complex jobs. After 3 years I was able to finish features spanning from front- to backend including database. My tasks also included managing deployments on servers and occasionally I had to fix DevOps problems too.",
-        techstack: ['Node.js', 'React', 'Postgresql', 'Linux']
-    },
-]
-
-const events1: Event[] = [
-    {
-        date: "2022 July - 2025 November",
-        role: "Fullstack Developer",
-        company: "Vougee Gmbh / Zentatec Gmbh",
-        description: "About a year later I gathered enough knowledge to land my first job as a Full Stack Developer. Although I started out with UI polishing, I slowly got more and more complex jobs. After 3 years I was able to finish features spanning from front- to backend including database. My tasks also included managing deployments on servers and occasionally I had to fix DevOps problems too.",
-        techstack: ['Node.js', 'React', 'Postgresql', 'Linux']
-    },
-    {
-        date: "2021 August - 2022 June",
-        role: "Self-Learning Web Development",
-        company: "Home Alone",
-        description: "I spent the year after school with watching tutorials and doing small projects in order to learn the ins and outs of web development.",
-        techstack: ['HTML', 'Javascript', 'CSS']
-    },
-    {
-        date: "2015 September - 2021 May",
-        role: "Student of the Austrian Technical Collage",
-        company: "i:HTL Bad Radkersburg",
-        description: "Learned about programming in general and the basics of HTML, Javascript and CSS. All this sparked my interest in Web Development.",
-        techstack: []
-    },
-    {
-        date: "2000 - 2015 June",
-        role: "Usual life starting things.",
-        company: "",
-        description: "As a kid I was always interested in how things work. First mechanical stuff and later more and more computers and IT. Even back then I was wondering what the 'http' and 'https' mean in the URLs.",
-        techstack: []
-    },
-    {
-        date: "13.10.2000",
-        role: "Start of Everything",
-        company: "",
-        description: "On a wonderful autumn day I was born.",
+        description: "After roughly a year of self-study, I had built enough knowledge to land my first position as a Full Stack Developer. My responsibilities started with UI work, but grew steadily in scope and complexity over three years. By the end I was delivering full features across the entire stack — frontend, backend, and database — while also managing server deployments.",
         techstack: []
     },
 ]
-
-// todo: calculate index % 2 === 0 only once
 
 function Dot({even}: { even: boolean }) {
 
@@ -164,7 +125,9 @@ export function AnimatedTimeline() {
                 <div className={`max-w-2/3 grid grid-cols-1 md:grid-cols-2 ${gridRows} py-10 md:py-30 gap-y-10`}>
                     {events.map((event, index) => <TimeLineItem event={event} index={index} key={index}/>)}
                 </div>
+
             </div>
+            <div className={'text-taupe-200 text-lg'}>See more on the <NavLink className={"text-indigo-500"} to={'/resume'}>Resume</NavLink> page</div>
         </div>
 
     )

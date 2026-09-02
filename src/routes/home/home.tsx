@@ -24,7 +24,6 @@ export default function Home() {
                     <Scrollpls></Scrollpls>
                     <TerminalIntro></TerminalIntro>
                     <AnimatedTimeline></AnimatedTimeline>
-                    <GithubActivity></GithubActivity>
                 </div>
                 {/*<div className={""}>*/}
                     {/* Projects */}

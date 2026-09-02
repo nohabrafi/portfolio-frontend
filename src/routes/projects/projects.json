@@ -2,6 +2,7 @@
   {
     "id": "0",
     "show": true,
+    "wip": false,
     "title": "Fintech Investment Platform",
     "techStack": [
       "React",
@@ -28,6 +29,7 @@
   {
     "id": "1",
     "show": true,
+    "wip": false,
     "title": "Price Service for Crypto and Commodity Rates",
     "techStack": [
       "Fastify",
@@ -49,6 +51,7 @@
   {
     "id": "2",
     "show": true,
+    "wip": false,
     "title": "Swap Application for Digital Assets",
     "techStack": [
       "React",
@@ -64,6 +67,7 @@
   {
     "id": "3",
     "show": true,
+    "wip": false,
     "title": "Hub — Personal Digital Asset Device",
     "techStack": [
       "React",
@@ -80,6 +84,7 @@
   {
     "id": "4",
     "show": true,
+    "wip": false,
     "title": "Support & Helpdesk System",
     "techStack": [
       "React",
@@ -96,6 +101,7 @@
   {
     "id": "5",
     "show": true,
+    "wip": false,
     "title": "Personal Portfolio & Project Showcase",
     "techStack": [
       "React",
@@ -112,6 +118,7 @@
   {
     "id": "6",
     "show": true,
+    "wip": false,
     "title": "Github Commit Feed using Webhooks",
     "techStack": [
       "React",
@@ -127,7 +134,8 @@
   },
   {
     "id": "7",
-    "show": false,
+    "show": true,
+    "wip": true,
     "title": "Vendure Webshop with Different Payment Providers",
     "techStack": [
       "Next.js",
@@ -144,6 +152,7 @@
   {
     "id": "8",
     "show": false,
+    "wip": false,
     "title": "World of Tanks Replay Visualiser",
     "techStack": "",
     "date": "2026",
@@ -154,7 +163,8 @@
   },
   {
     "id": "9",
-    "show": false,
+    "show": true,
+    "wip": true,
     "title": "Vehicle On-Board Diagnostics Simulator",
     "techStack": [
       "React",
@@ -166,6 +176,6 @@
     "company": "",
     "image_src": "/my_projects/obd/1.jpeg",
     "short_description": "",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus rhoncus eros lobortis neque semper, a hendrerit diam dapibus. Vivamus porta hendrerit mi eu lobortis. Vestibulum accumsan, lectus a sagittis pretium, mauris diam facilisis turpis, ut pretium erat ipsum accumsan est. Vivamus eros diam, volutpat a malesuada sit amet, rutrum facilisis erat. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin vel risus quam. Ut vel consequat ligula, a dignissim enim.  Sed congue porttitor nisi, vel scelerisque quam consectetur ac. Praesent convallis accumsan nisi nec tincidunt. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Nam elementum felis sit amet feugiat facilisis. Sed elementum eget urna ac condimentum. Suspendisse feugiat laoreet augue, non molestie orci aliquam sit amet. Pellentesque orci mauris, posuere eu pellentesque ac, sodales eu tellus."
+    "description": "Still cooking."
   }
 ]

@@ -5,9 +5,9 @@ import * as THREE from "three";
 // ─── Config ───────────────────────────────────────────────────────────────────
 const ICONS = [
     {src: "/tech_icons/angular.svg", label: "Angular", level: "Beginner"},
-    {src: "/tech_icons/arch_linux.svg", label: "Arch (btw)", level: "Expert"},
-    {src: "/tech_icons/arduino.svg", label: "Arduino", level: "Beginner"},
-    // {src: "/tech_icons/bash.svg", label: "Bash", level: "Expert"},
+    {src: "/tech_icons/arch_linux.svg", label: "Arch Linux", level: "by the way"},
+    {src: "/tech_icons/arduino.svg", label: "Arduino", level: "Used it primarily in school"},
+    {src: "/tech_icons/bash.svg", label: "Bash", level: "Expert"},
     {src: "/tech_icons/cloudflare.svg", label: "Cloudflare", level: "Protects this page"},
     {src: "/tech_icons/css3.svg", label: "CSS", level: "Proficient"},
     {src: "/tech_icons/docker.svg", label: "Docker", level: "Intermediate"},
@@ -15,31 +15,28 @@ const ICONS = [
     {src: "/tech_icons/git.svg", label: "Git", level: "Advanced"},
     {src: "/tech_icons/graphql.svg", label: "GraphQL", level: "Intermediate"},
     {src: "/tech_icons/html5.svg", label: "HTML", level: "Expert"},
-    {src: "/tech_icons/internet_explorer.svg", label: "Hey whats this?! :D", level: "Expert"},
+    {src: "/tech_icons/internet_explorer.svg", label: "Hey whats this?! :D", level: ""},
     {src: "/tech_icons/javascript.svg", label: "Javascript", level: "Expert"},
-    // {src: "/tech_icons/json.svg", label: "JSON", level: "Expert"},
     {src: "/tech_icons/kubernetes.svg", label: "Kubernetes", level: "Beginner"},
-    {src: "/tech_icons/linux.svg", label: "Linux", level: "Expert"},
+    {src: "/tech_icons/linux.svg", label: "Linux", level: "Favourite OS"},
     {src: "/tech_icons/nginx.svg", label: "NGINX", level: "Expert"},
     {src: "/tech_icons/npm.svg", label: "npm", level: "Expert"},
     {src: "/tech_icons/postgressql.svg", label: "PostgreSQL", level: "Proficient"},
     {src: "/tech_icons/postman.svg", label: "Postman", level: "Expert"},
-    {src: "/tech_icons/python.svg", label: "Python", level: "Expert"},
-    {src: "/tech_icons/raspberrypi.svg", label: "Raspberry Pi", level: "Expert"},
+    {src: "/tech_icons/python.svg", label: "Python", level: "Just started, but I already automated stuff with it"},
+    {src: "/tech_icons/raspberrypi.svg", label: "Raspberry Pi", level: "I built a VPN for our home security camera with it"},
     {src: "/tech_icons/sqlite.svg", label: "Sqlite", level: "Expert"},
     {src: "/tech_icons/tailwind.svg", label: "Tailwind", level: "Expert"},
     {src: "/tech_icons/vite.svg", label: "Vite", level: "Expert"},
+    {src: "/tech_icons/datagrip.svg", label: "Datagrip", level: "Expert"},
     {src: "/tech_icons/vscode.svg", label: "VS Code", level: "Expert"},
     {src: "/tech_icons/webstorm.svg", label: "Webstorm", level: "Expert"},
     {src: "/tech_icons/json.svg", label: "JSON", level: "Expert"},
     {src: "/tech_icons/typescript.svg", label: "TypeScript", level: "Expert"},
+    {src: "/tech_icons/pm2.svg", label: "PM2", level: "Proficient"},
+    {src: "/tech_icons/goaccess.svg", label: "Goaccess", level: "Intermediate"},
     {src: "/tech_icons/nodejs.svg", label: "Node.js", level: "Expert"},
-    {src: "/tech_icons/javascript.svg", label: "JavaScript", level: "Expert"},
-    {src: "/tech_icons/docker.svg", label: "Docker", level: "Familiar"},
-    {src: "/tech_icons/graphql.svg", label: "GraphQL", level: "Proficient"},
-    {src: "/tech_icons/git.svg", label: "Git", level: "Expert"},
-    {src: "/tech_icons/html5.svg", label: "HTML5", level: "Expert"},
-    {src: "/tech_icons/css3.svg", label: "CSS3", level: "Expert"},
+    {src: "/tech_icons/gitlab.svg", label: "Gitlab", level: "Expert"},
 ];
 
 const PHOTO_URL = "/rafi2.jpg"; // ← swap this
@@ -49,6 +46,7 @@ let currentSpeed = ORBIT_SPEED;
 const ICON_SIZE = 0.55;
 const ICON_SIZE_HOVER = 0.78;
 let play = true;
+let touchStart = {x: 0, y: 0};
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -104,7 +102,7 @@ function circularPhotoTexture(src) {
     });
 }
 
-function togglePlayAnimation(){
+function togglePlayAnimation() {
     play = !play;
 }
 
@@ -129,7 +127,9 @@ export default function TechOrbit3D() {
         // Scene & Camera
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 100);
-        let camR = 9.5, camTheta = 0.3, camPhi = 0.95;
+        const isMobile = window.innerWidth < 768;
+        let camR = isMobile ? 14 : 9.5;
+        let camTheta = 0.3, camPhi = 0.95;
 
         function updateCamera() {
             camera.position.set(
@@ -158,7 +158,7 @@ export default function TechOrbit3D() {
         starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
         scene.add(new THREE.Points(
             starGeo,
-            new THREE.PointsMaterial({color: 0xffffff, size: 0.05, transparent: true, opacity: 0.5})
+            new THREE.PointsMaterial({color: 0xffffff, size: 0.1, transparent: true, opacity: 0.8})
         ));
 
         // Center photo billboard
@@ -167,12 +167,14 @@ export default function TechOrbit3D() {
             const sprite = new THREE.Sprite(
                 new THREE.SpriteMaterial({map: tex, transparent: true})
             );
-            sprite.scale.set(2.5, 1.55);
+            centerSprite = sprite;
+            sprite.scale.set(5.3, 3);
             scene.add(sprite);
         });
 
-        // Icon sprites
+        // Icon & Center sprites
         const sprites = [];
+        let centerSprite = null;
         let orbitAngle = 0;
         let hovered = null;
 
@@ -200,12 +202,22 @@ export default function TechOrbit3D() {
             mouse.y = -((e.clientY - rect.top) / H) * 2 + 1;
             raycaster.setFromCamera(mouse, camera);
 
-            const hits = raycaster.intersectObjects(sprites);
-            if (hits.length) {
-                const d = hits[0].object.userData;
-                hovered = hits[0].object;
+            const iconHits = raycaster.intersectObjects(sprites);
+            const centerHits = centerSprite ? raycaster.intersectObject(centerSprite) : [];
+
+            if (iconHits.length) {
+                const d = iconHits[0].object.userData;
+                hovered = iconHits[0].object;
                 if (tooltipRef.current) {
-                    tooltipRef.current.innerHTML = `<b>${d.label}</b> <span style="opacity:0.5">· ${d.level}</span>`;
+                    tooltipRef.current.innerHTML = `<b>${d.label}</b><br><span style="opacity:0.5">${d.level}</span>`;
+                    tooltipRef.current.style.opacity = "1";
+                    tooltipRef.current.style.left = e.clientX + 14 + "px";
+                    tooltipRef.current.style.top = e.clientY - 30 + "px";
+                }
+                el.style.cursor = "pointer";
+            } else if (centerHits.length) {
+                if (tooltipRef.current) {
+                    tooltipRef.current.innerHTML = `<b>Me and my dog</b>`;
                     tooltipRef.current.style.opacity = "1";
                     tooltipRef.current.style.left = e.clientX + 14 + "px";
                     tooltipRef.current.style.top = e.clientY - 30 + "px";
@@ -218,14 +230,58 @@ export default function TechOrbit3D() {
             }
         }
 
+        // Camera drag
+        let dragging = false, prev = {x: 0, y: 0};
+
+        const onTouchStart = (e) => {
+            dragging = true;
+            if (e.touches.length === 2) {
+                // store initial pinch distance
+                touchStart.pinchDist = Math.hypot(
+                    e.touches[0].clientX - e.touches[1].clientX,
+                    e.touches[0].clientY - e.touches[1].clientY
+                );
+            } else {
+                touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            }
+        }
+
+        const onTouchMove = (e) => {
+            e.preventDefault(); // block all page scroll while touching canvas
+
+            if (e.touches.length === 2) {
+                // pinch to zoom
+                const dist = Math.hypot(
+                    e.touches[0].clientX - e.touches[1].clientX,
+                    e.touches[0].clientY - e.touches[1].clientY
+                );
+                camR = Math.max(5, Math.min(18, camR - (dist - touchStart.pinchDist) * 0.02));
+                touchStart.pinchDist = dist;
+                updateCamera();
+            } else {
+                // one finger: full rotation like mouse
+                const dx = e.touches[0].clientX - touchStart.x;
+                const dy = e.touches[0].clientY - touchStart.y;
+                camTheta -= dx * 0.006;
+                camPhi = Math.max(0.12, Math.min(Math.PI / 2 - 0.04, camPhi - dy * 0.006));
+                touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                updateCamera();
+            }
+        }
+
+        el.addEventListener("touchstart", onTouchStart, {passive: true});
+        el.addEventListener("touchmove", onTouchMove, {passive: false}); // needs to be false to allow preventDefault
+
+        el.addEventListener("touchend", ()=>{
+            dragging = false; // make the ring rotate again
+        })
+
         el.addEventListener("mousemove", onMouseMove);
         el.addEventListener("mouseleave", () => {
             hovered = null;
             if (tooltipRef.current) tooltipRef.current.style.opacity = "0";
         });
 
-        // Camera drag
-        let dragging = false, prev = {x: 0, y: 0};
         el.addEventListener("mousedown", (e) => {
             dragging = true;
             prev = {x: e.clientX, y: e.clientY};
@@ -255,7 +311,7 @@ export default function TechOrbit3D() {
             rafId = requestAnimationFrame(animate);
             const dt = clock.getDelta();
 
-            const targetSpeed = hovered ? 0 : ORBIT_SPEED;
+            const targetSpeed = (hovered || dragging) ? 0 : ORBIT_SPEED;
             currentSpeed += (targetSpeed - currentSpeed) * 0.05;
 
             if (play) orbitAngle += currentSpeed * dt;
@@ -291,8 +347,11 @@ export default function TechOrbit3D() {
             cancelAnimationFrame(rafId);
             window.removeEventListener("resize", onResize);
             el.removeEventListener("mousemove", onMouseMove);
+            el.removeEventListener("touchstart", onTouchStart);
+            el.removeEventListener("touchmove", onMouseMove);
             renderer.dispose();
             if (el.contains(renderer.domElement)) el.removeChild(renderer.domElement);
+
         };
     }, []);
 
@@ -300,15 +359,9 @@ export default function TechOrbit3D() {
         <>
             <div
                 ref={mountRef}
+                className={'w-full h-full rounded-xl bg-[#080b14] cursor-grab border-1 lg:border-4 border-gray-500 overflow-hidden'}
                 style={{
-                    width: "100%",
-                    height: "100%",
-                    borderRadius: 16,
-                    background: "rgba(0,19,47,0.5)",
-                    // background: "transparent",
-                    cursor: "grab",
-                    border: "4px solid gray",
-                    overFlow: "hidden"
+                    // touchAction: "pan-y"
                 }}
             />
             {/*<button className={'bg-amber-50 p-20'} onClick={() => togglePlayAnimation()}>play/stop</button>*/}
