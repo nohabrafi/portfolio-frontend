@@ -17,7 +17,7 @@ async function getCommits() {
 
 function CommitSkeleton() {
     return (
-        <div className="w-90 md:w-4/5 2xl:w-1/2 rounded-lg border border-border/50 overflow-hidden">
+        <div className="w-90 md:w-4/5 2xl:w-full rounded-lg border border-border/50 overflow-hidden">
             {[...Array(5)].map((_, i) => (
                 <div
                     key={i}
@@ -35,8 +35,8 @@ function CommitSkeleton() {
 
 function CommitHistory({data, title}: { data: any, title: string }) {
     return (
-        <div className={'flex flex-col h-200 w-90 md:w-4/5 2xl:w-1/2  bg-[#212830]/80 rounded-md p-2 md:p-10 mb-10'}>
-            <div className={'text-gray-200 text-left text-2xl mb-5'}>{title}</div>
+        <div className={'flex flex-col h-200 w-90 md:w-4/5 2xl:w-full  bg-[#212830] rounded-xl overflow-hidden border-1 border-gray-600 transition duration-300 ease-in-out hover:scale-101 hover:shadow-2xl shadow-indigo-500/50 p-5 md:p-10 mb-10'}>
+            <div className={'text-gray-200 text-left text-2xl mb-5 border-b-1 border-gray-600'}>{title}</div>
             <div className={'h-full w-full overflow-auto scrollbar-thin'}>
                 <div className={''}>
                     {data.map((commitDate: any, i: number) => (
@@ -122,7 +122,7 @@ export function GithubActivity() {
                 !isError &&
                 <>
                     {/*{(groupedCommitsFrontend && groupedCommitsBackend) && <div className={'text-gray-200 font-mono text-xl lg:text-4xl mb-10'}>Commit history of this project</div>}*/}
-                    {isPending && <CommitSkeleton></CommitSkeleton>}
+                    {(isPending || import.meta.env.VITE_NODE_ENV === "development") && <CommitSkeleton></CommitSkeleton>}
                     {groupedCommitsFrontend && <CommitHistory data={groupedCommitsFrontend} title={'Frontend'}/>}
                     {groupedCommitsBackend && <CommitHistory data={groupedCommitsBackend} title={'Backend'}/>}
                 </>
