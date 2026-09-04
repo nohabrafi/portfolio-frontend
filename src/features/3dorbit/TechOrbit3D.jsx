@@ -5,7 +5,7 @@ import * as THREE from "three";
 // ─── Config ───────────────────────────────────────────────────────────────────
 const ICONS = [
     {src: "/tech_icons/angular.svg", label: "Angular", level: "Beginner"},
-    {src: "/tech_icons/arch_linux.svg", label: "Arch Linux", level: "by the way"},
+    {src: "/tech_icons/arch_linux.svg", label: "Arch Linux", level: "btw"},
     {src: "/tech_icons/arduino.svg", label: "Arduino", level: "Used it primarily in school"},
     {src: "/tech_icons/bash.svg", label: "Bash", level: "Expert"},
     {src: "/tech_icons/cloudflare.svg", label: "Cloudflare", level: "Protects this page"},

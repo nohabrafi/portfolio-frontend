@@ -1,5 +1,6 @@
 import * as React from 'react';
 import {NavLink} from 'react-router';
+import {generateColor} from "@/lib/color-generator";
 
 // @ts-ignore
 import BuildingSvg from '../../assets/building.svg?react';
@@ -45,12 +46,12 @@ const TECHNOLOGIES = [
     {src: "/tech_icons/express.svg", label: "Express.JS", level: 5},
     {src: "/tech_icons/git.svg", label: "Git", level: 5},
     {src: "/tech_icons/graphql.svg", label: "GraphQL", level: 3},
-    {src: "/tech_icons/html5.svg", label: "HTML", level: 5},
+    // {src: "/tech_icons/html5.svg", label: "HTML", level: 5},
     {src: "/tech_icons/kubernetes.svg", label: "Kubernetes", level: 1},
     {src: "/tech_icons/postgressql.svg", label: "PostgreSQL", level: 3},
     {src: "/tech_icons/python.svg", label: "Python", level: 2},
-    {src: "/tech_icons/tailwind.svg", label: "Tailwind", level: 4},
-    {src: "/tech_icons/pm2.svg", label: "PM2", level: 3}
+    {src: "/tech_icons/tailwind.svg", label: "Tailwind", level: 5},
+    // {src: "/tech_icons/pm2.svg", label: "PM2", level: 3}
 ].sort((a, b): any => b.level - a.level);
 
 const SETUP = [
@@ -70,7 +71,7 @@ const SETUP = [
 export default function Resume() {
 
     return (
-        <div className={"w-full lg:w-2/3 p-5 flex flex-col justify-center items-center gap-10 mx-2 2xl:mx-30"}>
+        <div className={"w-full lg:w-1/2 p-5 flex flex-col justify-center items-center gap-10 mx-2 2xl:mx-30"}>
             <div className={'w-full flex flex-col justify-center items-center gap-10'}>
                 <Title text={"Everything I've touched — some more than others"} sub={"Drag, spin, scroll, hover, pinch (when on mobile). It's interactive."}/>
                 <div className={"w-full h-150 flex flex-col justify-center items-center"}>
@@ -80,7 +81,7 @@ export default function Resume() {
 
             <div className={'w-full flex flex-col justify-center items-center gap-10'}>
                 <Title text={"Technologies"} sub={"Sorted by proficiency, highest first."}/>
-                <div className={'lg:w-2/3 flex flex-col justify-center items-center'}>
+                <div className={'w-full flex flex-col justify-center items-center'}>
                     {/*<div className={'w-full flex flex-row border-b-1 border-gray-500 p-5'}>*/}
                     {/*    <div className={'w-30 pr-10 text-gray-200 uppercase'}>Tech</div>*/}
                     {/*    <div className={'flex-1 grid grid-cols-5'}>*/}
@@ -90,31 +91,65 @@ export default function Resume() {
                     {/*        ))}*/}
                     {/*    </div>*/}
                     {/*</div>*/}
-                    <div className={'w-full flex flex-col lg:p-5 gap-15'}
+                    <div className={'w-full flex flex-col lg:p-5 gap-6'}
                         // style={{
                         //     boxShadow:"0px 0px 105px 8px rgba(110,110,224,1)",
                         //     borderRadius: "10px"
                         // }}
                     >
-                        {TECHNOLOGIES.map((t): any => {
+                        {TECHNOLOGIES.map((t, i): any => {
+
+                            // const colors = generateColor("#7651f8", "#2470ff", 5);
+                            const colors = generateColor("#9a39ff", "#3178ff", 5);
+
                             return (
-                                <div className={'w-full flex flex-col lg:flex-row gap-1'}>
-                                    <div className={'lg:w-30 lg:pr-10 flex flex-col justify-center items-center'}>
-                                        <div className={''}><img className={'h-15'} alt={''} src={t.src}></img> {}</div>
-                                        <div className={'text-gray-200'}>{t.label}</div>
+                                <div key={i} className={'w-full flex flex-col lg:flex-row gap-4'}>
+                                    <div className={'lg:w-30 flex flex-col justify-center items-center gap-1'}>
+                                        <div className={''}><img className={'h-12'} alt={''} src={t.src}></img> {}</div>
+                                        <div className={'text-gray-200 hidden lg:block'}>{t.label}</div>
+                                        {/*@ts-ignore*/}
+                                        <div className={'text-gray-200 lg:hidden'}>{t.label} - <span className={'font-bold'}>{competency_levels[t.level]}</span></div>
                                     </div>
-                                    <div className={"lg:flex-1 grid grid-cols-5 justify-items-center content-center"}>
-                                        {/*{Array.from({length: t.level}, (_, i) => (*/}
-                                        {/*    <div key={i} className={'w-full h-2 bg-linear-65 from-sky-500 to-indigo-500'}></div>*/}
-                                        {/*))}*/}
-                                        <div style={{
-                                            gridColumn: `span ${t.level}`,
-                                            clipPath: "polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%)"
-                                        }}
-                                             className={'w-full flex justify-center items-center font-bold bg-linear-65 from-blue-500 to-purple-700'}>
-                                            {/*@ts-ignore*/}
-                                            {competency_levels[t.level]}
-                                        </div>
+                                    <div className={"lg:flex-1 grid grid-cols-5 justify-items-center content-center gap-2"}>
+
+                                        {Array.from({length: 5}, (_, i2) => {
+
+                                            // console.log("animation", {
+                                            //     "i2 < t.level": i2 < t.level,
+                                            //     "i2": i2,
+                                            //     "t.level": t.level
+                                            // })
+
+                                            // if (i < t.level) return <div key={i} className={'w-full h-2 bg-linear-65 from-sky-500 to-indigo-500'}></div>
+                                            if (i2 < t.level) {
+                                                return <div style={{
+                                                    // backgroundColor: colors[i2],
+                                                    backgroundColor: "#a9a9a9",
+                                                    animation: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+                                                    animationDelay: `${400 * (i2)}ms`
+                                                }} key={i2} className={'w-full h-2'}></div>
+                                            } else {
+                                                return <div
+                                                    style={{
+                                                        animation: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+                                                        animationDelay: `${400 * (i2)}ms`
+                                                    }} key={i2} className={'w-full h-2 border-1 border-gray-500'}></div>
+                                            }
+                                        })}
+
+                                        {/* One thick line with a pointy end and the text on it. Didn't look good */}
+                                        {/*<div style={{*/}
+                                        {/*    gridColumn: `span ${t.level}`,*/}
+                                        {/*    clipPath: "polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%)"*/}
+                                        {/*}}*/}
+                                        {/*     className={'w-full flex justify-center items-center font-bold bg-linear-65 from-blue-500 to-purple-700'}>*/}
+                                        {/*    @ts-ignore*/}
+                                        {/*{competency_levels[t.level]}*/}
+                                        {/*</div>*/}
+                                    </div>
+                                    <div className={'hidden lg:w-32 lg:flex justify-center items-center text-gray-200 font-bold  text-center'}>
+                                        {/*@ts-ignore*/}
+                                        {competency_levels[t.level]}
                                     </div>
                                 </div>
                             )
@@ -135,7 +170,6 @@ export default function Resume() {
                     )}
                 </div>
             </div>
-
 
             <div className={'w-full flex flex-col justify-center items-center gap-10'}>
                 <Title text={"Facts about me"} sub={"Names, dates, places"}/>
@@ -250,7 +284,6 @@ export default function Resume() {
                             </div>
                         </div>
                     </div>
-
 
                     <div className={'text-left flex flex-col gap-5 text-gray-200'}>
                         <div className={"text-2xl border-b-1 border-gray-400"}>Soft Skills</div>
