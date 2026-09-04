@@ -127,7 +127,7 @@ export function AnimatedTimeline() {
                 </div>
 
             </div>
-            <div className={'text-taupe-200 text-lg'}>See more on the <NavLink className={"text-indigo-500"} to={'/resume'}>Resume</NavLink> page</div>
+            <div className={'mt-10 mb-20 text-taupe-200 text-lg'}>See more on the <NavLink className={"text-indigo-500"} to={'/resume'}>Resume</NavLink> page</div>
         </div>
 
     )
