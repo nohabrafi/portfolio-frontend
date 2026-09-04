@@ -68,7 +68,7 @@ export default function App() {
                 </div>
                 <div className={"page-content"}>
                     <Navbar2/>
-                    <div className="mx-auto flex min-h-svh max-w-full flex-col text-center">
+                    <div className="mx-auto flex min-h-svh max-w-full flex-col text-center justify-center items-center">
                         <Outlet/>
                     </div>
                     <Footer/>

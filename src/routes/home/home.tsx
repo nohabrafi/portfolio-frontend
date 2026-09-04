@@ -18,7 +18,7 @@ export default function Home() {
     return (
         <>
             <div className={"flex flex-col gap-32 pt-40"}>
-                <div className={" grid grid-rows gap-80"}>
+                <div className={" grid grid-rows gap-20"}>
                     {/* the "wow, how'd they do that" bucket */}
                     <Greeter></Greeter>
                     <Scrollpls></Scrollpls>
