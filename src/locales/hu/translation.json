@@ -8,7 +8,7 @@
   "home_page": {
     "greeter": {
       "line1": "Backend fókuszú Full Stack Fejlesztő",
-      "line2": "Rafael Molnar",
+      "line2": "Molnár Rafael",
       "line3": "4 éve tapasztalattal"
     },
     "scroll": "Görgess",
@@ -30,6 +30,7 @@
         "box3": {
           "date": "2022 július - 2025 november",
           "title": "Első munkahelyem Full Stack Fejlesztőként",
+          "company": "Vougee Gmbh / Zentatec Gmbh",
           "description": "Egy év önálló tanulás után elég tudást szereztem ahhoz, hogy megkapjam első pozíciómat Full Stack Fejlesztőként. A feladataim UI munkával kezdődtek, de három év alatt fokozatosan nagyobb és bonyolultabb funkciók és projektek fejlesztésében vehettem részt. Végül egy-egy új funkció létrehozásánál az egész stack-en keresztül a teljes folyamatért én feleltem — frontend, backend és adatbázis, beleértve a szerverre való feltöltést is."
         }
       }

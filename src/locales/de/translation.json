@@ -8,7 +8,7 @@
   "home_page": {
     "greeter": {
       "line1": "Backend-fokussierter Fullstack-Entwickler",
-      "line2": "NAME",
+      "line2": "Rafael Molnar",
       "line3": "Mit 4 Jahren Erfahrung"
     },
     "scroll": "Scrollen",
@@ -18,7 +18,7 @@
         "box1": {
           "date": "September 2015 – Mai 2021",
           "title": "Schüler der HTL",
-          "company": "SCHOOL",
+          "company": "i:HTL Bad Radkersburg",
           "description": "Mein erster Kontakt mit der Programmierung – HTML, CSS und JavaScript haben mich sofort gepackt."
         },
         "box2": {
@@ -30,7 +30,7 @@
         "box3": {
           "date": "Juli 2022 – November 2025",
           "title": "Erste Stelle als Fullstack-Entwickler",
-          "company": "COMPANY",
+          "company": "Vougee Gmbh / Zentatec Gmbh",
           "description": "Nach etwa einem Jahr Selbststudium hatte ich genug Wissen gesammelt, um meine erste Stelle als Fullstack-Entwickler anzutreten. Anfangs lag mein Schwerpunkt auf der UI-Entwicklung, doch mein Aufgabenbereich wuchs stetig. Am Ende lieferte ich vollständige Features über den gesamten Stack – Frontend, Backend und Datenbank – und übernahm zusätzlich die Verwaltung von Server-Deployments."
         }
       },
@@ -125,19 +125,19 @@
         "title": "Ausbildung",
         "1": {
           "date": "September 2007 – Mai 2015",
-          "country": "COUNTRY",
+          "country": "Ungarn",
           "location": "Grundschule",
           "description": "Wo alles begann."
         },
         "2": {
           "date": "September 2015 – Mai 2021",
-          "country": "COUNTRY",
-          "location": "SCHOOL",
+          "country": "Österreich",
+          "location": "i:HTL Bad Radkersburg",
           "description": "Abschluss an einer HTL (Höhere Technische Lehranstalt) in [IT|Automatisierungstechnik|Elektrotechnik] – Österreichs fünfjährige technische Oberschule, die allgemeine Matura mit einer fachspezifischen Ingenieursqualifikation verbindet."
         },
         "3": {
           "date": "August 2021 – Juni 2022",
-          "country": "COUNTRY",
+          "country": "Österreich",
           "location": "Selbststudium zuhause",
           "description": "Ein Jahr damit verbracht, mir Webentwicklung selbst beizubringen – durch Tutorials, eigene Projekte und viel Ausprobieren – was mir letztendlich meinen ersten Job eingebracht hat."
         }
@@ -146,15 +146,15 @@
         "title": "Wo ich gearbeitet habe",
         "0": {
           "date": "Juli 2022 – November 2025",
-          "country": "COUNTRY",
-          "location": "COMPANY",
+          "country": "Österreich",
+          "location": "Vougee Gmbh / Zentatec Gmbh",
           "description": "Angefangen mit UI-Arbeiten, übernahm ich schrittweise mehr Verantwortung, bis ich vollständig über den gesamten Stack arbeitete. Zu meinen Projekten gehörten der Entwurf und die Erweiterung von REST- und GraphQL-APIs, der Aufbau eines Preisservices für Krypto- und Rohstoffkurse, die Integration von Stripe und Krypto-Zahlungsabwicklung in die Kernanwendung, die Entwicklung einer Swap-Anwendung mit direkter Blockchain-Interaktion sowie die Mitarbeit von der Konzeption bis zur Lieferung an einem internen Support-Ticketsystem. Mehr dazu auf der <0>Projekte</0>-Seite."
         }
       },
       "story_continues": {
         "title": "Und die Geschichte geht weiter...",
         "date": "Februar 2026 – heute",
-        "country": "COUNTRY",
+        "country": "Österreich",
         "location": "Selbststudium zuhause (Runde 2)",
         "description": "Nach einer kurzen Pause und einigen erfolglosen Bewerbungen bin ich wieder ans Bauen gegangen. Erstes Ziel: ein VPS und eine Domain. Dann dieses Portfolio – ein Ort, um alles zu zeigen, was ich gebaut habe, hier und bei meinem vorherigen Arbeitgeber. Es ist selbst ein Projekt, bei dem ich etwas kreativ sein und meine Persönlichkeit zeigen kann. Darüber hinaus arbeite ich an Projekten, die mich in neue Bereiche bringen – Python, Kubernetes und was auch immer als nächstes kommt. Alles davon ist auf der <0>Projekte</0>-Seite zu sehen."
       },
