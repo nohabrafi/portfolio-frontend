@@ -1,5 +1,6 @@
 import Reveal from "@/components/reveal/reveal.tsx";
 import {NavLink} from "react-router";
+import {useTranslation, Trans} from 'react-i18next';
 
 type Event = {
     date: string,
@@ -11,20 +12,6 @@ type Event = {
 
 
 const events2: Event[] = [
-    // {
-    //     date: "13.10.2000",
-    //     role: "Start of Everything",
-    //     company: "",
-    //     description: "On a wonderful autumn day I was born.",
-    //     techstack: []
-    // },
-    // {
-    //     date: "2000 - 2015 June",
-    //     role: "Usual life starting things.",
-    //     company: "",
-    //     description: "As a kid I was always interested in how things work. First mechanical stuff and later more and more computers and IT. Even back then I was wondering what the 'http' and 'https' mean in the URLs.",
-    //     techstack: []
-    // },
     {
         date: "2015 September - 2021 May",
         role: "Student of the Austrian Technical Collage",
@@ -58,8 +45,6 @@ function Dot({even}: { even: boolean }) {
         <div style={{
             justifyContent: even ? 'start' : 'end',
             transform: even ? `translate(-${dotTranslateString})` : `translate(${dotTranslateString})`,
-            // position: "relative",
-            // left: "0"
         }}
              className={'hidden w-full h-full md:flex items-center'}>
             <div
@@ -72,9 +57,11 @@ function Dot({even}: { even: boolean }) {
     )
 }
 
-function TimeLineItem({event, index}: { event: Event, index: number }) {
+function TimeLineItem({event, index}: { event: any, index: number }) {
 
     const even = index % 2 === 0;
+
+    const {t} = useTranslation();
 
     return (
         <>
@@ -88,24 +75,25 @@ function TimeLineItem({event, index}: { event: Event, index: number }) {
                     className={`flex flex-col justify-center items-center text-center ${even ? '2xl:items-end 2xl:text-right' : '2xl:items-start 2xl:text-left'}  gap-4 mx-5  p-5 lg:p-10 bg-gray-800/30 rounded-2xl border-1 border-gray-700`}
                     key={index}
                     delay={index * 200}>
-                    {/*TODO: put dates next to the dots on the opposite side and make responsive*/}
-                    {/*TODO: remove the dots and the line on mobile, keep the transition effect*/}
-                    <div
-                        // style={{
-                        //     position: 'absolute',
-                        //     transform: even ? `translate(150%)` : `translate(-150%)`
-                        // }}
-                        className={`text-center ${even ? ' 2xl:text-right' : '2xl:text-left'} text-base lg:text-center lg:text-base text-gray-300`}>{event.date}</div>
-                    <div className={`text-center ${even ? ' 2xl:text-right' : '2xl:text-left'} text-base lg:text-center lg:text-2xl text-gray-100`}>{event.role}</div>
-                    <div className={`text-center ${even ? ' 2xl:text-right' : '2xl:text-left'} text-base lg:text-xl text-blue-500`}>{event.company}</div>
-                    <div className={`text-center ${even ? ' 2xl:text-right' : '2xl:text-left'} text-base lg:text-base text-gray-400`}>{event.description}</div>
-                    <div className={'flex flex-col 2xl:flex-row justify-between items-center w-full gap-2'}>
-                        {
-                            event.techstack.map((x, index) => (
-                                <div key={index} className={'rounded-full text-gray-400 bg-gray-800 w-2/3 lg:w-1/2 text-center text-xs lg:text-sm lg:px-3'}>{x}</div>
-                            ))
-                        }
+                    <div className={`text-center ${even ? ' 2xl:text-right' : '2xl:text-left'} text-base lg:text-center lg:text-base text-gray-300`}>
+                        {t(`${event}.date`)}
                     </div>
+                    <div className={`text-center ${even ? ' 2xl:text-right' : '2xl:text-left'} text-base lg:text-center lg:text-2xl text-gray-100`}>
+                        {t(`${event}.title`)}
+                    </div>
+                    <div className={`text-center ${even ? ' 2xl:text-right' : '2xl:text-left'} text-base lg:text-xl text-blue-500`}>
+                        {t(`${event}.company`)}
+                    </div>
+                    <div className={`text-center ${even ? ' 2xl:text-right' : '2xl:text-left'} text-base lg:text-base text-gray-400`}>
+                        {t(`${event}.description`)}
+                    </div>
+                    {/*<div className={'flex flex-col 2xl:flex-row justify-between items-center w-full gap-2'}>*/}
+                    {/*    {*/}
+                    {/*        event.techstack.map((x, index) => (*/}
+                    {/*            <div key={index} className={'rounded-full text-gray-400 bg-gray-800 w-2/3 lg:w-1/2 text-center text-xs lg:text-sm lg:px-3'}>{x}</div>*/}
+                    {/*        ))*/}
+                    {/*    }*/}
+                    {/*</div>*/}
                 </Reveal>
             </div>
         </>
@@ -116,18 +104,22 @@ export function AnimatedTimeline() {
 
     const events = events2;
     const gridRows = 'grid-rows-' + events.length.toString();
+    const {t} = useTranslation();
 
     return (
         <div>
-            <div className={'text-white my-10 md:my-20 text-2xl'}>My Journey So Far</div>
+            <div className={'text-white my-10 md:my-20 text-2xl'}>{t('home_page.journey.title')}</div>
             <div className={'w-full h-max flex justify-center flex-col items-center relative'}>
                 <div className={'hidden md:block top-0 bottom-0 border-1 border-blue-500 absolute left-1/2 -ml-px'}></div>
                 <div className={`max-w-2/3 grid grid-cols-1 md:grid-cols-2 ${gridRows} py-10 md:py-30 gap-y-10`}>
-                    {events.map((event, index) => <TimeLineItem event={event} index={index} key={index}/>)}
+                    {events.map((_, index) => <TimeLineItem event={`home_page.journey.events.box${index + 1}`} index={index} key={index}/>)}
                 </div>
-
             </div>
-            <div className={'my-20 text-taupe-200 text-lg'}>See more on the <NavLink className={"text-indigo-500"} to={'/resume'}>Resume</NavLink> page</div>
+            <div className={'my-20 text-gray-200 text-lg'}>
+                <Trans i18nKey={"home_page.see_more_resume"} defaults="See more on the <0>Resume</0> page">
+                    <NavLink className={"text-indigo-500"} to={'/resume'}/>
+                </Trans>
+            </div>
         </div>
 
     )

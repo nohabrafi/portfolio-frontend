@@ -37,6 +37,7 @@ const ICONS = [
     {src: "/tech_icons/goaccess.svg", label: "Goaccess", level: "Intermediate"},
     {src: "/tech_icons/nodejs.svg", label: "Node.js", level: "Expert"},
     {src: "/tech_icons/gitlab.svg", label: "Gitlab", level: "Expert"},
+    {src: "/tech_icons/i18next.svg", label: "i18next", level: "Intermediate"},
 ];
 
 const PHOTO_URL = "/rafi2.jpg"; // ← swap this

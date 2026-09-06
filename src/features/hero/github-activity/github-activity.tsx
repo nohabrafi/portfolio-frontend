@@ -2,7 +2,7 @@ import {useQuery} from "@tanstack/react-query";
 import {GitCommitIcon} from "lucide-react";
 import avatar from '@/assets/GitHub_Invertocat_White.png';
 import {format, formatDistanceToNow} from 'date-fns';
-
+import {useTranslation} from 'react-i18next';
 
 async function getCommits() {
     const response = await fetch(import.meta.env.VITE_API_URL);
@@ -103,6 +103,8 @@ function groupCommitsByDate(data: any) {
 
 export function GithubActivity() {
 
+    const {t} = useTranslation();
+
     let groupedCommitsBackend: any[] | null = null;
     let groupedCommitsFrontend: any[] | null = null;
 
@@ -123,8 +125,8 @@ export function GithubActivity() {
                 <>
                     {/*{(groupedCommitsFrontend && groupedCommitsBackend) && <div className={'text-gray-200 font-mono text-xl lg:text-4xl mb-10'}>Commit history of this project</div>}*/}
                     {(isPending || import.meta.env.VITE_NODE_ENV === "development") && <CommitSkeleton></CommitSkeleton>}
-                    {groupedCommitsFrontend && <CommitHistory data={groupedCommitsFrontend} title={'Frontend'}/>}
-                    {groupedCommitsBackend && <CommitHistory data={groupedCommitsBackend} title={'Backend'}/>}
+                    {groupedCommitsFrontend && <CommitHistory data={groupedCommitsFrontend} title={t('projects_page.github_component.frontend')}/>}
+                    {groupedCommitsBackend && <CommitHistory data={groupedCommitsBackend} title={t('projects_page.github_component.backend')}/>}
                 </>
             }
         </div>

@@ -2,6 +2,7 @@ import projects from "./projects.json";
 import {Outlet, NavLink} from "react-router";
 import Title from "@/components/title/Title.tsx";
 import {GithubActivity} from "@/features/hero/github-activity/github-activity.tsx";
+import {useTranslation} from 'react-i18next';
 
 type Project = {
     show: boolean,
@@ -28,9 +29,12 @@ function formatTechStack(array: any) {
     }
 }
 
-function ProjectCard({p}: { p: Project }) {
+function ProjectCard({p, index}: { p: Project, index: number }) {
 
-    const {techToShow, techRest} = formatTechStack(p.techStack)
+    const {techToShow, techRest} = formatTechStack(p.techStack);
+    const {t} = useTranslation();
+
+    const transBase = 'projects_page.projects';
 
     return (
         <div
@@ -43,9 +47,8 @@ function ProjectCard({p}: { p: Project }) {
                 </div>
             </div>
             <div className={"bg-gray-900 p-5 flex-1 flex flex-col gap-5 text-center"}>
-                <div className={'text-xl font-bold h-12'}>{p.title}</div>
-                {/* description cut with css and put 3 dots. ellipsis something */}
-                <div className={'truncate text-sm'}>{p.short_description}</div>
+                <div className={'text-xl font-bold h-12'}>{t(`${transBase}.${index}.title`)}</div>
+                <div className={'truncate text-sm'}>{t(`${transBase}.${index}.short_description`)}</div>
                 <div className={'flex flex-col justify-between'}>
                     <div className={'grid grid-cols-3 py-2 gap-1 justify-center'}>
                         {Object.values(techToShow).map((x: any) =>
@@ -55,7 +58,7 @@ function ProjectCard({p}: { p: Project }) {
                     </div>
                 </div>
                 <div className={"flex-1 flex flex-col justify-end items-start"}>
-                    <NavLink to={`/projects/${p.id}`} className={"transition duration-300 text-gray-200 hover:text-gray-400 cursor-pointer"}>Details →</NavLink>
+                    <NavLink to={`/projects/${p.id}`} className={"transition duration-300 text-gray-200 hover:text-gray-400 cursor-pointer"}>{t('projects_page.details')} →</NavLink>
                 </div>
             </div>
         </div>
@@ -63,11 +66,14 @@ function ProjectCard({p}: { p: Project }) {
 }
 
 function ProjectMoreToCome() {
+
+    const {t} = useTranslation();
+
     return (
         <div
             className={"h-125 overflow-hidden rounded-xl flex flex-col text-gray-200 border-1 border-gray-600 transition duration-300 ease-in-out hover:scale-101 hover:shadow-2xl shadow-indigo-500/50"}>
             <div className={'flex justify-center items-center bg-gray-900/60 text-gray-200 text-xl font-bold h-full'}>
-                Definitely more to come...
+                {t('projects_page.more_to_come')}
             </div>
         </div>
     )
@@ -75,15 +81,17 @@ function ProjectMoreToCome() {
 
 export default function Projects2() {
 
+    const {t} = useTranslation();
+
     return (
         <div className={"flex w-full flex-col justify-center items-center gap-30"}>
             <div className={"flex flex-col justify-center items-center w-full lg:w-2/3 p-5 gap-10"}>
                 <div className={"w-full flex flex-col justify-center items-center"}>
-                    <Title text={"Things I've Built, Shaped & Contributed To"} sub={"A collection of projects I've worked on professionally and personally. Click the arrow for details."}/>
+                    <Title text={t('projects_page.title1')} sub={t('projects_page.subtitle1')}/>
                     <div className={"mt-20 mx-5 max-w-6xl grid gap-8 grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3"}>
                         {(projects as Project[]).filter(p => p.show && !p.wip).map((p, i: number) => {
                             const last = projectsLength === i + 1;
-                            return <ProjectCard key={i} p={p}/>
+                            return <ProjectCard key={i} index={i} p={p}/>
                         })}
                         <ProjectMoreToCome/>
                     </div>
@@ -100,7 +108,7 @@ export default function Projects2() {
                 {/*</div>*/}
 
                 <div className={"w-full flex flex-col justify-center items-center"}>
-                    <Title text={"The Gihub Commit Feed"} sub={"It shows the commits of this portfolio's GitHub repository, updated real time. Frontend and backend separately."}/>
+                    <Title text={t('projects_page.title2')} sub={t('projects_page.subtitle2')}/>
                     <div className={"m-20 w-full"}>
                         <GithubActivity></GithubActivity>
                     </div>
