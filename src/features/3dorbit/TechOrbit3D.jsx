@@ -2,45 +2,50 @@
 import {useEffect, useRef, useState} from "react";
 import * as THREE from "three";
 
+
+
 // ─── Config ───────────────────────────────────────────────────────────────────
+
+const iconBaseUrl = "../../src/assets/tech_icons";
+
 const ICONS = [
-    {src: "/tech_icons/angular.svg", label: "Angular", level: "Beginner"},
-    {src: "/tech_icons/arch_linux.svg", label: "Arch Linux", level: "btw"},
-    {src: "/tech_icons/arduino.svg", label: "Arduino", level: "Used it primarily in school"},
-    {src: "/tech_icons/bash.svg", label: "Bash", level: "Expert"},
-    {src: "/tech_icons/cloudflare.svg", label: "Cloudflare", level: "Protects this page"},
-    {src: "/tech_icons/css3.svg", label: "CSS", level: "Proficient"},
-    {src: "/tech_icons/docker.svg", label: "Docker", level: "Intermediate"},
-    {src: "/tech_icons/express.svg", label: "Express.JS", level: "Advanced"},
-    {src: "/tech_icons/git.svg", label: "Git", level: "Advanced"},
-    {src: "/tech_icons/graphql.svg", label: "GraphQL", level: "Intermediate"},
-    {src: "/tech_icons/html5.svg", label: "HTML", level: "Expert"},
-    {src: "/tech_icons/internet_explorer.svg", label: "Hey whats this?! :D", level: ""},
-    {src: "/tech_icons/javascript.svg", label: "Javascript", level: "Expert"},
-    {src: "/tech_icons/kubernetes.svg", label: "Kubernetes", level: "Beginner"},
-    {src: "/tech_icons/linux.svg", label: "Linux", level: "Favourite OS"},
-    {src: "/tech_icons/nginx.svg", label: "NGINX", level: "Expert"},
-    {src: "/tech_icons/npm.svg", label: "npm", level: "Expert"},
-    {src: "/tech_icons/postgressql.svg", label: "PostgreSQL", level: "Proficient"},
-    {src: "/tech_icons/postman.svg", label: "Postman", level: "Expert"},
-    {src: "/tech_icons/python.svg", label: "Python", level: "Just started, but I already automated stuff with it"},
-    {src: "/tech_icons/raspberrypi.svg", label: "Raspberry Pi", level: "I built a VPN for our home security camera with it"},
-    {src: "/tech_icons/sqlite.svg", label: "Sqlite", level: "Expert"},
-    {src: "/tech_icons/tailwind.svg", label: "Tailwind", level: "Expert"},
-    {src: "/tech_icons/vite.svg", label: "Vite", level: "Expert"},
-    {src: "/tech_icons/datagrip.svg", label: "Datagrip", level: "Expert"},
-    {src: "/tech_icons/vscode.svg", label: "VS Code", level: "Expert"},
-    {src: "/tech_icons/webstorm.svg", label: "Webstorm", level: "Expert"},
-    {src: "/tech_icons/json.svg", label: "JSON", level: "Expert"},
-    {src: "/tech_icons/typescript.svg", label: "TypeScript", level: "Expert"},
-    {src: "/tech_icons/pm2.svg", label: "PM2", level: "Proficient"},
-    {src: "/tech_icons/goaccess.svg", label: "Goaccess", level: "Intermediate"},
-    {src: "/tech_icons/nodejs.svg", label: "Node.js", level: "Expert"},
-    {src: "/tech_icons/gitlab.svg", label: "Gitlab", level: "Expert"},
-    {src: "/tech_icons/i18next.svg", label: "i18next", level: "Intermediate"},
+    {src: `${iconBaseUrl}/angular.svg`, label: "Angular", level: "Beginner"},
+    {src: `${iconBaseUrl}/arch_linux.svg`, label: "Arch Linux", level: "btw"},
+    {src: `${iconBaseUrl}/arduino.svg`, label: "Arduino", level: "Used it primarily in school"},
+    {src: `${iconBaseUrl}/bash.svg`, label: "Bash", level: "Expert"},
+    {src: `${iconBaseUrl}/cloudflare.svg`, label: "Cloudflare", level: "Protects this page"},
+    {src: `${iconBaseUrl}/css3.svg`, label: "CSS", level: "Proficient"},
+    {src: `${iconBaseUrl}/docker.svg`, label: "Docker", level: "Intermediate"},
+    {src: `${iconBaseUrl}/express.svg`, label: "Express.JS", level: "Advanced"},
+    {src: `${iconBaseUrl}/git.svg`, label: "Git", level: "Advanced"},
+    {src: `${iconBaseUrl}/graphql.svg`, label: "GraphQL", level: "Intermediate"},
+    {src: `${iconBaseUrl}/html5.svg`, label: "HTML", level: "Expert"},
+    {src: `${iconBaseUrl}/internet_explorer.svg`, label: "Hey whats this?! :D", level: ""},
+    {src: `${iconBaseUrl}/javascript.svg`, label: "Javascript", level: "Expert"},
+    {src: `${iconBaseUrl}/kubernetes.svg`, label: "Kubernetes", level: "Beginner"},
+    {src: `${iconBaseUrl}/linux.svg`, label: "Linux", level: "Favourite OS"},
+    {src: `${iconBaseUrl}/nginx.svg`, label: "NGINX", level: "Expert"},
+    {src: `${iconBaseUrl}/npm.svg`, label: "npm", level: "Expert"},
+    {src: `${iconBaseUrl}/postgressql.svg`, label: "PostgreSQL", level: "Proficient"},
+    {src: `${iconBaseUrl}/postman.svg`, label: "Postman", level: "Expert"},
+    {src: `${iconBaseUrl}/python.svg`, label: "Python", level: "Just started, but I already automated stuff with it"},
+    {src: `${iconBaseUrl}/raspberrypi.svg`, label: "Raspberry Pi", level: "I built a VPN for our home security camera with it"},
+    {src: `${iconBaseUrl}/sqlite.svg`, label: "Sqlite", level: "Expert"},
+    {src: `${iconBaseUrl}/tailwind.svg`, label: "Tailwind", level: "Expert"},
+    {src: `${iconBaseUrl}/vite.svg`, label: "Vite", level: "Expert"},
+    {src: `${iconBaseUrl}/datagrip.svg`, label: "Datagrip", level: "Expert"},
+    {src: `${iconBaseUrl}/vscode.svg`, label: "VS Code", level: "Expert"},
+    {src: `${iconBaseUrl}/webstorm.svg`, label: "Webstorm", level: "Expert"},
+    {src: `${iconBaseUrl}/json.svg`, label: "JSON", level: "Expert"},
+    {src: `${iconBaseUrl}/typescript.svg`, label: "TypeScript", level: "Expert"},
+    {src: `${iconBaseUrl}/pm2.svg`, label: "PM2", level: "Proficient"},
+    {src: `${iconBaseUrl}/goaccess.svg`, label: "Goaccess", level: "Intermediate"},
+    {src: `${iconBaseUrl}/nodejs.svg`, label: "Node.js", level: "Expert"},
+    {src: `${iconBaseUrl}/gitlab.svg`, label: "Gitlab", level: "Expert"},
+    {src: `${iconBaseUrl}/i18next.svg`, label: "i18next", level: "Intermediate"},
 ];
 
-const PHOTO_URL = "/rafi2.jpg"; // ← swap this
+const PHOTO_URL = "../../src/assets/rafi2_resized.jpg";
 const ORBIT_RADIUS = 4;
 const ORBIT_SPEED = 0.15;  // radians/sec
 let currentSpeed = ORBIT_SPEED;

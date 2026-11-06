@@ -36,14 +36,16 @@ function ProjectCard({p, index}: { p: Project, index: number }) {
 
     const transBase = 'projects_page.projects';
 
+    const image_src = '../../src/assets' + p.image_src;
+
     return (
         <div
             className={"h-125 overflow-hidden rounded-xl flex flex-col text-gray-200 border-1 border-gray-600 transition duration-300 ease-in-out hover:scale-101 hover:shadow-2xl shadow-indigo-500/50"}>
             <div className={"bg-neutral-900 flex-1 flex justify-center items-center"}>
                 {/*<img className={"h-55 object-cover"} alt={"project-image"} src={p.image_src}></img>*/}
                 <div className={"flex justify-center items-center relative bg-neutral-900"}>
-                    <img className={"w-full absolute z-0 object-cover scale-110 blur-2xl opacity-50"} alt={''} src={p.image_src}></img>
-                    <img className={"h-50 object-cover z-1"} alt={""} src={p.image_src}></img>
+                    <img className={"w-full absolute z-0 object-cover scale-110 blur-2xl opacity-50"} alt={''} src={image_src}></img>
+                    <img className={"h-50 object-cover z-1"} alt={""} src={image_src}></img>
                 </div>
             </div>
             <div className={"bg-gray-900 p-5 flex-1 flex flex-col gap-5 text-center"}>

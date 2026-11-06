@@ -43,7 +43,7 @@ export function Layout({children}: { children: React.ReactNode; }) {
                 content="width=device-width, initial-scale=1.0"
             />
             <title>rafiscodeforge</title>
-            <link rel="icon" href="/rafi_logo2.png"/>
+            <link rel="icon" href="/src/assets/rafi_logo2.png"/>
             <Meta/>
             <Links/>
         </head>
