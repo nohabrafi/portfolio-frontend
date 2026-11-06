@@ -1,9 +1,10 @@
 import * as React from 'react';
-import {NavLink} from 'react-router';
-import {generateColor} from "@/lib/color-generator";
+import { NavLink } from 'react-router';
+import { generateColor } from "@/lib/color-generator";
 import TechOrbit3D from "@/features/3dorbit/TechOrbit3D.jsx";
 import Title from "@/components/title/Title.tsx";
-import {useTranslation, Trans} from 'react-i18next';
+import { useTranslation, Trans } from 'react-i18next';
+
 import map_icon from "@/assets/map-icon.svg";
 import home_icon from "@/assets/home-icon.svg";
 import calendar_icon from "@/assets/calendar-icon.svg";
@@ -18,41 +19,47 @@ const competency_levels = {
     5: "Expert"
 }
 
-const iconBaseUrl = "../../src/assets/tech_icons";
+const iconUrls = import.meta.glob('/src/assets/tech_icons/*.svg', {
+    eager: true,
+    query: '?url',
+    import: 'default',
+}) as Record<string, string>;
+
+const icon = (name: string) => iconUrls[`/src/assets/tech_icons/${name}.svg`];
 
 const TECHNOLOGIES = [
-    {src: `${iconBaseUrl}/typescript.svg`, label: "TypeScript", level: 5},
-    {src: `${iconBaseUrl}/javascript.svg`, label: "Javascript", level: 5},
-    {src: `${iconBaseUrl}/nodejs.svg`, label: "Node.js", level: 5},
-    {src: `${iconBaseUrl}/angular.svg`, label: "Angular", level: 1},
-    {src: `${iconBaseUrl}/css3.svg`, label: "CSS", level: 3},
-    {src: `${iconBaseUrl}/docker.svg`, label: "Docker", level: 1},
-    {src: `${iconBaseUrl}/express.svg`, label: "Express.JS", level: 5},
-    {src: `${iconBaseUrl}/git.svg`, label: "Git", level: 4},
-    {src: `${iconBaseUrl}/graphql.svg`, label: "GraphQL", level: 3},
-    {src: `${iconBaseUrl}/kubernetes.svg`, label: "Kubernetes", level: 1},
-    {src: `${iconBaseUrl}/postgressql.svg`, label: "PostgreSQL", level: 3},
-    {src: `${iconBaseUrl}/python.svg`, label: "Python", level: 2},
-    {src: `${iconBaseUrl}/tailwind.svg`, label: "Tailwind", level: 4},
+    { src: icon('typescript'), label: "TypeScript", level: 5 },
+    { src: icon('javascript'), label: "Javascript", level: 5 },
+    { src: icon('nodejs'), label: "Node.js", level: 5 },
+    { src: icon('angular'), label: "Angular", level: 1 },
+    { src: icon('css3'), label: "CSS", level: 3 },
+    { src: icon('docker'), label: "Docker", level: 1 },
+    { src: icon('express'), label: "Express.JS", level: 5 },
+    { src: icon('git'), label: "Git", level: 4 },
+    { src: icon('graphql'), label: "GraphQL", level: 3 },
+    { src: icon('kubernetes'), label: "Kubernetes", level: 1 },
+    { src: icon('postgressql'), label: "PostgreSQL", level: 3 },
+    { src: icon('python'), label: "Python", level: 2 },
+    { src: icon('tailwind'), label: "Tailwind", level: 4 },
 ].sort((a, b): any => b.level - a.level);
 
 const SETUP = [
-    {src: `${iconBaseUrl}/endeavouros.svg`, label: "Linux"},
-    {src: `${iconBaseUrl}/webstorm.svg`, label: "Webstorm"},
-    {src: `${iconBaseUrl}/datagrip.svg`, label: "Datagrip"},
-    {src: `${iconBaseUrl}/vscode.svg`, label: "VS Code"},
-    {src: `${iconBaseUrl}/postman.svg`, label: "Postman"},
-    {src: `${iconBaseUrl}/github.svg`, label: "Github"},
-    {src: `${iconBaseUrl}/signal-app-icon.svg`, label: "Signal"},
-    {src: `${iconBaseUrl}/claude-color.svg`, label: "Claude"},
-    {src: `${iconBaseUrl}/bash.svg`, label: "zsh"},
-    {src: `${iconBaseUrl}/chrome-devtools.svg`, label: "Chrome DevTools"},
-    {src: `${iconBaseUrl}/firefox.svg`, label: "Firefox"}
+    { src: icon('endeavouros'), label: "Linux" },
+    { src: icon('webstorm'), label: "Webstorm" },
+    { src: icon('datagrip'), label: "Datagrip" },
+    { src: icon('vscode'), label: "VS Code" },
+    { src: icon('postman'), label: "Postman" },
+    { src: icon('github'), label: "Github" },
+    { src: icon('signal-app-icon'), label: "Signal" },
+    { src: icon('claude-color'), label: "Claude" },
+    { src: icon('bash'), label: "zsh" },
+    { src: icon('chrome-devtools'), label: "Chrome DevTools" },
+    { src: icon('firefox'), label: "Firefox" }
 ];
 
 export default function Resume() {
 
-    const {t} = useTranslation();
+    const { t } = useTranslation();
     const transBaseTop = 'resume_page.section_top';
     const transBaseCv = 'resume_page.section_cv';
 
@@ -83,7 +90,7 @@ export default function Resume() {
                                         <div className={'text-gray-200 lg:hidden'}>{tech.label} - <span className={'font-bold'}>{t(`${transBaseTop}.level.${tech.level}`)}</span></div>
                                     </div>
                                     <div className={"lg:flex-1 grid grid-cols-5 justify-items-center content-center gap-2"}>
-                                        {Array.from({length: 5}, (_, i2) => {
+                                        {Array.from({ length: 5 }, (_, i2) => {
 
                                             if (i2 < tech.level) {
                                                 return <div style={{

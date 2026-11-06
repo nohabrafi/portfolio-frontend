@@ -29,6 +29,14 @@ function formatTechStack(array: any) {
     }
 }
 
+const imageUrls = import.meta.glob('/src/assets/my_projects/**/*.{png,jpg}', {
+    eager: true,
+    query: '?url',
+    import: 'default',
+}) as Record<string, string>;
+
+const getImage = (path: string) => imageUrls['/src/assets' + path];
+
 function ProjectCard({p, index}: { p: Project, index: number }) {
 
     const {techToShow, techRest} = formatTechStack(p.techStack);
@@ -36,7 +44,7 @@ function ProjectCard({p, index}: { p: Project, index: number }) {
 
     const transBase = 'projects_page.projects';
 
-    const image_src = '../../src/assets' + p.image_src;
+    const image_src = getImage(p.image_src);
 
     return (
         <div

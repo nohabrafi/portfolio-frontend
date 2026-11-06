@@ -1,58 +1,63 @@
 // TechOrbit3D.jsx
-import {useEffect, useRef, useState} from "react";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
+const iconUrls = import.meta.glob(['../../assets/tech_icons/*.svg', '../../assets/rafi2_resized.jpg'], {
+    eager: true,
+    query: '?url',
+    import: 'default'
+});
 
+const iconSvg = (name) => iconUrls[`../../assets/tech_icons/${name}.svg`];
+const iconJpg = (name) => iconUrls[`../../assets/${name}.jpg`];
 
 // ─── Config ───────────────────────────────────────────────────────────────────
 
-const iconBaseUrl = "../../src/assets/tech_icons";
-
 const ICONS = [
-    {src: `${iconBaseUrl}/angular.svg`, label: "Angular", level: "Beginner"},
-    {src: `${iconBaseUrl}/arch_linux.svg`, label: "Arch Linux", level: "btw"},
-    {src: `${iconBaseUrl}/arduino.svg`, label: "Arduino", level: "Used it primarily in school"},
-    {src: `${iconBaseUrl}/bash.svg`, label: "Bash", level: "Expert"},
-    {src: `${iconBaseUrl}/cloudflare.svg`, label: "Cloudflare", level: "Protects this page"},
-    {src: `${iconBaseUrl}/css3.svg`, label: "CSS", level: "Proficient"},
-    {src: `${iconBaseUrl}/docker.svg`, label: "Docker", level: "Intermediate"},
-    {src: `${iconBaseUrl}/express.svg`, label: "Express.JS", level: "Advanced"},
-    {src: `${iconBaseUrl}/git.svg`, label: "Git", level: "Advanced"},
-    {src: `${iconBaseUrl}/graphql.svg`, label: "GraphQL", level: "Intermediate"},
-    {src: `${iconBaseUrl}/html5.svg`, label: "HTML", level: "Expert"},
-    {src: `${iconBaseUrl}/internet_explorer.svg`, label: "Hey whats this?! :D", level: ""},
-    {src: `${iconBaseUrl}/javascript.svg`, label: "Javascript", level: "Expert"},
-    {src: `${iconBaseUrl}/kubernetes.svg`, label: "Kubernetes", level: "Beginner"},
-    {src: `${iconBaseUrl}/linux.svg`, label: "Linux", level: "Favourite OS"},
-    {src: `${iconBaseUrl}/nginx.svg`, label: "NGINX", level: "Expert"},
-    {src: `${iconBaseUrl}/npm.svg`, label: "npm", level: "Expert"},
-    {src: `${iconBaseUrl}/postgressql.svg`, label: "PostgreSQL", level: "Proficient"},
-    {src: `${iconBaseUrl}/postman.svg`, label: "Postman", level: "Expert"},
-    {src: `${iconBaseUrl}/python.svg`, label: "Python", level: "Just started, but I already automated stuff with it"},
-    {src: `${iconBaseUrl}/raspberrypi.svg`, label: "Raspberry Pi", level: "I built a VPN for our home security camera with it"},
-    {src: `${iconBaseUrl}/sqlite.svg`, label: "Sqlite", level: "Expert"},
-    {src: `${iconBaseUrl}/tailwind.svg`, label: "Tailwind", level: "Expert"},
-    {src: `${iconBaseUrl}/vite.svg`, label: "Vite", level: "Expert"},
-    {src: `${iconBaseUrl}/datagrip.svg`, label: "Datagrip", level: "Expert"},
-    {src: `${iconBaseUrl}/vscode.svg`, label: "VS Code", level: "Expert"},
-    {src: `${iconBaseUrl}/webstorm.svg`, label: "Webstorm", level: "Expert"},
-    {src: `${iconBaseUrl}/json.svg`, label: "JSON", level: "Expert"},
-    {src: `${iconBaseUrl}/typescript.svg`, label: "TypeScript", level: "Expert"},
-    {src: `${iconBaseUrl}/pm2.svg`, label: "PM2", level: "Proficient"},
-    {src: `${iconBaseUrl}/goaccess.svg`, label: "Goaccess", level: "Intermediate"},
-    {src: `${iconBaseUrl}/nodejs.svg`, label: "Node.js", level: "Expert"},
-    {src: `${iconBaseUrl}/gitlab.svg`, label: "Gitlab", level: "Expert"},
-    {src: `${iconBaseUrl}/i18next.svg`, label: "i18next", level: "Intermediate"},
+    { src: iconSvg('angular'), label: "Angular", level: "Beginner" },
+    { src: iconSvg('arch_linux'), label: "Arch Linux", level: "btw" },
+    { src: iconSvg('arduino'), label: "Arduino", level: "Used it primarily in school" },
+    { src: iconSvg('bash'), label: "Bash", level: "Expert" },
+    { src: iconSvg('cloudflare'), label: "Cloudflare", level: "Protects this page" },
+    { src: iconSvg('css3'), label: "CSS", level: "Proficient" },
+    { src: iconSvg('docker'), label: "Docker", level: "Intermediate" },
+    { src: iconSvg('express'), label: "Express.JS", level: "Advanced" },
+    { src: iconSvg('git'), label: "Git", level: "Advanced" },
+    { src: iconSvg('graphql'), label: "GraphQL", level: "Intermediate" },
+    { src: iconSvg('html5'), label: "HTML", level: "Expert" },
+    { src: iconSvg('internet_explorer'), label: "Hey whats this?! :D", level: "" },
+    { src: iconSvg('javascript'), label: "Javascript", level: "Expert" },
+    { src: iconSvg('kubernetes'), label: "Kubernetes", level: "Beginner" },
+    { src: iconSvg('linux'), label: "Linux", level: "Favourite OS" },
+    { src: iconSvg('nginx'), label: "NGINX", level: "Expert" },
+    { src: iconSvg('npm'), label: "npm", level: "Expert" },
+    { src: iconSvg('postgressql'), label: "PostgreSQL", level: "Proficient" },
+    { src: iconSvg('postman'), label: "Postman", level: "Expert" },
+    { src: iconSvg('python'), label: "Python", level: "Just started, but I already automated stuff with it" },
+    { src: iconSvg('raspberrypi'), label: "Raspberry Pi", level: "I built a VPN for our home security camera with it" },
+    { src: iconSvg('sqlite'), label: "Sqlite", level: "Expert" },
+    { src: iconSvg('tailwind'), label: "Tailwind", level: "Expert" },
+    { src: iconSvg('vite'), label: "Vite", level: "Expert" },
+    { src: iconSvg('datagrip'), label: "Datagrip", level: "Expert" },
+    { src: iconSvg('vscode'), label: "VS Code", level: "Expert" },
+    { src: iconSvg('webstorm'), label: "Webstorm", level: "Expert" },
+    { src: iconSvg('json'), label: "JSON", level: "Expert" },
+    { src: iconSvg('typescript'), label: "TypeScript", level: "Expert" },
+    { src: iconSvg('pm2'), label: "PM2", level: "Proficient" },
+    { src: iconSvg('goaccess'), label: "Goaccess", level: "Intermediate" },
+    { src: iconSvg('nodejs'), label: "Node.js", level: "Expert" },
+    { src: iconSvg('gitlab'), label: "Gitlab", level: "Expert" },
+    { src: iconSvg('i18next'), label: "i18next", level: "Intermediate" },
 ];
 
-const PHOTO_URL = "../../src/assets/rafi2_resized.jpg";
+const PHOTO_URL = iconJpg('rafi2_resized');
 const ORBIT_RADIUS = 4;
 const ORBIT_SPEED = 0.15;  // radians/sec
 let currentSpeed = ORBIT_SPEED;
 const ICON_SIZE = 0.55;
 const ICON_SIZE_HOVER = 0.78;
 let play = true;
-let touchStart = {x: 0, y: 0};
+let touchStart = { x: 0, y: 0 };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -123,7 +128,7 @@ export default function TechOrbit3D() {
         const H = el.clientHeight;
 
         // Renderer
-        const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
         renderer.setClearColor(0x000000, 0);
         renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
         renderer.setSize(W, H);
@@ -164,14 +169,14 @@ export default function TechOrbit3D() {
         starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
         scene.add(new THREE.Points(
             starGeo,
-            new THREE.PointsMaterial({color: 0xffffff, size: 0.1, transparent: true, opacity: 0.8})
+            new THREE.PointsMaterial({ color: 0xffffff, size: 0.1, transparent: true, opacity: 0.8 })
         ));
 
         // Center photo billboard
         circularPhotoTexture(PHOTO_URL).then((tex) => {
             if (!tex) return;
             const sprite = new THREE.Sprite(
-                new THREE.SpriteMaterial({map: tex, transparent: true})
+                new THREE.SpriteMaterial({ map: tex, transparent: true })
             );
             centerSprite = sprite;
             sprite.scale.set(5.3, 3);
@@ -188,8 +193,8 @@ export default function TechOrbit3D() {
             for (const ic of ICONS) {
                 const tex = await svgToTexture(ic.src);
                 const mat = tex
-                    ? new THREE.SpriteMaterial({map: tex, transparent: true, depthWrite: false})
-                    : new THREE.SpriteMaterial({color: 0x8899ff, transparent: true, depthWrite: false});
+                    ? new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false })
+                    : new THREE.SpriteMaterial({ color: 0x8899ff, transparent: true, depthWrite: false });
                 const sp = new THREE.Sprite(mat);
                 sp.scale.set(ICON_SIZE, ICON_SIZE, ICON_SIZE);
                 sp.userData = ic;
@@ -237,7 +242,7 @@ export default function TechOrbit3D() {
         }
 
         // Camera drag
-        let dragging = false, prev = {x: 0, y: 0};
+        let dragging = false, prev = { x: 0, y: 0 };
 
         const onTouchStart = (e) => {
             dragging = true;
@@ -275,10 +280,10 @@ export default function TechOrbit3D() {
             }
         }
 
-        el.addEventListener("touchstart", onTouchStart, {passive: true});
-        el.addEventListener("touchmove", onTouchMove, {passive: false}); // needs to be false to allow preventDefault
+        el.addEventListener("touchstart", onTouchStart, { passive: true });
+        el.addEventListener("touchmove", onTouchMove, { passive: false }); // needs to be false to allow preventDefault
 
-        el.addEventListener("touchend", ()=>{
+        el.addEventListener("touchend", () => {
             dragging = false; // make the ring rotate again
         })
 
@@ -290,7 +295,7 @@ export default function TechOrbit3D() {
 
         el.addEventListener("mousedown", (e) => {
             dragging = true;
-            prev = {x: e.clientX, y: e.clientY};
+            prev = { x: e.clientX, y: e.clientY };
             el.style.cursor = "grabbing";
         });
         window.addEventListener("mouseup", () => {
@@ -300,14 +305,14 @@ export default function TechOrbit3D() {
             if (!dragging) return;
             camTheta -= (e.clientX - prev.x) * 0.006;
             camPhi = Math.max(0.12, Math.min(Math.PI / 2 - 0.04, camPhi - (e.clientY - prev.y) * 0.006));
-            prev = {x: e.clientX, y: e.clientY};
+            prev = { x: e.clientX, y: e.clientY };
             updateCamera();
         });
         el.addEventListener("wheel", (e) => {
             camR = Math.max(5, Math.min(18, camR + e.deltaY * 0.012));
             updateCamera();
             e.preventDefault();
-        }, {passive: false});
+        }, { passive: false });
 
         // Animation loop
         const clock = new THREE.Clock();
