@@ -1,5 +1,5 @@
 import {TerminalIntro} from "@/features/hero/terminal-intro/terminal-intro.tsx";
-import {AnimatedTimeline} from "@/features/hero/animated-timeline/v4/animated-timeline.tsx";
+import {AnimatedTimeline} from "@/features/hero/animated-timeline/animated-timeline.js";
 import {Greeter} from "@/components/greeter/greeter.tsx";
 import {Scrollpls} from "@/components/scrollpls/scrollpls.tsx";
 

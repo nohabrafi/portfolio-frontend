@@ -4,7 +4,7 @@ export const PAGES = {
     home: rootPath + '/home/home.tsx',
     projects: {
         projectDetails: rootPath + '/projects/project-details.tsx',
-        projectsPage: rootPath + '/projects/projects2.tsx',
+        projectsPage: rootPath + '/projects/projects.tsx',
     },
     resume: rootPath + '/resume/resume.tsx',
     contact: rootPath + '/contact/contact.tsx',

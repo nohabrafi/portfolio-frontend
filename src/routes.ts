@@ -1,9 +1,7 @@
 import {
     type RouteConfig,
     route,
-    index,
-    layout,
-    prefix
+    index
 } from "@react-router/dev/routes";
 
 import {PAGES} from "./routes/paths";

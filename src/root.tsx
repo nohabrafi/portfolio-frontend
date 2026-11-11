@@ -8,13 +8,11 @@ import {
     useLoaderData
 } from "react-router";
 import './styles/global.css'
-import {Navbar2} from "@/components/navbar2/navbar2.tsx";
+import {Navbar} from "@/components/navbar/navbar.tsx";
 import {ThemeProvider} from "@/components/theme/theme-provider.tsx";
 import {getTheme} from "@/lib/theme.server.ts";
 import {Footer} from "@/components/footer/footer.tsx";
 import * as React from "react";
-import LaserFlow from "@/components/reactbits-backgrounds/laser-flow/laser-flow.tsx";
-import MyLightPillar from "@/components/reactbits-backgrounds/light-pillar/light-pillar.tsx";
 import FloatingLines from "@/components/reactbits-backgrounds/floating-lines/floating-lines.tsx";
 import {
    QueryClient,
@@ -64,12 +62,10 @@ export default function App() {
         <ThemeProvider defaultTheme={theme}>
             <QueryClientProvider client={queryClient}>
                 <div className={"cool-bg"}>
-                    {/*{showAnimatedBg && <MyLightPillar/>}*/}
-                    {/*{showAnimatedBg && <LaserFlow/>}*/}
                     {showAnimatedBg && <FloatingLines/>}
                 </div>
                 <div className={"page-content"}>
-                    <Navbar2/>
+                    <Navbar/>
                     <div className="mx-auto flex min-h-svh max-w-full flex-col text-center justify-center items-center">
                         <Outlet/>
                     </div>
