@@ -31,6 +31,7 @@ const TECHNOLOGIES = [
     { src: icon('typescript'), label: "TypeScript", level: 5 },
     { src: icon('javascript'), label: "Javascript", level: 5 },
     { src: icon('nodejs'), label: "Node.js", level: 5 },
+    { src: icon('react'), label: "React", level: 4 },
     { src: icon('angular'), label: "Angular", level: 1 },
     { src: icon('css3'), label: "CSS", level: 3 },
     { src: icon('docker'), label: "Docker", level: 1 },

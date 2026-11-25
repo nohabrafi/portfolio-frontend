@@ -3,12 +3,14 @@ import {Button} from "@/components/ui/button";
 
 
 const LINES = [
-    {prompt: 'guest@portfolio:~$ ', text: 'whoami', output: 'backend-focused fullstack dev'},
-    {prompt: 'guest@portfolio:~$ ', text: 'cat skills.txt', output: 'Node · PostgreSQL · React · Docker · nginx'},
-    {prompt: 'guest@portfolio:~$ ', text: 'git log --oneline -3', output: 'a3f9c1 fix race condition in job queue'},
-    {prompt: 'guest@portfolio:~$ ', text: 'cat coffee_consumed.log | wc -l', output: 'too many to count'},
-    {prompt: 'guest@portfolio:~$ ', text: 'echo $CURRENT_STATUS', output: 'available for hire'},
-    {prompt: 'guest@portfolio:~$ ', text: 'cat contact.txt', output: 'reach me at rafael.molnar@protonmail.com'}
+    {prompt: 'guest@portfolio:~$ ', text: 'whoami', output: 'rafi · fullstack dev · I also run the servers I deploy to'},
+    {prompt: 'guest@portfolio:~$ ', text: 'echo $STACK', output: 'React · TypeScript · Node.Js · PostgreSQL · Docker · Linux'},
+    {prompt: 'guest@portfolio:~$ ', text: 'grep -h "shipped" ~/work/fintech/*', output: 'on-chain swap app · asset price service · OAuth for 4 platforms'},
+    {prompt: 'guest@portfolio:~$ ', text: 'ls ~/projects', output: 'webhook-tunnel/  vendure-shop/  agent-sandbox/  portfolio/'},
+    {prompt: 'guest@portfolio:~$ ', text: 'git log --oneline -1', output: '7c2e4b1 feat: barion payment plugin for vendure (wip)'},
+    {prompt: 'guest@portfolio:~$ ', text: 'docker ps -a', output: 'portfolio-web  portfolio-api  postgres-db  vendure-shop  claude-code'},
+    {prompt: 'guest@portfolio:~$ ', text: 'locale -a', output: 'hu_HU  de_AT  en_US'},
+    {prompt: 'guest@portfolio:~$ ', text: 'cat contact.txt', output: 'open to backend / fullstack roles → rafael.molnar@protonmail.com'},
 ];
 const defaultLine = {prompt: 'guest@portfolio:~$ ', text: '', output: ''};
 

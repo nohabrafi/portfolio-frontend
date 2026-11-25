@@ -1,53 +1,53 @@
 {
   "navbar": {
     "home": "Kezdőlap",
-    "projects": "Projektek",
-    "resume": "Önéletrajz",
+    "projects": "Projektjeim",
+    "resume": "Önéletrajzom",
     "contact": "Kapcsolat"
   },
   "home_page": {
     "greeter": {
-      "line1": "Backend fókuszú Full Stack Fejlesztő",
+      "line1": "Backend fókuszú full-stack fejlesztő",
       "line2": "Molnár Rafael",
-      "line3": "4 éve tapasztalattal"
+      "line3": "4 év tapasztalattal"
     },
     "scroll": "Görgess",
     "journey": {
-      "title": "Eddigi Utam",
+      "title": "Hogyan lettem fejlesztő",
       "events": {
         "box1": {
           "date": "2015 szeptember - 2021 május",
-          "title": "Ausztriai Technikai Középiskola Tanulója",
-          "company": "",
-          "description": "Megismertem a programozás alapjait, és megtanultam mi az a HTML, CSS és JavaScript. Ezzel az érdeklődés a szoftverfejlesztés iránt elkezdődött."
+          "title": "HTL – osztrák technikum",
+          "company": "villamosmérnöki szak, IT és automatizálás szakirány – érettségi",
+          "description": "Itt sajátítottam el a programozás alapjait, és itt kerültem először kapcsolatba a HTML-lel, a CSS-sel és a JavaScripttel. Ez indította el az érdeklődésemet a szoftverfejlesztés iránt."
         },
         "box2": {
           "date": "2021 augusztus - 2022 június",
-          "title": "Webfejlesztés önálló tanulása",
-          "company": "Otthon",
-          "description": "Az iskola befejezése után egy éven át teljesen a webfejlesztésre koncentráltam — oktató videók nézése, kisebb projektek építése. Mindez adott egy szilárd alapot."
+          "title": "Önálló tanulás: Full-Stack webfejlesztés",
+          "company": "",
+          "description": "Az iskola befejezése után egy évig teljes egészében a webfejlesztésre koncentráltam: oktatóvideókból tanultam, és kisebb projekteket készítettem. Ez szilárd alapot adott a későbbi munkámhoz."
         },
         "box3": {
           "date": "2022 július - 2025 november",
           "title": "Első munkahelyem Full Stack Fejlesztőként",
           "company": "Vougee Gmbh / Zentatec Gmbh",
-          "description": "Egy év önálló tanulás után elég tudást szereztem ahhoz, hogy megkapjam első pozíciómat Full Stack Fejlesztőként. A feladataim UI munkával kezdődtek, de három év alatt fokozatosan nagyobb és bonyolultabb funkciók és projektek fejlesztésében vehettem részt. Végül egy-egy új funkció létrehozásánál az egész stack-en keresztül a teljes folyamatért én feleltem — frontend, backend és adatbázis, beleértve a szerverre való feltöltést is."
+          "description": "Ezután megkaptam első állásomat full-stack fejlesztőként. Eleinte főként a felhasználói felületen dolgoztam, de a három év során egyre nagyobb és összetettebb funkciók és projektek fejlesztésében vettem részt. Végül az új funkciókat önállóan, az elejétől a végéig én valósítottam meg: frontend, backend és adatbázis, egészen az éles környezetbe történő deploymentig."
         }
       }
     },
     "see_more_resume": "További részletek az <0>Önéletrajz</0> oldalon"
   },
   "projects_page": {
-    "title1": "Dolgok, amelyeket építettem, formáltam és hozzájárultam",
-    "subtitle1": "Projektek gyűjteménye, amelyeken szakmailag és magánéletben dolgoztam. Kattints a nyílra a részletekért.",
+    "title1": "Amiket építettem, és amikben részt vettem",
+    "subtitle1": "Projektek, amelyeken a munkám során vagy szabadidőmben dolgoztam. A részletekért kattints a nyílra.",
     "title2": "A GitHub Commit Feed",
-    "subtitle2": "Ez mutatja ezen portfolio GitHub tárolójának commit-jait valós időben. Frontend és backend külön-külön. (commit = módosítások rögzitése/mentése)",
+    "subtitle2": "Ez a feed valós időben mutatja a portfólió GitHub-repójának commitjait, külön a frontendhez és a backendhez.",
     "github_component": {
       "frontend": "Frontend",
       "backend": "Backend"
     },
     "details": "Részletek",
-    "more_to_come": "Lesz még több is...",
+    "more_to_come": "Még több projekt hamarosan…",
     "date": "Dátum",
     "technologies": "Technológiák",
     "about": "A projektről",
@@ -56,50 +56,50 @@
       "0": {
         "date": "2022 - 2025",
         "title": "Fintech Befektetési Platform",
-        "short_description": "Egy fintech platform, amely KYC onboardingot, kriptó befektetéseket, közösségi hálózatot és többkapus fizetést kínál Stripe, Mollie és kriptovalutákon keresztül.",
-        "description": "Egy fintech alkalmazás, amely lehetővé teszi a felhasználók számára az egyszerű regisztrációt egy KYC ellenőrzési folyamattal, amelye egy harmadik fél azonosítószolgáltatóján keresztül működik. A felhasználók felfedezhetik és befektethetnek egy sor digitális pénzügyi termékben, beleértve a kriptovaluta-alapú hozam-eszközöket is. A platform rendelkezik egy ajánlási és hálózati rendszerrel, amely összeköti a felhasználókat egy közösségvezérelt befektetési struktúrában, valamint rugalmas fizetési feldolgozással Stripe, Mollie és főbb kriptovalutákon keresztül."
+        "short_description": "Fintech-platform KYC-alapú regisztrációval, kriptobefektetésekkel, ajánlói rendszerrel és többféle fizetési móddal (Stripe, Mollie, kriptovaluták).",
+        "description": "Fintech-alkalmazás, amelyben a felhasználók egyszerűen regisztrálhatnak. A személyazonosság-ellenőrzés (KYC) egy külső azonosítási szolgáltatón keresztül történik. A felhasználók különféle digitális pénzügyi termékeket böngészhetnek, és fektethetnek beléjük, beleértve a kriptoalapú hozamtermékeket is. A platform ajánlói rendszere közösségi befektetési struktúrába kapcsolja össze a felhasználókat. Fizetni Stripe-on, Mollie-n és a főbb kriptovalutákkal lehet."
       },
       "1": {
         "date": "2025",
-        "title": "Árfolyamszolgáltatás Kriptovalutákhoz és Árukhoz",
-        "short_description": "Egy nagy teljesítményű Fastify/TypeScript mikroszolgáltatás, amely valós idejű kriptovaluta, árfolyam- és áruárazásokat aggregál a CoinGecko, CoinMarketCap, CCXT és Uniswap V3 DEX feedekből, egységes cross-asset konverziós REST API-t biztosítva.",
-        "description": "Egy valós idejű árazási mikroszolgáltatás Fastify és TypeScript használatával, amely folyamatosan aggregálja a pillanatnyi piaci adatokat kriptovaluták, fiat pénznemek és nyersanyagok tekintetében több harmadik fél szolgáltatótól, beleértve a CoinGecko, CoinMarketCap, CCXT és az Európai Központi Bankot is. Felhasználja az Uniswap V3 SDK-t és Ethers.js-t. Minden információ mentve Sequelize-on keresztü MySQL adatbázisba. Egy REST API-t tesz elérhetővé, amely dinamikusan megmutatja az árat bármely eszközpárban — az alapvető devizáktól az exotikus összehasonlításokig, mint például BTC-arany. Magas forgalomra tervezve a következő megoldásokkal készült: in-memory cache node-cache-n keresztül, rate limiting és strukturált logolás Winstonnal."
+        "title": "Árfolyam-aggregátor",
+        "short_description": "Nagy teljesítményű Fastify/TypeScript mikroszolgáltatás, amely valós idejű kripto-, deviza- és nyersanyagárakat gyűjt a CoinGecko, a CoinMarketCap, a CCXT és az Uniswap V3 DEX adataiból, és egységes REST API-t kínál a tetszőleges eszközök közötti átváltáshoz.",
+        "description": "Valós idejű árazási mikroszolgáltatás Fastify és TypeScript alapon. Folyamatosan gyűjti és összesíti a kriptovaluták, a fiat pénznemek és a nyersanyagok aktuális piaci árait több külső forrásból, köztük a CoinGecko, a CoinMarketCap, a CCXT és az Európai Központi Bank adataiból. A decentralizált tőzsdei árakat az Uniswap V3 SDK és az Ethers.js segítségével kérdezi le. Az adatokat Sequelize-on keresztül MySQL-adatbázisban tárolja. A REST API tetszőleges eszközpár árfolyamát dinamikusan számolja ki, az alapvető devizapároktól az egzotikus párosításokig, például BTC–arany. A nagy forgalom kezelésére node-cache-alapú memóriabeli cache-t, rate limitinget és Winstonnal megvalósított strukturált naplózást használ."
       },
       "2": {
         "date": "2024",
-        "title": "Swap Alkalmazás Digitális Eszközökhöz",
-        "short_description": "Egy decentralizált csere plugin integrálva egy meglévő alkalmazásba.",
-        "description": "Ez a plug-in lehetővé teszi az valódi on-chain cseréket digitális eszközök között, és egy saját tulajdonú blokkláncra épül. A felhasználók zökkenőmentesen kereskedhetnek tokenekkel közvetlenül intelligens szerződés-interakciókon keresztül, minden tranzakció átláthatóan on-chain rendeződik."
+        "title": "Swap alkalmazás kriptoeszközökhöz",
+        "short_description": "Decentralizált cserefunkció pluginként, egy meglévő alkalmazásba integrálva.",
+        "description": "A plugin valódi on-chain cserét tesz lehetővé kriptoeszközök között, egy saját blokkláncra épülve. A felhasználók közvetlenül okosszerződéseken keresztül cserélhetnek tokeneket, és minden tranzakció átláthatóan, a blokkláncon zárul le."
       },
       "3": {
         "date": "2023 - 2024",
-        "title": "Hub — Személyes Digitális Eszköz",
-        "short_description": "Linux-alapú ARM hardveres eszköz React/Node.js érintőképernyős felülettel a Bitcoin, Ethereum és NFT biztonságos otthoni tárolására és kezelésére konténeres szolgáltatásokon keresztül.",
-        "description": "Egy önálló hardveres eszköz, amely az íróasztaladon helyezkedik el otthon, biztosítva egy biztonságos és egyszerű módot digitális eszközök mint például Bitcoin, Ethereum és NFT tárolására és kezelésére. ARM hardveren fut Linux-on, az eszköz érintőképernyős felülettel rendelkezik, amely emlékeztet a tabletre — kifejezetten a nappaliba tervezve, nem pedig adatközpontba. A szoftver stack React a frontend-en és Node.js-en a backend-en, több konténeres szolgáltatás együttműködésével. A Tokenek, Kryptovaluták és NFT-k könnyedén fogadhatók QR-kód szkennelésével közvetlenül az eszköz képernyőjén."
+        "title": "Hub – személyes kriptotároló eszköz",
+        "short_description": "Linux-alapú ARM-es eszköz React/Node.js érintőképernyős felülettel, amellyel Bitcoin, Ethereum és NFT-k tárolhatók és kezelhetők biztonságosan, otthon. A háttérszolgáltatások konténerekben futnak.",
+        "description": "Önálló hardvereszköz, amely otthon, az íróasztalon kap helyet, és biztonságos, egyszerű módot kínál digitális vagyon, például Bitcoin, Ethereum és NFT-k tárolására és kezelésére. ARM-hardveren, Linuxon fut, és tabletre emlékeztető érintőképernyős felülettel rendelkezik: kifejezetten otthoni használatra tervezték, nem adatközpontba. A frontend React, a backend Node.js alapú, és több konténerizált szolgáltatás működik együtt. Tokenek, kriptovaluták és NFT-k egyszerűen fogadhatók egy QR-kód beolvasásával, közvetlenül az eszköz képernyőjén."
       },
       "4": {
         "date": "2024 - 2025",
-        "title": "Támogatási és Helpdesk Rendszer",
-        "short_description": "Egy ügyféltámogató platform.",
-        "description": "Egy ügyféltámogató platform több szerepkörű admin rendszerrel, valós idejű élő chattel és önálló FAQ-val gyakori problémákra. A támogatási munkatársak egy strukturált munkafolyamaton keresztül dolgoznak szerepkör-alapú jogosultságokkal és jelentés státusz nyomkövetéssel, míg a felhasználók létrehozhatnak probléma jelentéseket kontextuálisan bárhonnan az alkalmazáson belül."
+        "title": "Ügyfélszolgálati és hibajegykezelő rendszer",
+        "short_description": "Ügyféltámogatási platform élő chattel, szerepkör-alapú adminfelülettel és jegykezeléssel.",
+        "description": "Ügyféltámogatási platform szerepkör-alapú adminrendszerrel, élő chattel és önkiszolgáló GYIK-kel a gyakori kérdésekhez. Az ügyfélszolgálati munkatársak strukturált munkafolyamatban dolgoznak, szerepkörhöz kötött jogosultságokkal, és nyomon követhetik a bejelentések állapotát. A felhasználók az alkalmazás bármely pontjáról, az adott helyzethez kapcsolódóan nyithatnak hibabejelentést."
       },
       "5": {
         "date": "2026",
-        "title": "Személyes Portfolio & Projektbemutatás",
+        "title": "Személyes portfólió és projektbemutató",
         "short_description": "Ez az oldal.",
-        "description": "Egy saját magam által épített portfolio weboldal, amely szakmai és személyes bemutatkozást szolgál — úgy tervezve, hogy bemutassa a múltbeli és folyamatban lévő projekteket, miközben játszótérként működik az új technológiák és ötletek kipróbálására. A deployment teljesen automatizálva GitHub Actions CI/CD folyamaton keresztül — a szerverre feltöltést egy verzió növelés az 'npm version' paranccsal inditja el, külön pipeline a frontend és backend számára. Az aktuális app verzió élőben jelenik meg az oldal láblécében."
+        "description": "Saját fejlesztésű portfólióoldal, amely szakmai és személyes bemutatkozásként szolgál. Bemutatja a korábbi és a folyamatban lévő projektjeimet, és egyben játszótér új technológiák és ötletek kipróbálására. A deployment teljesen automatizált, GitHub Actions alapú CI/CD-folyamattal történik: egy verziószám-emelés az `npm version` paranccsal elindítja, a frontendhez és a backendhez külön pipeline tartozik. Az aktuális alkalmazásverzió élőben megjelenik az oldal láblécében."
       },
       "6": {
         "date": "2026",
-        "title": "GitHub Commit Feed Webhook-kal",
-        "short_description": "GitHub stílusú commit feed, amely webhook-okon alapul.",
-        "description": "A portfolión oldalamon a projektek alatt egy GitHub stílusú commit feed jelenik meg — egy egyedi webhook pipeline hajtja, nem közvetlen GitHub API hívásokon alapul, így teljesen elkerülve a limitálást. Egy webhook fogadó fut egy személyes VPS-en PM2-n keresztül, figyelve a GitHub push eseményeket, normalizálja az adatokat, és tárolja a commitokat egy PostgreSQL adatbázisban. A portfolio backend szolgálja ezeket egy in-memory cache réteggel egy REST API-n keresztül. Fejlesztésnél, a smee.io helyett (ahogy a GitHub saját dokumentációja javasolja), egy saját webhook 'alagutat' építettem a nulláról — egy program a VPS-en és egy kliens a fejlesztő gépen, kommunikáció Server-Sent Events-szel, proxyzva az élő webhook hívásokat közvetlenül a helyi backendre."
+        "title": "GitHub commit feed webhookkal",
+        "short_description": "GitHub-stílusú commit feed, amely webhookokon alapul.",
+        "description": "A portfólióoldalamon a projektek alatt egy GitHub-stílusú commit feed jelenik meg. Saját webhook-pipeline működteti, nem közvetlen GitHub API-hívások, így a GitHub API rate limitje nem jelent problémát. A személyes VPS-emen PM2-vel futó webhookfogadó figyeli a GitHub push eseményeit, normalizálja az adatokat, és PostgreSQL-adatbázisban tárolja a commitokat. A portfólió backendje ezeket REST API-n keresztül szolgálja ki, memóriabeli cache-sel. Fejlesztéshez a GitHub dokumentációja a smee.io-t ajánlja, ehelyett saját webhookalagutat építettem: egy szerverprogram fut a VPS-en, egy kliens a fejlesztői gépen, és a kettő Server-Sent Events segítségével kommunikál. Így az éles webhookhívások közvetlenül a helyi backendre érkeznek."
       }
     }
   },
   "contact_page": {
     "contact": "Kapcsolat",
-    "send_email": "Küldj nekem egy emailt"
+    "send_email": "Írj nekem e-mailt"
   },
   "resume_page": {
     "section_top": {
@@ -108,17 +108,17 @@
         "5": "Szakértő",
         "4": "Haladó",
         "3": "Gyakorlott",
-        "2": "Középhaladó",
+        "2": "Alapismeretek",
         "1": "Kezdő"
       },
-      "title1": "Minden, amivel foglalkoztam",
-      "subtitle1": "Húzzd, forgasd, zoomolj. Interaktív a cucc.",
+      "title1": "Amikkel dolgozom",
+      "subtitle1": "Húzd, forgasd, zoomolj, interaktív.",
       "title2": "Technológiák",
       "subtitle2": "Rendszerezve jártasság szerint, a legjobbal kezdve.",
       "title3": "Jelenlegi setup-om",
       "subtitle3": "Mi van most nyitva a képernyőmőn",
       "title4": "Tények rólam",
-      "subtitle4": "Nevék, dátumok, helyek"
+      "subtitle4": "Nevek, dátumok, helyek"
     },
     "section_cv": {
       "education": {
@@ -133,13 +133,13 @@
           "date": "2015 szeptember - 2021 május",
           "country": "Ausztria, Bad Radkersburg",
           "location": "i:HTL Bad Radkersburg",
-          "description": "Érettségi egy HTL-ből (Höhere Technische Lehranstalt) [IT|Automatizálás|Villamosságtan], Ausztria 5 éves műszaki középiskolája, amely az általános felsőoktatást kombinálja egy speciális mérnöki képesítéssel."
+          "description": "Érettségi – HTL (Höhere Technische Lehranstalt) [IT|Automatizálás|Elektrotechnika] ötéves osztrák műszaki középiskola, amely az egyetemi továbbtanulásra jogosító érettségit szakirányú műszaki képesítéssel ötvözi."
         },
         "3": {
           "date": "2021 augusztus - 2022 június",
           "country": "Magyarország",
-          "location": "Önálló tanulás otthon",
-          "description": "Egy évig tanultam onállóan webfejlesztést — videók, projektek és sok próbálkozás és hiba — ami végül elvezetett az első munkámhoz."
+          "location": "Webfejlesztés – önképzés",
+          "description": "Egy évig önállóan tanultam webfejlesztést: oktatóvideókból, saját projekteken és sok kísérletezéssel. Ez vezetett el az első állásomhoz."
         }
       },
       "work": {
@@ -148,23 +148,23 @@
           "date": "2022 július - 2025 november",
           "country": "Ausztria",
           "location": "Vougee Gmbh / Zentatec Gmbh",
-          "description": "Kezelőfelület szépitéssel/javítással kezdtem, majd fokozatosan több felelősséget vállaltam, mígnem az egész stack-en keresztül dolgoztam. A projektek magukban foglalják a REST és GraphQL API-k tervezését és bővítését, egy árfolyamszolgáltatás építését kriptokhoz és árúkhoz, Stripe és kripto fizetés integrálását a központi alkalmazásba, swap alkalmazás fejlesztése közvetlen blokklánc interakcióval, és részvételt az elképzeléstől a szállításig egy belső támogatási probléme jelentés rendszerben. Lásd a <0>Projektek</0> oldalon."
+          "description": "A felhasználói felület finomításával és javításával kezdtem, majd fokozatosan egyre több felelősséget kaptam, míg végül a teljes stacken dolgoztam. Többek között REST- és GraphQL API-kat terveztem és bővítettem, kriptovaluták és nyersanyagok árfolyamszolgáltatását tartottam karban, valamint integráltam a Stripe- és kriptofizetést a központi alkalmazásba. Emellett swap alkalmazást fejlesztettem közvetlen blokklánc-interakcióval, és a koncepciótól a megvalósításig részt vettem egy belső hibajegykezelő rendszer kialakításában. Részletek a <0>Projektek</0> oldalon."
         }
       },
       "story_continues": {
-        "title": "A történet folytatódik...",
+        "title": "És a történet folytatódik...",
         "date": "2026 február - Jelenleg",
         "country": "Ausztria",
-        "location": "Önálló tanulás otthon (2. felvonás)",
-        "description": "Egy rövid szünet és pár sikertelen állásinterjú után, újra neki álltam épiteni. Első teendő: egy VPS és egy domain. Majd ez a portfolio — egy hely, ahol bemutathatom mindazt, amit eddig építettem, önállóan és korábbi munkahelyemen. Ez önmagában egy projekt, ahol kreatív lehetek és megmutathatom a személyiségemet. Jelenleg, olyan projekteken dolgozom, amelyek új területre visznek — Python, Kubernetes, és még kitudja mi. Mindezt felfedezheted a <0>Projektek</0> oldalon."
+        "location": "Webfejlesztés – önképzés (2. felvonás)",
+        "description": "Egy rövid szünet után újra nekiálltam építeni. Az első lépés egy VPS és egy domain volt, utána jött ez a portfólió: egy hely, ahol bemutathatom mindazt, amit eddig a korábbi munkahelyemen és önállóan létrehoztam. Ez önmagában is egy projekt, amelyben kreatív lehetek, és megmutathatom a személyiségemet. Jelenleg olyan projekteken dolgozom, amelyek új területekre visznek: Python, utána Kubernetes, és ki tudja, mi jön még. Mindezt megtalálod a <0>Projektek</0> oldalon."
       },
       "skills": {
         "title": "Soft skillek",
         "teamwork": "Csapatmunka",
-        "learn": "Tanulási készség",
+        "learn": "Gyors tanulás",
         "quality": "Minőségtudatosság",
         "adaptability": "Rugalmasság",
-        "creativity": "Kreativitás megoldások keresésekor"
+        "creativity": "Kreatív problémamegoldás"
       },
       "languages": {
         "title": "Nyelvek",
@@ -174,7 +174,7 @@
       },
       "hobbies": {
         "title": "Hobbik",
-        "description": "A munka mellett a kutyám tart aktívan. Szabadidőm egy része gyakran barkácsolással telik — elektronika, fa, fém, autók. Ha szétszedhető és javítható  akkor ide vele."
+        "description": "A munka mellett a kutyám tart aktívan. Szabadidőmben gyakran barkácsolok: elektronika, fa, fém, autók. Ha szét lehet szedni és meg lehet javítani, akkor ide vele."
       }
     }
   }

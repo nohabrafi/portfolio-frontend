@@ -9,45 +9,45 @@
     "greeter": {
       "line1": "Backend-fokussierter Fullstack-Entwickler",
       "line2": "Rafael Molnar",
-      "line3": "Mit 4 Jahren Erfahrung"
+      "line3": "4 Jahre Erfahrung"
     },
     "scroll": "Scrollen",
     "journey": {
-      "title": "Mein bisheriger Werdegang",
+      "title": "Mein Werdegang",
       "events": {
         "box1": {
           "date": "September 2015 – Mai 2021",
-          "title": "Schüler der HTL",
+          "title": "Schulzeit an der HTL",
           "company": "i:HTL Bad Radkersburg",
-          "description": "Mein erster Kontakt mit der Programmierung – HTML, CSS und JavaScript haben mich sofort gepackt."
+          "description": "Hier kam ich zum ersten Mal mit Programmierung in Berührung – HTML, CSS und JavaScript haben mich sofort gepackt."
         },
         "box2": {
           "date": "August 2021 – Juni 2022",
           "title": "Selbststudium Webentwicklung",
           "company": "Zuhause",
-          "description": "Nach der Schule habe ich ein Jahr lang intensiv Webentwicklung gelernt – durch Tutorials und eigene Projekte, um eine solide Grundlage aufzubauen."
+          "description": "Nach der Schule habe ich mich ein Jahr lang ausschließlich mit Webentwicklung beschäftigt – mit Tutorials und eigenen Projekten. Darauf baut meine spätere Arbeit auf."
         },
         "box3": {
           "date": "Juli 2022 – November 2025",
           "title": "Erste Stelle als Fullstack-Entwickler",
           "company": "Vougee Gmbh / Zentatec Gmbh",
-          "description": "Nach etwa einem Jahr Selbststudium hatte ich genug Wissen gesammelt, um meine erste Stelle als Fullstack-Entwickler anzutreten. Anfangs lag mein Schwerpunkt auf der UI-Entwicklung, doch mein Aufgabenbereich wuchs stetig. Am Ende lieferte ich vollständige Features über den gesamten Stack – Frontend, Backend und Datenbank – und übernahm zusätzlich die Verwaltung von Server-Deployments."
+          "description": "Danach trat ich meine erste Stelle als Fullstack-Entwickler an. Anfangs arbeitete ich vor allem an der Benutzeroberfläche, im Laufe von drei Jahren wurden die Features und Projekte immer größer und komplexer. Am Ende setzte ich neue Features eigenständig von Anfang bis Ende um: Frontend, Backend und Datenbank bis einschließlich Deployment."
         }
       },
       "see_more_resume": "Mehr auf der <0>Lebenslauf</0>-Seite"
     }
   },
   "projects_page": {
-    "title1": "Dinge, die ich gebaut, mitgestaltet und weiterentwickelt habe",
-    "subtitle1": "Eine Sammlung meiner beruflichen und persönlichen Projekte. Auf den Pfeil klicken für Details.",
-    "title2": "Der GitHub-Commit-Feed",
-    "subtitle2": "Zeigt die Commits dieses Portfolio-Repositories in Echtzeit – Frontend und Backend separat.",
+    "title1": "Was ich gebaut habe und woran ich mitgewirkt habe",
+    "subtitle1": "Eine Auswahl beruflicher und eigener Projekte. Für Details auf den Pfeil klicken.",
+    "title2": "GitHub-Commit-Feed",
+    "subtitle2": "Die Commits des Repositorys dieses Portfolios in Echtzeit, getrennt nach Frontend und Backend.",
     "github_component": {
       "frontend": "Frontend",
       "backend": "Backend"
     },
     "details": "Details",
-    "more_to_come": "Definitiv mehr in Kürze...",
+    "more_to_come": "Mehr folgt in Kürze…",
     "date": "Datum",
     "technologies": "Technologien",
     "about": "Über das Projekt",
@@ -56,44 +56,44 @@
       "0": {
         "date": "2022 – 2025",
         "title": "Fintech-Investmentplattform",
-        "short_description": "Eine Fintech-Plattform mit nahtlosem KYC-Onboarding, Krypto-Ertragsinvestitionen, Community-Referral-Netzwerk und Multi-Gateway-Zahlungsabwicklung über Stripe, Mollie und Kryptowährungen.",
-        "description": "Eine Full-Stack-Fintech-Anwendung, die Nutzern ein reibungsloses Onboarding mit vollständigem KYC-Verifizierungsworkflow über einen externen Identitätsanbieter ermöglicht. Nutzer können eine Reihe digitaler Finanzprodukte erkunden und darin investieren, darunter kryptobasierte Ertragsinstrumente. Die Plattform verfügt über ein Empfehlungs- und Netzwerksystem, das Nutzer innerhalb einer Community-gestützten Investmentstruktur verbindet, sowie über flexible Zahlungsabwicklung über Stripe, Mollie und gängige Kryptowährungen."
+        "short_description": "Fintech-Plattform mit KYC-Onboarding, Krypto-Investments, Empfehlungssystem und mehreren Zahlungswegen (Stripe, Mollie, Kryptowährungen).",
+        "description": "Fintech-Anwendung, bei der sich Nutzer einfach registrieren können. Die Identitätsprüfung (KYC) läuft über einen externen Verifizierungsanbieter. Nutzer können verschiedene digitale Finanzprodukte entdecken und darin investieren, darunter kryptobasierte Ertragsprodukte. Ein Empfehlungssystem verbindet die Nutzer in einer Community-basierten Investmentstruktur. Bezahlt wird über Stripe, Mollie oder gängige Kryptowährungen."
       },
       "1": {
         "date": "2025",
         "title": "Preisservice für Krypto- und Rohstoffkurse",
-        "short_description": "Ein hochperformanter Fastify/TypeScript-Microservice, der Echtzeit-Kurse für Kryptowährungen, Devisen und Rohstoffe von CoinGecko, CoinMarketCap, CCXT und Uniswap-V3-DEX-Feeds aggregiert und eine einheitliche REST-API zur Cross-Asset-Konvertierung bereitstellt.",
-        "description": "Ein Echtzeit-Preismicroservice auf Basis von Fastify und TypeScript, der kontinuierlich Live-Marktdaten für Kryptowährungen, Fiatwährungen und Rohstoffe von mehreren Drittanbietern aggregiert – darunter CoinGecko, CoinMarketCap, CCXT und die Europäische Zentralbank. Für On-Chain-DEX-Preisfeeds werden das Uniswap-V3-SDK und Ethers.js genutzt, ergänzt durch Daten zentralisierter Börsen. Alle Kurse werden über Sequelize auf MySQL persistiert. Eine saubere REST-API ermöglicht dynamische Cross-Asset-Preiskonvertierungen über beliebige Paare – von Standard-Devisen bis hin zu exotischen Kombinationen wie BTC-zu-Gold. Entwickelt mit Fokus auf Produktionsreife: In-Memory-Caching via node-cache, Rate-Limiting und strukturiertes Logging mit Winston."
+        "short_description": "Performanter Fastify/TypeScript-Microservice, der Echtzeitkurse für Kryptowährungen, Devisen und Rohstoffe aus CoinGecko, CoinMarketCap, CCXT und Uniswap V3 aggregiert und über eine einheitliche REST-API Umrechnungen zwischen beliebigen Assets bereitstellt.",
+        "description": "Echtzeit-Preisservice auf Basis von Fastify und TypeScript. Er sammelt laufend aktuelle Marktdaten für Kryptowährungen, Fiatwährungen und Rohstoffe aus mehreren externen Quellen, darunter CoinGecko, CoinMarketCap, CCXT und die Europäische Zentralbank. DEX-Kurse werden on-chain über das Uniswap-V3-SDK und Ethers.js abgefragt, ergänzt durch Daten zentralisierter Börsen. Alle Kurse werden über Sequelize in MySQL gespeichert. Die REST-API berechnet Kurse für beliebige Paare dynamisch – von gängigen Devisenpaaren bis zu exotischen Kombinationen wie BTC/Gold. Für hohe Last ausgelegt: In-Memory-Caching mit node-cache, Rate-Limiting und strukturiertes Logging mit Winston."
       },
       "2": {
         "date": "2024",
-        "title": "Swap-Anwendung für digitale Assets",
-        "short_description": "Ein dezentrales Exchange-Plugin, integriert in eine bestehende Anwendung.",
-        "description": "Dieses Plugin ermöglicht echte On-Chain-Swaps zwischen digitalen Assets und basiert auf einer proprietären Blockchain. Nutzer können Token direkt über Smart-Contract-Interaktionen handeln, wobei alle Transaktionen transparent on-chain abgewickelt werden."
+        "title": "Swap-Anwendung für Krypto-Assets",
+        "short_description": "Dezentrale Swap-Funktion als Plugin, integriert in eine bestehende Anwendung.",
+        "description": "Das Plugin ermöglicht echte On-Chain-Swaps zwischen Krypto-Assets auf Basis einer unternehmenseigenen Blockchain. Nutzer tauschen Token direkt über Smart Contracts, alle Transaktionen werden transparent on-chain abgewickelt."
       },
       "3": {
         "date": "2023 – 2024",
-        "title": "Hub – Persönliches Gerät für digitale Assets",
-        "short_description": "Ein Linux-basiertes ARM-Hardware-Gerät mit React/Node.js-Touchscreen-Interface zur sicheren Heimverwaltung von Bitcoin, Ethereum und NFTs über containerisierte Dienste.",
-        "description": "Ein kompaktes Hardware-Gerät für den Schreibtisch, das eine sichere und intuitive Verwaltung digitaler Assets – darunter Bitcoin, Ethereum und NFTs – ermöglicht. Aufgebaut auf ARM-Hardware mit Linux bietet das Gerät ein Touchscreen-Interface im Tablet-Stil, das für den Wohnzimmereinsatz statt für ein Rechenzentrum konzipiert wurde. Der Software-Stack besteht aus React im Frontend und Node.js im Backend, mit mehreren containerisierten Diensten. Assets lassen sich einfach empfangen, indem QR-Codes direkt auf dem Gerätebildschirm gescannt werden."
+        "title": "Hub – persönliches Gerät für Krypto-Assets",
+        "short_description": "Linux-basiertes ARM-Gerät mit React/Node.js-Touchscreen-Oberfläche zur sicheren Verwahrung und Verwaltung von Bitcoin, Ethereum und NFTs zu Hause. Die Dienste laufen in Containern.",
+        "description": "Kompaktes Hardware-Gerät für den Schreibtisch zu Hause, mit dem sich digitale Assets wie Bitcoin, Ethereum und NFTs sicher und einfach verwahren und verwalten lassen. Es läuft auf ARM-Hardware mit Linux und hat eine Touchscreen-Oberfläche im Tablet-Stil – gedacht für den Einsatz zu Hause, nicht im Rechenzentrum. Das Frontend basiert auf React, das Backend auf Node.js, dazu kommen mehrere containerisierte Dienste. Token, Kryptowährungen und NFTs lassen sich per QR-Code direkt am Gerätebildschirm empfangen."
       },
       "4": {
         "date": "2024 – 2025",
-        "title": "Support- & Helpdesk-System",
-        "short_description": "Eine Kundensupport-Plattform.",
-        "description": "Eine vollständig integrierte Kundensupport-Plattform mit einem mehrstufigen Ticketsystem, Echtzeit-Live-Chat und einer Self-Service-FAQ für häufige Anfragen. Supportmitarbeiter arbeiten in einem strukturierten Workflow mit rollenbasierten Berechtigungen und Ticket-Statusverfolgung, während Nutzer Tickets kontextabhängig aus jeder Stelle der Anwendung heraus erstellen können."
+        "title": "Support- und Ticketsystem",
+        "short_description": "Kundensupport-Plattform mit Live-Chat, rollenbasiertem Admin-Bereich und Ticketverwaltung.",
+        "description": "Kundensupport-Plattform mit mehrstufigem Ticketsystem, Live-Chat und Self-Service-FAQ für häufige Fragen. Supportmitarbeiter arbeiten in einem strukturierten Workflow mit rollenbasierten Berechtigungen und verfolgen den Status jedes Tickets. Nutzer können von jeder Stelle der Anwendung aus ein Ticket erstellen, das dem jeweiligen Kontext zugeordnet wird."
       },
       "5": {
         "date": "2026",
-        "title": "Persönliches Portfolio & Projektpräsentation",
+        "title": "Persönliches Portfolio und Projektübersicht",
         "short_description": "Diese Website hier.",
-        "description": "Eine selbst entwickelte Portfolio-Website – zugleich professionelle Visitenkarte und persönliche Spielwiese. Sie präsentiert vergangene und laufende Projekte und dient gleichzeitig als Experimentierfeld für neue Technologien und Ideen. Das Deployment ist vollständig automatisiert über GitHub-Actions-CI/CD-Pipelines – ausgelöst durch einen Versions-Bump mit 'npm version', mit separaten Pipelines für Frontend und Backend. Die aktuelle App-Version wird live in der Fußzeile der Seite angezeigt."
+        "description": "Selbst entwickelte Portfolio-Website – zugleich berufliche Visitenkarte und persönliche Spielwiese. Sie zeigt abgeschlossene und laufende Projekte und dient als Experimentierfeld für neue Technologien und Ideen. Das Deployment ist vollständig über GitHub-Actions-CI/CD automatisiert: Ein Versions-Bump mit „npm version“ startet es, Frontend und Backend haben eigene Pipelines. Die aktuelle App-Version wird live in der Fußzeile angezeigt."
       },
       "6": {
         "date": "2026",
-        "title": "GitHub-Commit-Feed via Webhooks",
-        "short_description": "GitHub-gestalteter Commit-Feed, betrieben über Webhooks.",
-        "description": "Im Portfolio als GitHub-gestalteter Commit-Feed dargestellt – angetrieben durch eine eigene Webhook-Pipeline statt direkter GitHub-API-Aufrufe, wodurch Rate-Limits vollständig umgangen werden. Ein schlanker Webhook-Empfänger läuft auf einem privaten VPS via PM2, empfängt GitHub-Push-Events, normalisiert die Payload und speichert Commits in einer PostgreSQL-Datenbank. Das Portfolio-Backend liefert diese mit einer In-Memory-Cache-Schicht für optimale Performance. Für die lokale Entwicklung wurde – anstatt auf smee.io zu setzen (wie von GitHubs eigener Dokumentation empfohlen) – ein eigener Webhook-Tunnel von Grund auf gebaut: Ein Runner auf dem VPS und ein Client auf dem lokalen Rechner kommunizieren über Server-Sent Events und proxyen Live-Webhook-Aufrufe direkt ans lokale Backend."
+        "title": "GitHub-Commit-Feed über Webhooks",
+        "short_description": "Commit-Feed im GitHub-Stil auf Basis von Webhooks.",
+        "description": "Auf der Projektseite dieses Portfolios erscheint ein Commit-Feed im GitHub-Stil. Er wird von einer eigenen Webhook-Pipeline gespeist statt von direkten GitHub-API-Aufrufen, dadurch spielen die Rate-Limits der GitHub-API keine Rolle. Ein Webhook-Empfänger läuft mit PM2 auf meinem eigenen VPS, empfängt GitHub-Push-Events, normalisiert die Daten und speichert die Commits in PostgreSQL. Das Portfolio-Backend stellt sie über eine REST-API mit In-Memory-Cache bereit. Für die lokale Entwicklung empfiehlt die GitHub-Dokumentation smee.io; stattdessen habe ich einen eigenen Webhook-Tunnel gebaut: Ein Server auf dem VPS und ein Client auf dem lokalen Rechner kommunizieren über Server-Sent Events und leiten Live-Webhooks direkt an das lokale Backend weiter."
       }
     }
   },
@@ -103,15 +103,15 @@
   },
   "resume_page": {
     "section_top": {
-      "me_and_my_dog": "Ich und mein Hund :)",
+      "me_and_my_dog": "Mein Hund und ich :)",
       "level": {
         "5": "Experte",
         "4": "Fortgeschritten",
-        "3": "Versiert",
-        "2": "Mittelstufe",
-        "1": "Anfänger"
+        "3": "Gute Kenntnisse",
+        "2": "Grundkenntnisse",
+        "1": "Einsteiger"
       },
-      "title1": "Alles, womit ich gearbeitet habe – manches mehr als anderes",
+      "title1": "Alles, womit ich gearbeitet habe",
       "subtitle1": "Ziehen, drehen, zoomen. Es ist interaktiv.",
       "title2": "Technologien",
       "subtitle2": "Sortiert nach Kenntnisstand, höchster zuerst.",
@@ -132,39 +132,39 @@
         "2": {
           "date": "September 2015 – Mai 2021",
           "country": "Österreich",
-          "location": "i:HTL Bad Radkersburg",
-          "description": "Abschluss an einer HTL (Höhere Technische Lehranstalt) in [IT|Automatisierungstechnik|Elektrotechnik] – Österreichs fünfjährige technische Oberschule, die allgemeine Matura mit einer fachspezifischen Ingenieursqualifikation verbindet."
+          "location": "HTL",
+          "description": "Matura an einer HTL (Höhere Technische Lehranstalt) in [IT|Automatisierungstechnik|Elektrotechnik] – eine fünfjährige berufsbildende höhere Schule in Österreich, die die Hochschulreife mit einer fachspezifischen technischen Ausbildung verbindet."
         },
         "3": {
           "date": "August 2021 – Juni 2022",
           "country": "Österreich",
-          "location": "Selbststudium zuhause",
-          "description": "Ein Jahr damit verbracht, mir Webentwicklung selbst beizubringen – durch Tutorials, eigene Projekte und viel Ausprobieren – was mir letztendlich meinen ersten Job eingebracht hat."
+          "location": "Selbststudium Webentwicklung",
+          "description": "Ein Jahr lang habe ich mir Webentwicklung selbst beigebracht – mit Tutorials, eigenen Projekten und viel Ausprobieren. Das hat mir schließlich meine erste Stelle eingebracht."
         }
       },
       "work": {
-        "title": "Wo ich gearbeitet habe",
+        "title": "Berufserfahrung",
         "0": {
           "date": "Juli 2022 – November 2025",
           "country": "Österreich",
-          "location": "Vougee Gmbh / Zentatec Gmbh",
-          "description": "Angefangen mit UI-Arbeiten, übernahm ich schrittweise mehr Verantwortung, bis ich vollständig über den gesamten Stack arbeitete. Zu meinen Projekten gehörten der Entwurf und die Erweiterung von REST- und GraphQL-APIs, der Aufbau eines Preisservices für Krypto- und Rohstoffkurse, die Integration von Stripe und Krypto-Zahlungsabwicklung in die Kernanwendung, die Entwicklung einer Swap-Anwendung mit direkter Blockchain-Interaktion sowie die Mitarbeit von der Konzeption bis zur Lieferung an einem internen Support-Ticketsystem. Mehr dazu auf der <0>Projekte</0>-Seite."
+          "location": "",
+          "description": "Ich habe mit Feinschliff und Fehlerbehebung an der Benutzeroberfläche angefangen, schrittweise mehr Verantwortung übernommen und schließlich über den gesamten Stack gearbeitet. Ich habe unter anderem REST- und GraphQL-APIs entworfen und erweitert, einen Preisservice für Krypto- und Rohstoffkurse gewartet und Stripe sowie Krypto-Zahlungen in die Kernanwendung integriert. Außerdem habe ich eine Swap-Anwendung mit direkter Blockchain-Interaktion entwickelt und an einem internen Support-Ticketsystem von der Konzeption bis zur Umsetzung mitgearbeitet. Mehr dazu auf der <0>Projekte</0>-Seite."
         }
       },
       "story_continues": {
-        "title": "Und die Geschichte geht weiter...",
+        "title": "Und die Geschichte geht weiter…",
         "date": "Februar 2026 – heute",
         "country": "Österreich",
-        "location": "Selbststudium zuhause (Runde 2)",
-        "description": "Nach einer kurzen Pause und einigen erfolglosen Bewerbungen bin ich wieder ans Bauen gegangen. Erstes Ziel: ein VPS und eine Domain. Dann dieses Portfolio – ein Ort, um alles zu zeigen, was ich gebaut habe, hier und bei meinem vorherigen Arbeitgeber. Es ist selbst ein Projekt, bei dem ich etwas kreativ sein und meine Persönlichkeit zeigen kann. Darüber hinaus arbeite ich an Projekten, die mich in neue Bereiche bringen – Python, Kubernetes und was auch immer als nächstes kommt. Alles davon ist auf der <0>Projekte</0>-Seite zu sehen."
+        "location": "Selbststudium Webentwicklung (2. Akt)",
+        "description": "Nach einer kurzen Pause habe ich wieder angefangen zu bauen. Der erste Schritt waren ein VPS und eine Domain, danach kam dieses Portfolio: ein Ort, an dem ich zeigen kann, was ich bei meinem früheren Arbeitgeber und eigenständig entwickelt habe. Es ist selbst ein Projekt, bei dem ich kreativ sein und meine Persönlichkeit zeigen kann. Aktuell arbeite ich an Projekten, die mich in neue Bereiche führen – Python, als Nächstes Kubernetes und wer weiß, was noch kommt. Alles dazu auf der <0>Projekte</0>-Seite."
       },
       "skills": {
         "title": "Soft Skills",
         "teamwork": "Teamfähigkeit",
-        "learn": "Lernbereitschaft",
+        "learn": "Schnelle Auffassungsgabe",
         "quality": "Qualitätsbewusstsein",
         "adaptability": "Anpassungsfähigkeit",
-        "creativity": "Kreativität bei der Lösungsfindung"
+        "creativity": "Kreative Problemlösung"
       },
       "languages": {
         "title": "Sprachen",
@@ -174,7 +174,7 @@
       },
       "hobbies": {
         "title": "Hobbys",
-        "description": "Abseits der Arbeit hält mich mein Hund vom Computer fern. Die restliche Freizeit geht oft ins Tüfteln – Elektronik, Holzarbeiten, Metallarbeiten, Autos. Wenn man es auseinandernehmen und verbessern kann, bin ich dabei."
+        "description": "Abseits der Arbeit hält mich mein Hund in Bewegung. Einen Teil meiner Freizeit verbringe ich mit Tüfteln – Elektronik, Holz, Metall, Autos. Wenn man es auseinandernehmen und reparieren kann, bin ich dabei."
       }
     }
   }
