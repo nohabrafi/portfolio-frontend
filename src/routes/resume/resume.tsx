@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { NavLink } from 'react-router';
-import { generateColor } from "@/lib/color-generator";
 import TechOrbit3D from "@/features/3dorbit/TechOrbit3D.jsx";
 import Title from "@/components/title/Title.tsx";
 import { useTranslation, Trans } from 'react-i18next';
@@ -42,7 +41,7 @@ const TECHNOLOGIES = [
     { src: icon('postgressql'), label: "PostgreSQL", level: 3 },
     { src: icon('python'), label: "Python", level: 2 },
     { src: icon('tailwind'), label: "Tailwind", level: 4 },
-].sort((a, b): any => b.level - a.level);
+].sort((a, b) => b.level - a.level);
 
 const SETUP = [
     { src: icon('endeavouros'), label: "Linux" },
