@@ -1,4 +1,3 @@
-// TechOrbit3D.jsx
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
@@ -92,16 +91,10 @@ function circularPhotoTexture(src) {
         function draw(img) {
             ctx.save();
             ctx.beginPath();
-            ctx.roundRect(0, 0, WIDTH, HEIGHT, RADIUS); // ← the only real change;
+            ctx.roundRect(0, 0, WIDTH, HEIGHT, RADIUS);
             ctx.clip();
             ctx.drawImage(img, 0, 0, WIDTH, HEIGHT);
             ctx.restore();
-            // thin border ring
-            // ctx.beginPath();
-            // ctx.roundRect(0, 0, WIDTH, HEIGHT, RADIUS);
-            // ctx.strokeStyle = "rgba(255,255,255,0.25)";
-            // ctx.lineWidth = 3;
-            // ctx.stroke();
             resolve(new THREE.CanvasTexture(canvas));
         }
 
@@ -152,15 +145,6 @@ export default function TechOrbit3D() {
         }
 
         updateCamera();
-
-        // Lights
-        // scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-        // const key = new THREE.DirectionalLight(0xffffff, 0.9);
-        // key.position.set(4, 8, 6);
-        // scene.add(key);
-        // const fill = new THREE.DirectionalLight(0x6688cc, 0.4);
-        // fill.position.set(-6, 2, -4);
-        // scene.add(fill);
 
         // Star field
         const starPos = new Float32Array(1800 * 3);
@@ -371,11 +355,7 @@ export default function TechOrbit3D() {
             <div
                 ref={mountRef}
                 className={'w-full h-full rounded-xl bg-[#080b14] cursor-grab border-1 lg:border-4 border-gray-500 overflow-hidden'}
-                style={{
-                    // touchAction: "pan-y"
-                }}
             />
-            {/*<button className={'bg-amber-50 p-20'} onClick={() => togglePlayAnimation()}>play/stop</button>*/}
             <div
                 ref={tooltipRef}
                 style={{

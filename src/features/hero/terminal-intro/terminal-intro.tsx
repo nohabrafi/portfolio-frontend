@@ -1,28 +1,26 @@
-import {useState, useEffect, useRef} from 'react';
-import {Button} from "@/components/ui/button";
-
+import { useState, useEffect, useRef } from 'react';
+import { Button } from "@/components/ui/button";
+import replay_icon from "@/assets/replay.svg";
 
 const LINES = [
-    {prompt: 'guest@portfolio:~$ ', text: 'whoami', output: 'rafi · fullstack dev · I also run the servers I deploy to'},
-    {prompt: 'guest@portfolio:~$ ', text: 'echo $STACK', output: 'React · TypeScript · Node.Js · PostgreSQL · Docker · Linux'},
-    {prompt: 'guest@portfolio:~$ ', text: 'grep -h "shipped" ~/work/fintech/*', output: 'on-chain swap app · asset price service · OAuth for 4 platforms'},
-    {prompt: 'guest@portfolio:~$ ', text: 'ls ~/projects', output: 'webhook-tunnel/  vendure-shop/  agent-sandbox/  portfolio/'},
-    {prompt: 'guest@portfolio:~$ ', text: 'git log --oneline -1', output: '7c2e4b1 feat: barion payment plugin for vendure (wip)'},
-    {prompt: 'guest@portfolio:~$ ', text: 'docker ps -a', output: 'portfolio-web  portfolio-api  postgres-db  vendure-shop  claude-code'},
-    {prompt: 'guest@portfolio:~$ ', text: 'locale -a', output: 'hu_HU  de_AT  en_US'},
-    {prompt: 'guest@portfolio:~$ ', text: 'cat contact.txt', output: 'open to backend / fullstack roles → rafael.molnar@protonmail.com'},
+    { prompt: 'guest@portfolio:~$ ', text: 'whoami', output: 'rafi · fullstack dev · I also run the servers I deploy to' },
+    { prompt: 'guest@portfolio:~$ ', text: 'echo $STACK', output: 'React · TypeScript · Node.Js · PostgreSQL · Docker · Linux' },
+    { prompt: 'guest@portfolio:~$ ', text: 'grep -h "shipped" ~/work/fintech/*', output: 'on-chain swap app · asset price service · OAuth for 4 platforms' },
+    { prompt: 'guest@portfolio:~$ ', text: 'ls ~/projects', output: 'webhook-tunnel/  vendure-shop/  agent-sandbox/  portfolio/' },
+    { prompt: 'guest@portfolio:~$ ', text: 'git log --oneline -1', output: '7c2e4b1 feat: barion payment plugin for vendure (wip)' },
+    { prompt: 'guest@portfolio:~$ ', text: 'docker ps -a', output: 'portfolio-web  portfolio-api  postgres-db  vendure-shop  claude-code' },
+    { prompt: 'guest@portfolio:~$ ', text: 'locale -a', output: 'hu_HU  de_AT  en_US' },
+    { prompt: 'guest@portfolio:~$ ', text: 'cat contact.txt', output: 'open to backend / fullstack roles → rafael.molnar@protonmail.com' },
 ];
-const defaultLine = {prompt: 'guest@portfolio:~$ ', text: '', output: ''};
+const defaultLine = { prompt: 'guest@portfolio:~$ ', text: '', output: '' };
 
 
 export function TerminalIntro() {
     const [displayLines, setDisplayLines] = useState<any>([defaultLine]);
-    const [animationFinished, setAnimationFinished] =useState<boolean>(false);
+    const [animationFinished, setAnimationFinished] = useState<boolean>(false);
     const started = useRef(false);
     const containerRef = useRef(null);
 
-
-    // todo: scroll into view vvvv
     useEffect(() => {
         // trigger once, when scrolled into view
         const observer = new IntersectionObserver(([entry]) => {
@@ -51,7 +49,7 @@ export function TerminalIntro() {
 
         function typeNextLine() {
 
-            if (lineIdx >= LINES.length){
+            if (lineIdx >= LINES.length) {
                 setAnimationFinished(true);
                 return;
             }
@@ -64,7 +62,7 @@ export function TerminalIntro() {
                 setDisplayLines((prev: any) => {
                     const copy = [...prev];
                     // @ts-ignore
-                    copy[lineIdx] = {...line, output: "", text: line.text.slice(0, charIdx)};
+                    copy[lineIdx] = { ...line, output: "", text: line.text.slice(0, charIdx) };
                     return copy;
                 });
 
@@ -74,7 +72,7 @@ export function TerminalIntro() {
                         setDisplayLines((prev: any) => {
                             const copy = [...prev];
                             // @ts-ignore
-                            copy[lineIdx] = {...line};
+                            copy[lineIdx] = { ...line };
                             copy[lineIdx + 1] = defaultLine
                             return copy;
                         });
@@ -110,9 +108,7 @@ export function TerminalIntro() {
                         </div>
                         <div className={"flex items-center justify-end"}>
                             {animationFinished && <Button className={"border-border/50 bg-transparent hover:bg-border/50"} onClick={runSequence}>
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="white" fill="white">
-                                    <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
-                                </svg>
+                                <img className={"h-5"} src={replay_icon} alt={""}></img>
                             </Button>}
                         </div>
                     </div>

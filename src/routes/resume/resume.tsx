@@ -10,14 +10,6 @@ import calendar_icon from "@/assets/calendar-icon.svg";
 import work_icon from "@/assets/work-icon.svg";
 import school_icon from "@/assets/school-icon.svg";
 
-const competency_levels = {
-    1: "Beginner",
-    2: "Intermediate",
-    3: "Proficient",
-    4: "Advanced",
-    5: "Expert"
-}
-
 const iconUrls = import.meta.glob('/src/assets/tech_icons/*.svg', {
     eager: true,
     query: '?url',
@@ -77,10 +69,6 @@ export default function Resume() {
                 <div className={'w-full flex flex-col justify-center items-center'}>
                     <div className={'w-full flex flex-col lg:p-5 gap-6'}>
                         {TECHNOLOGIES.map((tech, i): any => {
-
-                            // this is nice, but gray just looks better here
-                            // const colors = generateColor("#9a39ff", "#3178ff", 5);
-
                             return (
                                 <div key={i} className={'w-full flex flex-col lg:flex-row gap-4'}>
                                     <div className={'lg:w-30 flex flex-col justify-center items-center gap-1'}>

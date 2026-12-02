@@ -4,7 +4,7 @@ import {
     index
 } from "@react-router/dev/routes";
 
-import {PAGES} from "./routes/paths";
+import { PAGES } from "./routes/paths";
 
 export default [
     index(PAGES.home),
@@ -12,6 +12,5 @@ export default [
     route("/projects/:projectId", PAGES.projects.projectDetails),
     route("resume", PAGES.resume),
     route("contact", PAGES.contact),
-    // route("set-theme", PAGES.setTheme),
     route("*", PAGES.notfound)
 ] satisfies RouteConfig;

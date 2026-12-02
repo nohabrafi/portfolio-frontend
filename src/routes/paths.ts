@@ -9,5 +9,4 @@ export const PAGES = {
     resume: rootPath + '/resume/resume.tsx',
     contact: rootPath + '/contact/contact.tsx',
     notfound: rootPath + '/not-found/not-found.tsx'
-    // setTheme: rootPath + '/set-theme.tsx'
 } as const;

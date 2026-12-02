@@ -1,8 +1,8 @@
-import {useQuery} from "@tanstack/react-query";
-import {GitCommitIcon} from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { GitCommitIcon } from "lucide-react";
 import avatar from '@/assets/GitHub_Invertocat_White.png';
-import {format, formatDistanceToNow} from 'date-fns';
-import {useTranslation} from 'react-i18next';
+import { format, formatDistanceToNow } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 
 async function getCommits() {
     const response = await fetch(import.meta.env.VITE_API_URL);
@@ -33,9 +33,10 @@ function CommitSkeleton() {
     );
 }
 
-function CommitHistory({data, title}: { data: any, title: string }) {
+function CommitHistory({ data, title }: { data: any, title: string }) {
     return (
-        <div className={'flex flex-col h-200 w-90 md:w-4/5 2xl:w-full  bg-[#212830] rounded-xl overflow-hidden border-1 border-gray-600 transition duration-300 ease-in-out hover:scale-101 hover:shadow-2xl shadow-indigo-500/50 p-5 md:p-10 mb-10'}>
+        <div
+            className={'flex flex-col h-200 w-90 md:w-4/5 2xl:w-full  bg-[#212830] rounded-xl overflow-hidden border-1 border-gray-600 transition duration-300 ease-in-out hover:scale-101 hover:shadow-2xl shadow-indigo-500/50 p-5 md:p-10 mb-10'}>
             <div className={'text-gray-200 text-left text-2xl mb-5 border-b-1 border-gray-600'}>{title}</div>
             <div className={'h-full w-full overflow-auto scrollbar-thin'}>
                 <div className={''}>
@@ -57,7 +58,7 @@ function CommitHistory({data, title}: { data: any, title: string }) {
                                                 <div className={'flex flex-row text-xs lg:text-sm gap-3'}>
                                                     <div className={'rounded-full overflow-hidden h-6 w-6'}><img alt={''} src={commit?.avatarUrl ?? avatar}/></div>
                                                     <div
-                                                        className={'flex justify-center items-center text-left text-gray-500'}>{commit.username ?? commit.author} commited {formatDistanceToNow(commit.date, {addSuffix: true})}</div>
+                                                        className={'flex justify-center items-center text-left text-gray-500'}>{commit.username ?? commit.author} commited {formatDistanceToNow(commit.date, { addSuffix: true })}</div>
                                                 </div>
                                             </div>
                                             <div className={'flex justify-center content-center items-center text-xs lg:text-sm text-center'}>{commit.sha}</div>
@@ -85,30 +86,24 @@ function groupCommitsByDate(data: any) {
         return accumulator;
     }, {});
 
-    const groupArrays = Object.keys(groups).map((date) => {
-
-        // const sortedCommits = groups[date].sort((a: any, b: any) => {
-        //     return new Date(b.date - a.date);
-        // });
+    return Object.keys(groups).map((date) => {
 
         return {
             date,
             commits: groups[date]
         };
     });
-
-    return groupArrays;
 }
 
 
 export function GithubActivity() {
 
-    const {t} = useTranslation();
+    const { t } = useTranslation();
 
     let groupedCommitsBackend: any[] | null = null;
     let groupedCommitsFrontend: any[] | null = null;
 
-    const {isPending, isError, data, error} = useQuery({
+    const { isPending, isError, data, error } = useQuery({
         queryKey: ['getCommits'],
         queryFn: getCommits
     });

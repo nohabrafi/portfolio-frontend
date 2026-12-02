@@ -96,17 +96,6 @@ export default function Projects() {
                         <ProjectMoreToCome/>
                     </div>
                 </div>
-
-                {/*<div className={"w-full flex flex-col justify-center items-center"}>*/}
-                {/*    <Title text={"Work in Progress"} sub={"Not done yet, but getting there."}/>*/}
-                {/*    <div className={"mt-20 mx-5 max-w-6xl grid gap-8 grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3"}>*/}
-                {/*        {(projects as Project[]).filter(p => p.show && p.wip).map((p, i: number) => {*/}
-                {/*            const last = projectsLength === i + 1;*/}
-                {/*            return <ProjectCard key={i} p={p}/>*/}
-                {/*        })}*/}
-                {/*    </div>*/}
-                {/*</div>*/}
-
                 <div className={"w-full flex flex-col justify-center items-center"}>
                     <Title text={t('projects_page.title2')} sub={t('projects_page.subtitle2')}/>
                     <div className={"m-20 w-full"}>
