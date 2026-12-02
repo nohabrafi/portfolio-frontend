@@ -121,8 +121,8 @@ export default function Resume() {
             <div className={'w-full flex flex-col justify-center items-center gap-10'}>
                 <Title text={t(`${transBaseTop}.title3`)} sub={t(`${transBaseTop}.subtitle3`)}/>
                 <div className={"w-full grid grid-cols-3 lg:grid-cols-5 gap-5 justify-items-center"}>
-                    {SETUP.map((x): any =>
-                        <div className={'w-30 flex flex-col justify-center items-center'}>
+                    {SETUP.map((x, i :number) =>
+                        <div key={i} className={'w-30 flex flex-col justify-center items-center'}>
                             <div className={''}><img className={'h-10 lg:h-15'} alt={''} src={x.src}></img> {}</div>
                             <div className={'text-gray-200'}>{x.label}</div>
                         </div>

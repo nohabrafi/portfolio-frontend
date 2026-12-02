@@ -1,8 +1,9 @@
 import projects from "./projects.json";
-import {Outlet, NavLink} from "react-router";
+import { Outlet, NavLink } from "react-router";
 import Title from "@/components/title/Title.tsx";
-import {GithubActivity} from "@/features/hero/github-activity/github-activity.tsx";
-import {useTranslation} from 'react-i18next';
+import { GithubActivity } from "@/features/hero/github-activity/github-activity.tsx";
+import { useTranslation } from 'react-i18next';
+import { getImage } from "./get-images.ts";
 
 type Project = {
     show: boolean,
@@ -17,11 +18,9 @@ type Project = {
     id: string
 }
 
-const projectsLength = projects.filter(p => p.show).length;
-
 function formatTechStack(array: any) {
     if (array.length <= 5) {
-        return {techToShow: array}
+        return { techToShow: array }
     }
     return {
         techToShow: array.slice(0, 5),
@@ -29,18 +28,10 @@ function formatTechStack(array: any) {
     }
 }
 
-const imageUrls = import.meta.glob('/src/assets/my_projects/**/*.{png,jpg}', {
-    eager: true,
-    query: '?url',
-    import: 'default',
-}) as Record<string, string>;
+function ProjectCard({ p }: { p: Project }) {
 
-const getImage = (path: string) => imageUrls['/src/assets' + path];
-
-function ProjectCard({p, index}: { p: Project, index: number }) {
-
-    const {techToShow, techRest} = formatTechStack(p.techStack);
-    const {t} = useTranslation();
+    const { techToShow, techRest } = formatTechStack(p.techStack);
+    const { t } = useTranslation();
 
     const transBase = 'projects_page.projects';
 
@@ -57,12 +48,12 @@ function ProjectCard({p, index}: { p: Project, index: number }) {
                 </div>
             </div>
             <div className={"bg-gray-900 p-5 flex-1 flex flex-col gap-5 text-center"}>
-                <div className={'text-xl font-bold h-12'}>{t(`${transBase}.${index}.title`)}</div>
-                <div className={'truncate text-sm'}>{t(`${transBase}.${index}.short_description`)}</div>
+                <div className={'text-xl font-bold h-12'}>{t(`${transBase}.${p.id}.title`)}</div>
+                <div className={'truncate text-sm'}>{t(`${transBase}.${p.id}.short_description`)}</div>
                 <div className={'flex flex-col justify-between'}>
                     <div className={'grid grid-cols-3 py-2 gap-1 justify-center'}>
-                        {Object.values(techToShow).map((x: any) =>
-                            <div className={'text-[10px] lg:text-sm flex justify-center content-center items-center text-center rounded-sm bg-gray-800 py-1 px-2'}>{x}</div>
+                        {Object.values(techToShow).map((x: any, i: number) =>
+                            <div key={i} className={'text-[10px] lg:text-sm flex justify-center content-center items-center text-center rounded-sm bg-gray-800 py-1 px-2'}>{x}</div>
                         )}
                         {techRest && <div className={'text-[10px] lg:text-sm flex justify-center content-center items-center text-center rounded-sm bg-gray-800 py-1 px-2'}>+{techRest}</div>}
                     </div>
@@ -77,7 +68,7 @@ function ProjectCard({p, index}: { p: Project, index: number }) {
 
 function ProjectMoreToCome() {
 
-    const {t} = useTranslation();
+    const { t } = useTranslation();
 
     return (
         <div
@@ -91,7 +82,7 @@ function ProjectMoreToCome() {
 
 export default function Projects() {
 
-    const {t} = useTranslation();
+    const { t } = useTranslation();
 
     return (
         <div className={"flex w-full flex-col justify-center items-center gap-30"}>
@@ -99,9 +90,8 @@ export default function Projects() {
                 <div className={"w-full flex flex-col justify-center items-center"}>
                     <Title text={t('projects_page.title1')} sub={t('projects_page.subtitle1')}/>
                     <div className={"mt-20 mx-5 max-w-6xl grid gap-8 grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3"}>
-                        {(projects as Project[]).filter(p => p.show && !p.wip).map((p, i: number) => {
-                            const last = projectsLength === i + 1;
-                            return <ProjectCard key={i} index={i} p={p}/>
+                        {(projects as Project[]).filter(p => p.show && !p.wip).map((p) => {
+                            return <ProjectCard key={i} p={p}/>
                         })}
                         <ProjectMoreToCome/>
                     </div>

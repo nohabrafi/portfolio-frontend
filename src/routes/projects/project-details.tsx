@@ -1,24 +1,25 @@
-import {NavLink, redirect} from "react-router";
-import type {Route} from "./+types/project-details"
+import { NavLink, redirect } from "react-router";
+import type { Route } from "./+types/project-details"
 import projects from "./projects.json";
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
+import { getImage } from "./get-images.ts";
 
-export async function clientLoader({params}: Route.ClientLoaderArgs) {
-    const {projectId} = params;
+export async function clientLoader({ params }: Route.ClientLoaderArgs) {
+    const { projectId } = params;
     const project = projects.find(x => x.id === projectId);
 
     if (!project) {
         throw redirect('/projects');
     }
 
-    return {projectId, project};
+    return { projectId, project };
 }
 
-export default function ProjectDetails({loaderData}: Route.ComponentProps) {
+export default function ProjectDetails({ loaderData }: Route.ComponentProps) {
 
-    const {project, projectId} = loaderData;
-    const {t} = useTranslation();
-
+    const { project, projectId } = loaderData;
+    const { t } = useTranslation();
+    const image_src = getImage(project.image_src);
     const transBase = 'projects_page.projects';
 
     return (
@@ -30,8 +31,8 @@ export default function ProjectDetails({loaderData}: Route.ComponentProps) {
                 <div className={"text-gray-200 font-bold text-4xl mb-5"}>{t(`${transBase}.${projectId}.title`)}</div>
                 <div className={"text-gray-300"}>{t(`${transBase}.${projectId}.short_description`)}</div>
                 <div className={"flex justify-center items-center my-10 relative bg-neutral-900 rounded-xl overflow-hidden"}>
-                    <img className={"w-full absolute z-0 object-cover scale-110 blur-2xl opacity-50"} alt={''} src={project.image_src}></img>
-                    <img className={"max-h-150 object-contain z-1"} alt={""} src={project.image_src}></img>
+                    <img className={"w-full absolute z-0 object-cover scale-110 blur-2xl opacity-50"} alt={''} src={image_src}></img>
+                    <img className={"max-h-150 object-contain z-1"} alt={""} src={image_src}></img>
                 </div>
                 <div className={'grid grid-cols-1 lg:grid-cols-4 gap-10'}>
                     <div className={'flex flex-col text-gray-200 gap-5'}>
@@ -42,8 +43,8 @@ export default function ProjectDetails({loaderData}: Route.ComponentProps) {
                         <div>
                             <div className={'uppercase lg:text-xl font-bold'}>{t('projects_page.technologies')}</div>
                             <div className={'grid grid-cols-3 py-2 gap-1 justify-center'}>
-                                {Object.values(project.techStack).map((x) =>
-                                    <div className={'lg:text-sm flex justify-center content-center items-center text-center rounded-sm bg-gray-800 py-1 px-2'}>{x}</div>
+                                {Object.values(project.techStack).map((x, i: number) =>
+                                    <div key={i} className={'lg:text-sm flex justify-center content-center items-center text-center rounded-sm bg-gray-800 py-1 px-2'}>{x}</div>
                                 )}
                             </div>
                         </div>
