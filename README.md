@@ -71,4 +71,4 @@ Rafael Molnar: [LinkedIn](https://linkedin.com/in/rafael-molnar-4b026b449) · [G
 
 ## License
 
-© 2026 Rafael Molnar. All rights reserved. The source is public so you can see how the site is built; it is not licensed for reuse.
+[MIT](LICENSE)
