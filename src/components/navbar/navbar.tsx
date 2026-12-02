@@ -1,49 +1,61 @@
 import * as React from "react";
-import {useRef, useEffect} from "react";
+import { useRef, useEffect } from "react";
 import logo from '@/assets/rafi_logo2.png';
-import {NavLink} from 'react-router';
+import { NavLink } from 'react-router';
 import LanguageSelector from "@/components/navbar/languageselector.tsx";
-import {useTranslation} from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 const navLinks = [
-    {name: 'home', path: '/'},
-    {name: 'projects', path: '/projects'},
-    {name: 'resume', path: '/resume'},
-    {name: 'contact', path: '/contact'}
+    { name: 'home', path: '/' },
+    { name: 'projects', path: '/projects' },
+    { name: 'resume', path: '/resume' },
+    { name: 'contact', path: '/contact' }
 ];
 
+const NavigationLink = ({ link, i, callback }: { link: { path: string, name: string }, i: number, callback?: () => void }) => {
+
+    const { t } = useTranslation();
+
+    return (
+        <NavLink
+            onClick={callback ? callback : () => {
+            }}
+            key={i}
+            to={link.path}
+            end={link.path === '/'}
+            className="min-w-max group flex flex-col gap-0.5 text-gray-300">
+            {({ isActive }) => (
+                <>
+                    {t(`navbar.${link.name}`)}
+                    <div className={`bg-gray-300 h-0.5 transition-all duration-300 ${isActive ? 'w-full' : 'w-0 group-hover:w-full'}`}/>
+                </>
+            )}
+        </NavLink>
+    )
+}
+
+const renderNavLinks = (callback?: () => void) => {
+    return navLinks.map((link, i) => (
+        <NavigationLink callback={callback} link={link} i={i}/>
+    ));
+}
 
 export function Navbar() {
 
     const [isMenuOpen, setIsMenuOpen] = React.useState(false);
-    const mobileMenuRef = useRef(null);
-    const menuOpenRef = useRef(false);
-    menuOpenRef.current = isMenuOpen; // This is needed because useEffect only runs once with an empty dep array and it would always use the same isMenuOpen value. With a ref, the value always refreshes.
-    // Adding isMenuOpen to the dep array would make too many unnecessary event listeners
-
-    const {t} = useTranslation();
+    const mobileMenuRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        /**
-         * Alert if clicked on outside of element
-         */
-        function handleClickOutside(event: any) {
-            //@ts-ignore
-            if (mobileMenuRef.current && !mobileMenuRef.current.contains(event.target)) {
-                if (menuOpenRef.current) {
-                    setIsMenuOpen(false);
-                }
+        function handleClickOutside(event: MouseEvent) {
+
+            if (mobileMenuRef.current && !mobileMenuRef.current.contains(event.target as Node)) {
+                setIsMenuOpen(false);
             }
         }
 
-        // Bind the event listener
         document.addEventListener("mousedown", handleClickOutside);
-        return () => {
-            // Unbind the event listener on clean up
-            document.removeEventListener("mousedown", handleClickOutside);
-        };
+        return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
-
 
     return (
         <div className="sticky top-0 left-0 z-50 max-h-max">
@@ -59,12 +71,7 @@ export function Navbar() {
 
                 {/* Desktop Nav */}
                 <div className="w-full hidden justify-self-center md:flex justify-between xl:text-xl gap-4 lg:gap-8">
-                    {navLinks.map((link, i) => (
-                        <NavLink key={i} to={link.path} className={'min-w-max group flex flex-col gap-0.5 text-gray-300'}>
-                            {t(`navbar.${link.name}`)}
-                            <div className={`bg-gray-300 h-0.5 w-0 ${window.location.pathname === link.path ? 'w-full' : 'group-hover:w-full'} transition-all duration-300`}></div>
-                        </NavLink>
-                    ))}
+                    {renderNavLinks()}
                 </div>
 
                 {/* Desktop Right */}
@@ -101,11 +108,7 @@ export function Navbar() {
                             <LanguageSelector/>
                         </div>
                         <div className={'flex-1 flex flex-col justify-center items-center gap-5 w-full'}>
-                            {navLinks.map((link, i) => (
-                                <a className={'w-full text-center'} key={i} href={link.path} onClick={() => setIsMenuOpen(false)}>
-                                    {t(`navbar.${link.name}`)}
-                                </a>
-                            ))}
+                            {renderNavLinks(() => setIsMenuOpen(false))}
                         </div>
                         <div className={'h-15 flex-1'}>
 

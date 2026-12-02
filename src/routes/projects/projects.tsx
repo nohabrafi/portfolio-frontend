@@ -90,7 +90,7 @@ export default function Projects() {
                 <div className={"w-full flex flex-col justify-center items-center"}>
                     <Title text={t('projects_page.title1')} sub={t('projects_page.subtitle1')}/>
                     <div className={"mt-20 mx-5 max-w-6xl grid gap-8 grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3"}>
-                        {(projects as Project[]).filter(p => p.show && !p.wip).map((p) => {
+                        {(projects as Project[]).filter(p => p.show && !p.wip).map((p, i: number) => {
                             return <ProjectCard key={i} p={p}/>
                         })}
                         <ProjectMoreToCome/>
