@@ -113,9 +113,9 @@ export function GithubActivity() {
         queryFn: getCommits
     });
 
-    if (data && data?.length !== 0 && !error) {
-        groupedCommitsBackend = groupCommitsByDate(data?.rafi_backend);
-        groupedCommitsFrontend = groupCommitsByDate(data?.portfolio);
+    if (data && !error) {
+        groupedCommitsBackend = groupCommitsByDate(data['portfolio-backend']);
+        groupedCommitsFrontend = groupCommitsByDate(data['portfolio-frontend']);
     }
 
     return (
