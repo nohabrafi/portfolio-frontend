@@ -67,4 +67,4 @@ Rafael Molnar: [LinkedIn](https://linkedin.com/in/rafael-molnar-4b026b449) · [G
 
 [MIT](LICENSE)
 
-The MIT license covers the source code. Photos and personal content in public/… are © Rafael Molnar, all rights reserved.
+The MIT license covers the source code. Personal content (photos, texts) is © Rafael Molnar, all rights reserved.
