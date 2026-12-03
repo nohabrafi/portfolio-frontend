@@ -20,16 +20,16 @@ My personal portfolio site, built to introduce myself in a more creative way tha
 
 ## Tech stack
 
-| Area | Tools                                                                                               |
-| --- |-----------------------------------------------------------------------------------------------------|
-| Framework | React 19, React Router 8 (framework mode, SPA build with `ssr: false`)                              |
-| Language and build | TypeScript, Vite 8                                                                                  |
-| Styling | Tailwind CSS 4, shadcn/ui-style components on Base UI, `class-variance-authority`, `tw-animate-css` |
-| Animation and 3D | Three.js, backgrounds adapted from [React Bits](https://reactbits.dev)                              |
-| Data fetching | TanStack Query                                                                                      |
-| i18n | i18next, react-i18next, i18next-browser-languagedetector                                            |
-| Tooling | ESLint, `vite-plugin-svgr`                                                                          |
-| CI/CD | GitHub Actions, rsync deployment to my own Linux VPS (nginx)                                        |
+| Area               | Tools                                                                  |
+|--------------------|------------------------------------------------------------------------|
+| Framework          | React 19, React Router 8 (framework mode, SPA build with `ssr: false`) |
+| Language and build | TypeScript, Vite 8                                                     |
+| Styling            | Tailwind CSS 4                                                         |
+| Animation and 3D   | Three.js, backgrounds adapted from [React Bits](https://reactbits.dev) |
+| Data fetching      | TanStack Query                                                         |
+| i18n               | i18next, react-i18next, i18next-browser-languagedetector               |
+| Tooling            | ESLint, `vite-plugin-svgr`                                             |
+| CI/CD              | GitHub Actions, rsync deployment to my own Linux VPS (nginx)           |
 
 ## How the commit feed works
 
@@ -40,7 +40,8 @@ The commit feed on the projects page avoids the GitHub API entirely and so has n
 3. The portfolio backend serves them through a cached endpoint.
 4. This frontend fetches that endpoint and renders the commits GitHub-style, separately for the frontend and backend repositories.
 
-For local development I didn't want to depend on a third-party tunnel, so I built a small webhook tunnel myself: a runner on the VPS and a client on my machine that talk over Server-Sent Events and forward live webhook calls to my local backend.
+For local development I didn't want to depend on a third-party tunnel, so I built a small webhook tunnel myself: a runner on the VPS and a client on my machine that talk over Server-Sent Events and
+forward live webhook calls to my local backend.
 
 The backend lives in its own repository (add the linka to the backend repo here).
 
@@ -54,16 +55,17 @@ Pushing a version tag (`v*`) triggers the GitHub Actions workflow in `.github/wo
 
 The release flow is just `npm version <patch|minor|major>` followed by pushing the commit and tag.
 
-
 ## Known rough edges
 
-- `vite.config.ts` contains a small workaround plugin (`forceExitPlugin`) because the SPA build never exits on its own. The `vite-build-hang-fix` branch has the comment that describes what I know so far. The root cause will be investigated there.
+- `vite.config.ts` contains a small workaround plugin (`forceExitPlugin`) because the SPA build never exits on its own. The `vite-build-hang-fix` branch has the comment that describes what I know so
+  far. The root cause will be investigated there.
 - There are no tests
 - TypeScript is looser than it should be in some places ( a few `any`s and `//@ts-ignore`s).
 
 ## Credits
 
-Animated backgrounds are adapted from [React Bits](https://reactbits.dev). UI primitives follow the [shadcn/ui](https://ui.shadcn.com) approach. Technology and brand logos belong to their respective owners.
+Animated backgrounds are adapted from [React Bits](https://reactbits.dev). UI primitives follow the [shadcn/ui](https://ui.shadcn.com) approach. Technology and brand logos belong to their respective
+owners.
 
 ## Contact
 

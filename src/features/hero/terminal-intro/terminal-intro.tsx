@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from 'react';
-import { Button } from "@/components/ui/button";
 import replay_icon from "@/assets/replay.svg";
 
 type TerminalLine = { prompt: string; text: string; output: string; }
@@ -108,9 +107,9 @@ export function TerminalIntro() {
                             <span className=" font-mono text-sm lg:text-lg text-zinc-200">Terminal</span>
                         </div>
                         <div className={"flex items-center justify-end"}>
-                            <Button className={"border-border/50 bg-transparent hover:bg-border/50"} onClick={runSequence}>
+                            <button className={"flex justify-center items-center rounded-lg w-10 h-10 border-2 border-border/50 bg-transparent hover:bg-border/20"} onClick={runSequence}>
                                 <img className={"h-5"} src={replay_icon} alt={""}></img>
-                            </Button>
+                            </button>
                         </div>
                     </div>
                     <div className="p-2">

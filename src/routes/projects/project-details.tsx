@@ -12,13 +12,15 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
         throw redirect('/projects');
     }
 
-    return { projectId, project };
+    return { project };
 }
 
 export default function ProjectDetails({ loaderData }: Route.ComponentProps) {
 
-    const { project, projectId } = loaderData;
     const { t } = useTranslation();
+
+    const { project } = loaderData;
+    const projectId = project.id;
     const image_src = getImage(project.image_src);
     const transBase = 'projects_page.projects';
 
