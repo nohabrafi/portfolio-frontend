@@ -19,4 +19,13 @@ export default defineConfig([
             globals: globals.browser,
         },
     },
+    {
+        files: ['src/routes/**/*.tsx'],
+        rules: {
+            'react-refresh/only-export-components': ['error', {
+                allowConstantExport: true,
+                allowExportNames: ['clientLoader', 'clientAction', 'loader', 'action', 'meta', 'links', 'handle'],
+            }]
+        }
+    }
 ])

@@ -484,6 +484,12 @@ export default function FloatingLines({
             }
         };
     }, [
+        bottomLineCount,
+        bottomLineDistance,
+        middleLineCount,
+        middleLineDistance,
+        topLineCount,
+        topLineDistance,
         linesGradient,
         enabledWaves,
         lineCount,

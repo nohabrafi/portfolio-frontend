@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import replay_icon from "@/assets/replay.svg";
 
 type TerminalLine = { prompt: string; text: string; output: string; }
@@ -25,27 +25,7 @@ export function TerminalIntro() {
     const newLineTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
     const startTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-    useEffect(() => {
-        // trigger once, when scrolled into view
-        const observer = new IntersectionObserver(([entry]) => {
-            if (entry.isIntersecting && !started.current) {
-                started.current = true;
-                startTimeout.current = setTimeout(runSequence, 1500);
-            }
-        }, { threshold: 0.4 });
-
-        if (containerRef.current) observer.observe(containerRef.current);
-
-        return () => {
-            observer.disconnect();
-            clearInterval(typeInterval.current);
-            clearTimeout(outputTimeout.current);
-            clearTimeout(newLineTimeout.current);
-            clearTimeout(startTimeout.current);
-        }
-    }, []);
-
-    function runSequence() {
+    const runSequence = useCallback(() => {
 
         clearInterval(typeInterval.current);
         clearTimeout(outputTimeout.current);
@@ -90,8 +70,29 @@ export function TerminalIntro() {
                 }
             }, 100 * animationSpeed);
         }
+
         typeNextLine();
-    }
+    }, []);
+
+    useEffect(() => {
+        // trigger once, when scrolled into view
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting && !started.current) {
+                started.current = true;
+                startTimeout.current = setTimeout(runSequence, 1500);
+            }
+        }, { threshold: 0.4 });
+
+        if (containerRef.current) observer.observe(containerRef.current);
+
+        return () => {
+            observer.disconnect();
+            clearInterval(typeInterval.current);
+            clearTimeout(outputTimeout.current);
+            clearTimeout(newLineTimeout.current);
+            clearTimeout(startTimeout.current);
+        }
+    }, [runSequence]);
 
     return (
         <div ref={containerRef} className="h-[600px] lg:h-[700px] flex justify-center items-center flex-col font-mono text-left lg:text-xl text-xs pt-10 pb-10">

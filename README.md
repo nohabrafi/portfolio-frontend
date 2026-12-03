@@ -43,7 +43,7 @@ The commit feed on the projects page avoids the GitHub API entirely and so has n
 For local development I didn't want to depend on a third-party tunnel, so I built a small webhook tunnel myself: a runner on the VPS and a client on my machine that talk over Server-Sent Events and
 forward live webhook calls to my local backend.
 
-The backend lives in its own repository (add the linka to the backend repo here).
+[portfolio-backend](https://github.com/nohabrafi/portfolio-backend)
 
 ## Deployment
 
@@ -55,17 +55,9 @@ Pushing a version tag (`v*`) triggers the GitHub Actions workflow in `.github/wo
 
 The release flow is just `npm version <patch|minor|major>` followed by pushing the commit and tag.
 
-## Known rough edges
-
-- `vite.config.ts` contains a small workaround plugin (`forceExitPlugin`) because the SPA build never exits on its own. The `vite-build-hang-fix` branch has the comment that describes what I know so
-  far. The root cause will be investigated there.
-- There are no tests
-- TypeScript is looser than it should be in some places ( a few `any`s and `//@ts-ignore`s).
-
 ## Credits
 
-Animated backgrounds are adapted from [React Bits](https://reactbits.dev). UI primitives follow the [shadcn/ui](https://ui.shadcn.com) approach. Technology and brand logos belong to their respective
-owners.
+Animated backgrounds are adapted from [React Bits](https://reactbits.dev). Technology and brand logos belong to their respective owners.
 
 ## Contact
 
