@@ -3,17 +3,16 @@ import { GitCommitIcon } from "lucide-react";
 import avatar from '@/assets/GitHub_Invertocat_White.png';
 import { format, formatDistanceToNow } from 'date-fns';
 import { useTranslation } from 'react-i18next';
+import type { Commit, CommitGroup } from './commit-types.ts';
+import Title from "@/components/title/Title.tsx";
 
-async function getCommits() {
+async function getCommits(): Promise<Record<string, Commit[]>> {
     const response = await fetch(import.meta.env.VITE_API_URL);
-
     if (!response.ok) {
         throw new Error(`Response status: ${response.status}`);
     }
-
     return await response.json();
 }
-
 
 function CommitSkeleton() {
     return (
@@ -33,26 +32,26 @@ function CommitSkeleton() {
     );
 }
 
-function CommitHistory({ data, title }: { data: any, title: string }) {
+function CommitHistory({ data, title }: { data: CommitGroup[], title: string }) {
     return (
         <div
             className={'flex flex-col h-200 w-90 md:w-4/5 2xl:w-full  bg-[#212830] rounded-xl overflow-hidden border-1 border-gray-600 transition duration-300 ease-in-out hover:scale-101 hover:shadow-2xl shadow-indigo-500/50 p-5 md:p-10 mb-10'}>
             <div className={'text-gray-200 text-left text-2xl mb-5 border-b-1 border-gray-600'}>{title}</div>
             <div className={'h-full w-full overflow-auto scrollbar-thin'}>
                 <div className={''}>
-                    {data.map((commitDate: any, i: number) => (
+                    {data.map((commitGroup, i: number) => (
                         <div key={i}>
                             <div className={'text-[#8f969f] flex flex-row justify-start items-center gap-3 p-2'}>
                                 <GitCommitIcon size={25} color={'#6a7282'}/>
-                                <div className={'text-sm xl:text-md'}>Commits on {format(commitDate.date, 'LLL d, y')}</div>
+                                <div className={'text-sm xl:text-md'}>Commits on {format(commitGroup.date, 'LLL d, y')}</div>
                             </div>
 
                             <div className={'flex flex-row'}>
                                 <div className={'hidden lg:block w-5 border-r-2 border-gray-500'}></div>
                                 <div className={'m-5 grow grid grid-cols-1 gap-px'}>
-                                    {commitDate.commits.map((commit: any, i: number) => (
+                                    {commitGroup.commits.map((commit, i: number) => (
                                         <div key={i}
-                                             className={`hover:bg-gray-700/80 flex flex-row p-3  justify-between text-[#d1d7e0] h-25 outline-1 outline-gray-500 ${i === 0 ? 'rounded-t-sm' : ''} ${i === commitDate.commits.length - 1 ? 'rounded-b-sm' : ''}`}>
+                                             className={`hover:bg-gray-700/80 flex flex-row p-3  justify-between text-[#d1d7e0] h-25 outline-1 outline-gray-500 ${i === 0 ? 'rounded-t-sm' : ''} ${i === commitGroup.commits.length - 1 ? 'rounded-b-sm' : ''}`}>
                                             <div className={'flex flex-col justify-between'}>
                                                 <div className={'flex justify-start text-sm lg:text-md text-left'}>{commit.message}</div>
                                                 <div className={'flex flex-row text-xs lg:text-sm gap-3'}>
@@ -75,9 +74,9 @@ function CommitHistory({ data, title }: { data: any, title: string }) {
     )
 }
 
-function groupCommitsByDate(data: any) {
+function groupCommitsByDate(data: Commit[] | undefined): CommitGroup[] | null {
     if (!data) return null;
-    const groups = data.reduce((accumulator: any, commit: any) => {
+    const groups = data.reduce<Record<string, Commit[]>>((accumulator, commit) => {
         const date = commit.date.split('T')[0];
         if (!accumulator[date]) {
             accumulator[date] = [];
@@ -86,13 +85,11 @@ function groupCommitsByDate(data: any) {
         return accumulator;
     }, {});
 
-    return Object.keys(groups).map((date) => {
-
-        return {
+    return Object.keys(groups).map(date => ({
             date,
             commits: groups[date]
-        };
-    });
+        })
+    );
 }
 
 
@@ -100,8 +97,8 @@ export function GithubActivity() {
 
     const { t } = useTranslation();
 
-    let groupedCommitsBackend: any[] | null = null;
-    let groupedCommitsFrontend: any[] | null = null;
+    let groupedCommitsBackend: CommitGroup[] | null = null;
+    let groupedCommitsFrontend: CommitGroup[] | null = null;
 
     const { isPending, isError, data, error } = useQuery({
         queryKey: ['getCommits'],
@@ -114,16 +111,16 @@ export function GithubActivity() {
     }
 
     return (
-        <div className={"w-full h-full flex flex-col content-center items-center justify-center mb-50"}>
-            {
-                !isError &&
-                <>
-                    {/*{(groupedCommitsFrontend && groupedCommitsBackend) && <div className={'text-gray-200 font-mono text-xl lg:text-4xl mb-10'}>Commit history of this project</div>}*/}
+        <>
+            {!isError && <>
+                <Title text={t('projects_page.title2')} sub={t('projects_page.subtitle2')}/>
+                <div className={"m-20 w-full h-full flex flex-col content-center items-center justify-center mb-50"}>
                     {(isPending || import.meta.env.VITE_NODE_ENV === "development") && <CommitSkeleton></CommitSkeleton>}
                     {groupedCommitsFrontend && <CommitHistory data={groupedCommitsFrontend} title={t('projects_page.github_component.frontend')}/>}
                     {groupedCommitsBackend && <CommitHistory data={groupedCommitsBackend} title={t('projects_page.github_component.backend')}/>}
-                </>
+                </div>
+            </>
             }
-        </div>
+        </>
     )
 }

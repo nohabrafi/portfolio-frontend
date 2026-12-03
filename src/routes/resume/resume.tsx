@@ -68,13 +68,12 @@ export default function Resume() {
                 <Title text={t(`${transBaseTop}.title2`)} sub={t(`${transBaseTop}.subtitle2`)}/>
                 <div className={'w-full flex flex-col justify-center items-center'}>
                     <div className={'w-full flex flex-col lg:p-5 gap-6'}>
-                        {TECHNOLOGIES.map((tech, i): any => {
+                        {TECHNOLOGIES.map((tech, i) => {
                             return (
                                 <div key={i} className={'w-full flex flex-col lg:flex-row gap-4'}>
                                     <div className={'lg:w-30 flex flex-col justify-center items-center gap-1'}>
                                         <div className={''}><img className={'h-12'} alt={''} src={tech.src}></img> {}</div>
                                         <div className={'text-gray-200 hidden lg:block'}>{tech.label}</div>
-                                        {/*@ts-ignore*/}
                                         <div className={'text-gray-200 lg:hidden'}>{tech.label} - <span className={'font-bold'}>{t(`${transBaseTop}.level.${tech.level}`)}</span></div>
                                     </div>
                                     <div className={"lg:flex-1 grid grid-cols-5 justify-items-center content-center gap-2"}>
@@ -96,7 +95,6 @@ export default function Resume() {
                                         })}
                                     </div>
                                     <div className={'hidden lg:w-32 lg:flex justify-center items-center text-gray-200 font-bold  text-center'}>
-                                        {/*@ts-ignore*/}
                                         {t(`${transBaseTop}.level.${tech.level}`)}
                                     </div>
                                 </div>
@@ -109,7 +107,7 @@ export default function Resume() {
             <div className={'w-full flex flex-col justify-center items-center gap-10'}>
                 <Title text={t(`${transBaseTop}.title3`)} sub={t(`${transBaseTop}.subtitle3`)}/>
                 <div className={"w-full grid grid-cols-3 lg:grid-cols-5 gap-5 justify-items-center"}>
-                    {SETUP.map((x, i :number) =>
+                    {SETUP.map((x, i: number) =>
                         <div key={i} className={'w-30 flex flex-col justify-center items-center'}>
                             <div className={''}><img className={'h-10 lg:h-15'} alt={''} src={x.src}></img> {}</div>
                             <div className={'text-gray-200'}>{x.label}</div>

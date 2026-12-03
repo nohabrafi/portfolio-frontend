@@ -18,7 +18,7 @@ type Project = {
     id: string
 }
 
-function formatTechStack(array: any) {
+function formatTechStack(array: string[]) {
     if (array.length <= 5) {
         return { techToShow: array }
     }
@@ -52,7 +52,7 @@ function ProjectCard({ p }: { p: Project }) {
                 <div className={'truncate text-sm'}>{t(`${transBase}.${p.id}.short_description`)}</div>
                 <div className={'flex flex-col justify-between'}>
                     <div className={'grid grid-cols-3 py-2 gap-1 justify-center'}>
-                        {Object.values(techToShow).map((x: any, i: number) =>
+                        {techToShow.map((x, i) =>
                             <div key={i} className={'text-[10px] lg:text-sm flex justify-center content-center items-center text-center rounded-sm bg-gray-800 py-1 px-2'}>{x}</div>
                         )}
                         {techRest && <div className={'text-[10px] lg:text-sm flex justify-center content-center items-center text-center rounded-sm bg-gray-800 py-1 px-2'}>+{techRest}</div>}
@@ -97,10 +97,10 @@ export default function Projects() {
                     </div>
                 </div>
                 <div className={"w-full flex flex-col justify-center items-center"}>
-                    <Title text={t('projects_page.title2')} sub={t('projects_page.subtitle2')}/>
-                    <div className={"m-20 w-full"}>
-                        <GithubActivity></GithubActivity>
-                    </div>
+
+
+                    <GithubActivity></GithubActivity>
+
                 </div>
             </div>
             <Outlet/>

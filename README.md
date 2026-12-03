@@ -20,16 +20,16 @@ My personal portfolio site, built to introduce myself in a more creative way tha
 
 ## Tech stack
 
-| Area | Tools |
-| --- | --- |
-| Framework | React 19, React Router 8 (framework mode, SPA build with `ssr: false`) |
-| Language and build | TypeScript, Vite 8 |
+| Area | Tools                                                                                               |
+| --- |-----------------------------------------------------------------------------------------------------|
+| Framework | React 19, React Router 8 (framework mode, SPA build with `ssr: false`)                              |
+| Language and build | TypeScript, Vite 8                                                                                  |
 | Styling | Tailwind CSS 4, shadcn/ui-style components on Base UI, `class-variance-authority`, `tw-animate-css` |
-| Animation and 3D | Framer Motion, Three.js, backgrounds adapted from [React Bits](https://reactbits.dev) |
-| Data fetching | TanStack Query |
-| i18n | i18next, react-i18next, i18next-browser-languagedetector |
-| Tooling | ESLint, `vite-plugin-svgr` |
-| CI/CD | GitHub Actions, rsync deployment to my own Linux VPS (nginx) |
+| Animation and 3D | Three.js, backgrounds adapted from [React Bits](https://reactbits.dev)                              |
+| Data fetching | TanStack Query                                                                                      |
+| i18n | i18next, react-i18next, i18next-browser-languagedetector                                            |
+| Tooling | ESLint, `vite-plugin-svgr`                                                                          |
+| CI/CD | GitHub Actions, rsync deployment to my own Linux VPS (nginx)                                        |
 
 ## How the commit feed works
 
@@ -57,13 +57,13 @@ The release flow is just `npm version <patch|minor|major>` followed by pushing t
 
 ## Known rough edges
 
-- `vite.config.ts` contains a small workaround plugin (`forceExitPlugin`) because the SPA build never exits on its own. The branch `vite-build-hang-fix` branch has the comment that describes what I know so far. The root cause will be investigated there.
+- `vite.config.ts` contains a small workaround plugin (`forceExitPlugin`) because the SPA build never exits on its own. The `vite-build-hang-fix` branch has the comment that describes what I know so far. The root cause will be investigated there.
 - There are no tests
 - TypeScript is looser than it should be in some places ( a few `any`s and `//@ts-ignore`s).
 
 ## Credits
 
-Animated backgrounds are adapted from [React Bits](https://reactbits.dev), and some components come from [Lightswind](https://www.npmjs.com/package/lightswind). UI primitives follow the [shadcn/ui](https://ui.shadcn.com) approach. Technology and brand logos belong to their respective owners.
+Animated backgrounds are adapted from [React Bits](https://reactbits.dev). UI primitives follow the [shadcn/ui](https://ui.shadcn.com) approach. Technology and brand logos belong to their respective owners.
 
 ## Contact
 
@@ -72,3 +72,5 @@ Rafael Molnar: [LinkedIn](https://linkedin.com/in/rafael-molnar-4b026b449) · [G
 ## License
 
 [MIT](LICENSE)
+
+The MIT license covers the source code. Photos and personal content in public/… are © Rafael Molnar, all rights reserved.

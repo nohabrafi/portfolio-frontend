@@ -2,7 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import replay_icon from "@/assets/replay.svg";
 
-const LINES = [
+type TerminalLine = { prompt: string; text: string; output: string; }
+
+const LINES: TerminalLine[] = [
     { prompt: 'guest@portfolio:~$ ', text: 'whoami', output: 'rafi · fullstack dev · I also run the servers I deploy to' },
     { prompt: 'guest@portfolio:~$ ', text: 'echo $STACK', output: 'React · TypeScript · Node.Js · PostgreSQL · Docker · Linux' },
     { prompt: 'guest@portfolio:~$ ', text: 'grep -h "shipped" ~/work/fintech/*', output: 'on-chain swap app · asset price service · OAuth for 4 platforms' },
@@ -12,84 +14,83 @@ const LINES = [
     { prompt: 'guest@portfolio:~$ ', text: 'locale -a', output: 'hu_HU  de_AT  en_US' },
     { prompt: 'guest@portfolio:~$ ', text: 'cat contact.txt', output: 'open to backend / fullstack roles → rafael.molnar@protonmail.com' },
 ];
-const defaultLine = { prompt: 'guest@portfolio:~$ ', text: '', output: '' };
-
+const defaultLine: TerminalLine = { prompt: 'guest@portfolio:~$ ', text: '', output: '' };
+const animationSpeed = 1;
 
 export function TerminalIntro() {
-    const [displayLines, setDisplayLines] = useState<any>([defaultLine]);
-    const [animationFinished, setAnimationFinished] = useState<boolean>(false);
+    const [displayLines, setDisplayLines] = useState<TerminalLine[]>([defaultLine]);
     const started = useRef(false);
-    const containerRef = useRef(null);
+    const containerRef = useRef<HTMLDivElement>(null);
+    const typeInterval = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
+    const outputTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    const newLineTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    const startTimeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
     useEffect(() => {
         // trigger once, when scrolled into view
         const observer = new IntersectionObserver(([entry]) => {
             if (entry.isIntersecting && !started.current) {
                 started.current = true;
-                setTimeout(runSequence, 1500);
+                startTimeout.current = setTimeout(runSequence, 1500);
             }
         }, { threshold: 0.4 });
 
         if (containerRef.current) observer.observe(containerRef.current);
-        return () => observer.disconnect();
-    }, []);
 
-    let typeInterval: any;
-    let outputTimeout: any;
-    let newLineTimeout: any;
-    const animationSpeed = 1;
+        return () => {
+            observer.disconnect();
+            clearInterval(typeInterval.current);
+            clearTimeout(outputTimeout.current);
+            clearTimeout(newLineTimeout.current);
+            clearTimeout(startTimeout.current);
+        }
+    }, []);
 
     function runSequence() {
 
-        clearInterval(typeInterval);
-        clearTimeout(outputTimeout);
-        clearTimeout(newLineTimeout);
+        clearInterval(typeInterval.current);
+        clearTimeout(outputTimeout.current);
+        clearTimeout(newLineTimeout.current);
+
         let lineIdx = 0;
         setDisplayLines([defaultLine]);
 
         function typeNextLine() {
 
             if (lineIdx >= LINES.length) {
-                setAnimationFinished(true);
                 return;
             }
             const line = LINES[lineIdx];
             let charIdx = 0;
 
-            typeInterval = setInterval(() => {
+            typeInterval.current = setInterval(() => {
                 charIdx++;
 
-                setDisplayLines((prev: any) => {
+                setDisplayLines((prev) => {
                     const copy = [...prev];
-                    // @ts-ignore
                     copy[lineIdx] = { ...line, output: "", text: line.text.slice(0, charIdx) };
                     return copy;
                 });
 
-                // @ts-ignore
-                if (charIdx >= line?.text.length) {
-                    outputTimeout = setTimeout(() => {
-                        setDisplayLines((prev: any) => {
+                if (charIdx >= line.text.length) {
+                    outputTimeout.current = setTimeout(() => {
+                        setDisplayLines((prev) => {
                             const copy = [...prev];
-                            // @ts-ignore
                             copy[lineIdx] = { ...line };
                             copy[lineIdx + 1] = defaultLine
                             return copy;
                         });
                     }, 500 * animationSpeed);
 
-                    clearInterval(typeInterval);
+                    clearInterval(typeInterval.current);
 
-                    newLineTimeout = setTimeout(() => {
+                    newLineTimeout.current = setTimeout(() => {
                         lineIdx++;
                         typeNextLine();
                     }, 2000 * animationSpeed);
                 }
-
-
             }, 100 * animationSpeed);
         }
-
         typeNextLine();
     }
 
@@ -107,13 +108,13 @@ export function TerminalIntro() {
                             <span className=" font-mono text-sm lg:text-lg text-zinc-200">Terminal</span>
                         </div>
                         <div className={"flex items-center justify-end"}>
-                            {animationFinished && <Button className={"border-border/50 bg-transparent hover:bg-border/50"} onClick={runSequence}>
+                            <Button className={"border-border/50 bg-transparent hover:bg-border/50"} onClick={runSequence}>
                                 <img className={"h-5"} src={replay_icon} alt={""}></img>
-                            </Button>}
+                            </Button>
                         </div>
                     </div>
                     <div className="p-2">
-                        {displayLines.map((line: any, i: any) => (
+                        {displayLines.map((line, i) => (
                             <div key={i}>
                                 <div>
                                     <span className={"text-blue-500"}>{line?.prompt.slice(0, 5)}</span>
